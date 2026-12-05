@@ -512,7 +512,7 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
           <tr><td>--tunnel</td><td data-i18n="fl.tunnel"><code>none</code> · <code>cloudflare</code> · <code>cloudflare-named</code> · <code>ssh</code> · <code>natapp</code> · <code>cpolar</code></td><td><code>none</code></td></tr>
           <tr><td>--port</td><td data-i18n="fl.port">Server listen port</td><td><code>19999</code></td></tr>
           <tr><td>--host</td><td data-i18n="fl.host">Server bind address</td><td><code>0.0.0.0</code></td></tr>
-          <tr><td>--token</td><td data-i18n="fl.token">Auth token (random 8-char token generated if unset)</td><td data-i18n="fl.token-d">generated</td></tr>
+          <tr><td>--token</td><td data-i18n="fl.token">Auth token (random 16-character alphanumeric token generated if unset)</td><td data-i18n="fl.token-d">generated</td></tr>
           <tr><td>--name</td><td data-i18n="fl.name">App name in browser tab and home-screen icon</td><td><code>handmux</code></td></tr>
           <tr><td>--public-url</td><td data-i18n="fl.pub-url">Override the URL printed and embedded in the QR. Works with any tunnel including <code>none</code></td><td data-i18n="fl.pub-url-d">from tunnel</td></tr>
           <tr><td>--foreground, -f</td><td data-i18n="fl.fg">Stay in foreground; Ctrl-C to stop</td><td>—</td></tr>
@@ -947,7 +947,7 @@ const I18N = {
     'fl.general':'General',
     'fl.tunnel':'<code>none</code> · <code>cloudflare</code> · <code>cloudflare-named</code> · <code>ssh</code> · <code>natapp</code> · <code>cpolar</code>',
     'fl.port':'Server listen port','fl.host':'Server bind address',
-    'fl.token':'Auth token (random 8-char token generated if unset)','fl.token-d':'generated',
+    'fl.token':'Auth token (random 16-character alphanumeric token generated if unset)','fl.token-d':'generated',
     'fl.name':'App name in browser tab and home-screen icon',
     'fl.pub-url':'Override the URL printed and in the QR. Works with any tunnel including <code>none</code>','fl.pub-url-d':'from tunnel',
     'fl.fg':'Stay in foreground; Ctrl-C to stop','fl.noqr':'Skip the QR code',
@@ -1140,7 +1140,7 @@ const I18N = {
     'fl.general':'通用',
     'fl.tunnel':'<code>none</code> · <code>cloudflare</code> · <code>cloudflare-named</code> · <code>ssh</code> · <code>natapp</code> · <code>cpolar</code>',
     'fl.port':'服务器监听端口','fl.host':'服务器绑定地址',
-    'fl.token':'认证 token（未设置时每次启动随机生成 8 位）','fl.token-d':'随机生成',
+    'fl.token':'认证 token（未设置时生成 16 位字母数字随机 token）','fl.token-d':'随机生成',
     'fl.name':'浏览器标签页和主屏图标名称',
     'fl.pub-url':'覆盖打印和二维码里的 URL，适用于任何隧道（包括 <code>none</code>）','fl.pub-url-d':'从隧道推导',
     'fl.fg':'在前台运行，Ctrl-C 停止','fl.noqr':'不打印二维码',
