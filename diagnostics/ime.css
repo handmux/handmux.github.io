@@ -20,3 +20,8 @@ button:first-child { background: #007aff; color: white; }
 button:disabled, input:disabled { opacity: .45; cursor: default; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #007aff; outline-offset: 3px; }
 a { color: #007aff; }
+nav { display: flex; gap: 4px; padding: 3px; background: #e4e4ea; border-radius: 13px; }
+nav a { flex: 1; line-height: 44px; text-align: center; text-decoration: none; color: #363640; border-radius: 10px; }
+nav a[aria-current] { background: white; font-weight: 600; box-shadow: 0 1px 4px #0002; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+#stream { font-size: 18px; background: #f2f2f7; padding: 12px; border-radius: 8px; }

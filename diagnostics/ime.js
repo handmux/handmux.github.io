@@ -15,12 +15,80 @@
   }
   const clip = value => typeof value === 'string' ? value.slice(0, MAX_TEXT) : value;
 
-  function create(terminal, { version = VERSION, onData = () => {} } = {}) {
+  // Diagnostic-only adaptation of xtermjs/xterm.js#6354 for the vendored
+  // 5.5.0 instance. Keep the stock input handler and composition finalizer.
+  // The two paths share a baseline; a late input survives an empty diff,
+  // and an immediate input advances the snapshot before the timer runs.
+  function installCandidate(core, helper) {
+    const keydown = core._keyDown;
+    const input = core._inputEvent;
+    const start = helper.compositionstart;
+    let pending;
+    let allowCommit = false;
+    core._keyDown = function (event) {
+      allowCommit = false;
+      return keydown.call(this, event);
+    };
+    helper.compositionstart = function (...args) {
+      // The finalizer now owns this text, even if composition ends in this tick.
+      pending = undefined;
+      allowCommit = false;
+      return start.apply(this, args);
+    };
+    core._inputEvent = function (event) {
+      // Restrict the gate change to this input. A 229 can start composition
+      // after keydown; the finalizer must retain ownership of its commit.
+      const seen = this._keyDownSeen;
+      const direct = allowCommit && event.inputType === 'insertText' &&
+        !event.isComposing && !helper._isComposing && !helper._isSendingComposition;
+      if (direct) this._keyDownSeen = false;
+      let sent;
+      try { sent = input.call(this, event); }
+      finally { this._keyDownSeen = seen; }
+      if (pending && (sent || (event.inputType === 'insertText' && this._keyPressHandled))) {
+        pending.baseline = helper._textarea.value;
+      }
+      return sent;
+    };
+    helper._handleAnyTextareaChanges = function () {
+      // 5.5.0 calls this only for 229 outside active or pending composition.
+      allowCommit = true;
+      if (pending) return;
+      const edit = pending = { baseline: this._textarea.value };
+      setTimeout(() => {
+        if (pending !== edit) return;
+        pending = undefined;
+        if (this._isComposing || this._isSendingComposition) return;
+        const before = edit.baseline;
+        const after = this._textarea.value;
+        this._dataAlreadySent = after.replace(before, '');
+        if (before === after) return;
+        allowCommit = false;
+        const data = after.length > before.length ? this._dataAlreadySent
+          : after.length < before.length ? '\x7f' : after;
+        this._coreService.triggerDataEvent(data, true);
+      }, 0);
+    };
+    return {
+      baseline: () => pending?.baseline,
+      restore() {
+        delete helper._handleAnyTextareaChanges;
+        delete helper.compositionstart;
+        delete core._keyDown;
+        delete core._inputEvent;
+      },
+    };
+  }
+
+  function create(terminal, { version = VERSION, candidate = false, onData = () => {} } = {}) {
     const textarea = terminal.textarea;
     const helper = terminal._core?._compositionHelper;
     const original = helper?._handleAnyTextareaChanges;
     const available = version === VERSION && helper?._textarea === textarea &&
       typeof original === 'function' && original.toString() === TIMER_SOURCE;
+    if (candidate && !available) throw new Error('Unsupported xterm build');
+    const trial = candidate ? installCandidate(terminal._core, helper) : null;
+    const timerMethod = helper?._handleAnyTextareaChanges;
     const helperId = identity(helper);
     const textareaId = identity(textarea);
     const startedAt = new Date().toISOString();
@@ -76,8 +144,8 @@
         const nativeTimer = window.setTimeout;
         const oldValue = this._textarea.value;
         const scheduledState = state();
-        // Intercept only the timer synchronously scheduled by this exact upstream
-        // method, then restore setTimeout before returning to the DOM event loop.
+        // Intercept the selected method’s synchronous timer scheduling only.
+        // Restore setTimeout before returning to the DOM event loop.
         function observeTimer(callback, delay, ...timerArgs) {
           const timerId = ++timerSequence;
           const scheduledAt = performance.now() - origin;
@@ -87,7 +155,7 @@
             if (observing) {
               activeTimer = timerId;
               record('timer-fired', {
-                timerId, scheduledAt, oldValue: clip(oldValue), oldValueLength: oldValue.length,
+                timerId, scheduledAt, candidateBaseline: clip(trial?.baseline()), oldValue: clip(oldValue), oldValueLength: oldValue.length,
                 newValue: clip(helper._textarea.value), newValueLength: helper._textarea.value.length,
                 ...state(),
               });
@@ -102,7 +170,7 @@
           return result;
         }
         window.setTimeout = observeTimer;
-        try { return Reflect.apply(original, this, args); }
+        try { return Reflect.apply(timerMethod, this, args); }
         finally { window.setTimeout = nativeTimer; }
       }
       helper._handleAnyTextareaChanges = wrappedMethod;
@@ -147,13 +215,14 @@
         for (const remove of removers) remove();
         removers.length = 0;
         dataSubscription.dispose();
+        trial?.restore();
         // Already queued upstream callbacks still run exactly once, with logging
         // disabled. Cancelling them would change xterm's input behavior.
       },
       clear() { events.fill(undefined); start = 0; size = 0; dropped = 0; },
       snapshot() {
         return {
-          schema: 1, xtermVersion: version, startedAt, exportedAt: new Date().toISOString(),
+          schema: 1, variant: candidate ? 'candidate' : 'original', xtermVersion: version, startedAt, exportedAt: new Date().toISOString(),
           userAgent: clip(navigator.userAgent), language: clip(navigator.language),
           recording, probeAvailable: available, probeEnabled: Boolean(restoreProbe),
           maxEvents: MAX_EVENTS, maxTextLength: MAX_TEXT, dropped,
@@ -172,9 +241,30 @@
     const output = document.getElementById('output');
     const terminal = new window.Terminal({ cols: 40, rows: 9, fontSize: 16, cursorBlink: true, theme: { background: '#101318' } });
     terminal.open(host);
+    const candidate = new URLSearchParams(window.location.search).get('variant') === 'candidate';
+    const version = document.getElementById('version');
+    const stream = document.getElementById('stream');
+    const variant = candidate ? 'candidate' : 'original';
+    const current = document.getElementById(variant);
+    current.setAttribute('aria-current', 'page');
+    current.removeAttribute('href');
+    version.textContent = `xterm ${VERSION} · ${current.textContent}`;
+    let recorder;
+    try {
+      recorder = create(terminal, { candidate, onData: data => {
+        output.textContent = JSON.stringify(clip(data));
+        stream.textContent = (stream.textContent + data).slice(-MAX_TEXT);
+      } });
+    } catch (error) {
+      terminal.dispose();
+      version.textContent = '测试版本校验失败，请刷新页面或切换到原版。';
+      status.textContent = '未开始记录。';
+      probe.disabled = true;
+      for (const button of document.querySelectorAll('button')) button.disabled = true;
+      return;
+    }
     terminal.writeln('IME test — click here, then type.');
     terminal.writeln('No server / no local echo.');
-    const recorder = create(terminal, { onData: data => { output.textContent = JSON.stringify(clip(data)); } });
     if (!recorder.snapshot().probeAvailable) {
       probe.checked = false;
       probe.disabled = true;
@@ -191,6 +281,7 @@
     document.getElementById('clear').addEventListener('click', () => {
       recorder.clear();
       output.textContent = '尚无数据';
+      stream.textContent = '';
       status.textContent = recorder.snapshot().recording ? '日志已清空，继续记录。' : '日志已清空，记录已停止。';
     });
     document.getElementById('export').addEventListener('click', () => {
@@ -198,7 +289,7 @@
       const url = URL.createObjectURL(new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' }));
       const link = document.createElement('a');
       link.href = url;
-      link.download = `xterm-ime-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+      link.download = `xterm-ime-${variant}-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -207,11 +298,12 @@
       boot.downloadURL = url;
       status.textContent = `已导出 ${dump.events.length} 条日志；较早日志丢弃 ${dump.dropped} 条。`;
     });
-    window.addEventListener('pagehide', () => {
+    window.addEventListener('pagehide', event => {
+      if (event.persisted) return;
       recorder.stop();
       terminal.dispose();
       if (boot.downloadURL) URL.revokeObjectURL(boot.downloadURL);
-    }, { once: true });
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();

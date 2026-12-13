@@ -7,22 +7,30 @@
   <meta name="referrer" content="no-referrer">
   <title>xterm IME 诊断</title>
   <link rel="stylesheet" href="vendor/xterm-5.5.0.css">
-  <link rel="stylesheet" href="ime.css">
+  <link rel="stylesheet" href="ime.css?v=2">
   <script defer src="vendor/xterm-5.5.0.js"></script>
-  <script defer src="ime.js"></script>
+  <script defer src="ime.js?v=2"></script>
 </head>
 <body>
   <main>
     <h1>xterm IME 诊断</h1>
-    <p>在原来出现问题的 Firefox 和输入法中，点击下面终端，测试中文、标点和连续输入，再导出 JSON。同一台机器可用 Chrome 对照；请在分享日志时说明系统、输入法和复现步骤。</p>
-    <p class="warning">只输入测试文字，请勿输入密码、令牌或其他敏感信息。日志包含输入文字，仅保存在本页内存；不自动保存或上传，不连接 tmux 或 Handmux API。</p>
-    <section class="card" aria-label="原版 xterm 测试区域">
+    <p>在同一个 Firefox 和输入法中，先测原版，再测候选版。每次点击黑色终端，输入「你好，。，。」并连续敲几次逗号，对照下方输出是否丢字或重复。</p>
+    <p class="warning">只输入测试文字，请勿输入密码、令牌或其他敏感信息。日志包含输入文字，仅保存在本页内存，不会自动上传。</p>
+    <nav aria-label="选择 xterm 5.5.0 测试版本">
+      <a id="original" href="ime.html">原版</a>
+      <a id="candidate" href="ime.html?variant=candidate">候选版</a>
+    </nav>
+    <p class="caption">切换版本会清空当前记录，请先导出 JSON。请附上两份日志并说明系统、输入法和测试文字。</p>
+    <section class="card" aria-label="xterm 测试区域">
+      <h2 id="version">正在加载 xterm 5.5.0…</h2>
       <div id="ime-terminal"></div>
-      <p class="caption">原版 xterm.js 5.5.0；没有本地回显。实际 onData 最近一条：</p>
+      <p class="caption">终端不回显。下方按顺序显示 xterm 发出的文本，最多保留最近 2048 个字符。</p>
+      <pre id="stream" aria-label="连续输出"></pre>
+      <p class="caption">最近一条 onData</p>
       <pre id="output" aria-label="实际 onData">尚无数据</pre>
     </section>
     <label class="probe"><span>记录 early timer 探针</span><input id="probe" type="checkbox" role="switch" checked></label>
-    <p class="caption">此独立页面默认启用版本校验后的私有探针：仅包装 5.5.0 的 _handleAnyTextareaChanges 原定时器，记录 oldValue / newValue、时间和 composition / pending 状态。不改输入、不去重、不补发；探针失败时保持原版可测。做无探针对照时，重新加载后先关闭开关，再输入测试文字。</p>
+    <p class="caption">探针记录输入框变化和定时器执行顺序。候选版在本页试验 <a href="https://github.com/xtermjs/xterm.js/pull/6354">xterm 社区提案 #6354</a> 的输入处理方案，未修改 Handmux 客户端。</p>
     <div class="actions">
       <button id="export" type="button">导出 JSON</button>
       <button id="clear" type="button">清空日志</button>
