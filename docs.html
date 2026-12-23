@@ -366,7 +366,7 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
     <section id="cmd-restore">
       <h2><div class="cmd-sig"><span class="cmd-name">handmux restore</span><span class="cmd-args">[options]</span></div></h2>
       <p data-i18n="rs.p1">handmux silently maintains two redundant copies of the latest tmux workspace metadata. Ordinary changes and deletions handmux can confirm update that current state; a selectable checkpoint is archived only when the computer or tmux environment changes. If the final tmux session disappears outside handmux, it cannot distinguish a deliberate deletion from a crash, so it retains the last state and offers recovery immediately without waiting for a new tmux server or session. Every checkpoint from the latest 24 hours is kept; older history is then trimmed to the newest 10, while the latest valid checkpoint never expires just because of age.</p>
-      <p data-i18n="rs.p2">Restore keeps existing sessions intact. If a name is taken, handmux suggests <code>name-restored</code>, then <code>name-restored-2</code>. On your phone you can edit the suggestion. Open Settings → General → Workspace recovery to choose sessions from a snapshot, even after the one-hour home screen reminder expires or you dismiss it. Newly restored sessions are bound to this device by default. You can turn that off before restoring and open individual sessions from the results.</p>
+      <p data-i18n="rs.p2">Restoring a workspace leaves existing terminals intact. If a name is taken, handmux suggests <code>name-restored</code>, then <code>name-restored-2</code>. On your phone you can edit the suggestion. Open Settings → General → Restore workspace to select terminals from a Handmux snapshot, even after the one-hour home screen reminder expires or you dismiss it. Newly restored terminals are added to this device by default. You can turn that off before restoring and open individual terminals from the results.</p>
       <div class="cb"><pre><b>handmux restore --dry-run</b>                         <i data-i18n="rs.c1"># preview the latest plan</i>
 <b>handmux restore</b>                                  <i data-i18n="rs.c2"># restore; TTY picker, otherwise latest</i>
 <b>handmux restore --list</b>                           <i data-i18n="rs.c3"># list retained checkpoints</i>
@@ -555,7 +555,7 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
     <section id="config-file">
       <h2 data-i18n="cj.h2">Config file</h2>
       <p data-i18n="cj.p1">handmux reads <code>~/.handmux/config.json</code> on every <code>start</code>. Created and maintained by <code>handmux setup</code>; you can also edit it directly. Pass <code>--config PATH</code> to use a different file.</p>
-      <p data-i18n="cj.rex">Rex is experimental and off by default. In <code>handmux setup</code>, open <strong>Terminal backends</strong>, enable Rex, save and run <code>handmux restart</code>. Bind a session marked Rex from a compatible local Rex Server running under the same account. tmux is still required.</p>
+      <p data-i18n="cj.rex">Rex is experimental and off by default. In <code>handmux setup</code>, open <strong>Terminal backends</strong>, enable Rex, save and run <code>handmux restart</code>. Add a terminal marked Rex from a compatible local Rex Server running under the same account. tmux is still required.</p>
       <div class="cb"><pre><i data-i18n="cj.comment">// ~/.handmux/config.json (written by `handmux setup`)</i>
 {
   <span class="k">"tunnel"</span>:        <span class="u">"cloudflare"</span>,     <i data-i18n="cj.f.tun">// "none"|"cloudflare"|"cloudflare-named"|"ssh"|"natapp"|"cpolar"</i>
@@ -891,7 +891,7 @@ const I18N = {
     'op.note-b':'Note:',
     'op.note':'it never starts or stops the handmux server — it\'s purely the tmux-side shortcut (≈ <code>tmux new -A -s</code>, minus the incantation).',
     'rs.p1':'handmux silently maintains two redundant copies of the latest tmux workspace metadata. Ordinary changes and deletions handmux can confirm update that current state; a selectable checkpoint is archived only when the computer or tmux environment changes. If the final tmux session disappears outside handmux, it cannot distinguish a deliberate deletion from a crash, so it retains the last state and offers recovery immediately without waiting for a new tmux server or session. Every checkpoint from the latest 24 hours is kept; older history is then trimmed to the newest 10, while the latest valid checkpoint never expires just because of age.',
-    'rs.p2':'Restore keeps existing sessions intact. If a name is taken, handmux suggests <code>name-restored</code>, then <code>name-restored-2</code>. On your phone you can edit the suggestion. Open Settings → General → Workspace recovery to choose sessions from a snapshot, even after the one-hour home screen reminder expires or you dismiss it. Newly restored sessions are bound to this device by default. You can turn that off before restoring and open individual sessions from the results.',
+    'rs.p2':'Restoring a workspace leaves existing terminals intact. If a name is taken, handmux suggests <code>name-restored</code>, then <code>name-restored-2</code>. On your phone you can edit the suggestion. Open Settings → General → Restore workspace to select terminals from a Handmux snapshot, even after the one-hour home screen reminder expires or you dismiss it. Newly restored terminals are added to this device by default. You can turn that off before restoring and open individual terminals from the results.',
     'rs.c1':'# preview the latest plan','rs.c2':'# restore; TTY picker, otherwise latest','rs.c3':'# list retained checkpoints','rs.c4':'# explicitly choose the latest checkpoint','rs.c5':'# restore one original session',
     'rs.select':'With no explicit checkpoint, one usable checkpoint is selected directly; several checkpoints open a newest-first picker only when stdin/stdout are a TTY, while scripts and SSH non-interactive runs use the latest. <code>--checkpoint</code> skips the picker. <code>--session</code> is repeatable, <code>--dry-run</code> combines with checkpoint/session filters, and <code>--list</code> is used alone.',
     'rs.p3':'Windows, linked windows, panes, working directories and layouts are rebuilt where they can be represented safely. Only verified Claude Code / Codex panes are resumed from persisted agent session IDs. Ordinary panes reopen as shells in their saved directories: commands, arbitrary processes and terminal scrollback are never replayed.',
@@ -960,7 +960,7 @@ const I18N = {
     'th.flag':'Flag','th.desc':'Description','th.def':'Default','th.var':'Variable',
     'cj.h2':'Config file',
     'cj.p1':'handmux reads <code>~/.handmux/config.json</code> on every <code>start</code>. Created and maintained by <code>handmux setup</code>; you can also edit it directly. Pass <code>--config PATH</code> to use a different file.',
-    'cj.rex':'Rex is experimental and off by default. In <code>handmux setup</code>, open <strong>Terminal backends</strong>, enable Rex, save and run <code>handmux restart</code>. Bind a session marked Rex from a compatible local Rex Server running under the same account. tmux is still required.',
+    'cj.rex':'Rex is experimental and off by default. In <code>handmux setup</code>, open <strong>Terminal backends</strong>, enable Rex, save and run <code>handmux restart</code>. Add a terminal marked Rex from a compatible local Rex Server running under the same account. tmux is still required.',
     'cj.comment':'// ~/.handmux/config.json (written by `handmux setup`)',
     'cj.shortcuts':'// Shared across devices; each phone can reorder or remove locally; text declares Enter behavior',
     'cj.f.tun':'// "none"|"cloudflare"|"cloudflare-named"|"ssh"|"natapp"|"cpolar"','cj.f.port':'// server port','cj.f.host':'// bind address',
@@ -1080,12 +1080,12 @@ const I18N = {
     's.c1':'# 仅局域网 — 不对外网暴露','s.c2':'# 公网 https URL（Cloudflare 随机主机名）',
     's.c3':'# 用 8080 端口替代默认的 19999','s.c4':'# 前台运行，Ctrl-C 停止','s.c5':'# 自定义浏览器标签页/主屏名称',
     's.note-b':'注意：','s.note':'参数只是本次覆盖，不会持久化。要永久生效，运行 <code>handmux setup</code> 或直接编辑 <code>~/.handmux/config.json</code>。',
-    'op.p1':'对 tmux 新建/接入命令的友好包装：接入指定会话，<strong>不存在则先创建</strong>。在 tmux 里运行时会拒绝并给出提示（不要在 tmux 里嵌套 tmux）。它的主要用途是反向接力——<strong>手机上新建的</strong>会话，电脑上一条命令即可接管。',
+    'op.p1':'对 tmux 新建/接入命令的友好包装：接入指定会话，<strong>不存在则先创建</strong>。在 tmux 里运行时会拒绝并给出提示（不要在 tmux 里嵌套 tmux）。它的主要用途是反向接力——<strong>手机上新建的</strong>终端，在电脑上运行一条命令就能打开。',
     'op.c1':'# 接入会话 "myproj"——不存在则当场创建',
     'op.note-b':'注意：',
     'op.note':'它绝不启动或停止 handmux 服务——纯粹是 tmux 侧的快捷方式（≈ <code>tmux new -A -s</code>，省去咒语）。',
     'rs.p1':'handmux 会静默维护最新 tmux 工作区元数据的两份容灾副本。日常变动和 handmux 能确认的主动删除只更新当前状态；只有电脑或 tmux 环境换代时才归档可选择的 checkpoint。若最后一个 tmux 会话在 handmux 外消失，无法区分主动删除与崩溃，handmux 会保留最后状态并立即提供恢复，无需等待新 tmux server 或 session 出现。最近 24 小时内的全部保留；更早历史再裁到最新 10 份，最新有效 checkpoint 不会只因过期而消失。',
-    'rs.p2':'恢复会保留现有会话。重名时依次建议 <code>name-restored</code>、<code>name-restored-2</code>，手机上可修改建议名称。即使首页的一小时提示已过期或已选择「不再提示」，仍可从「设置 → 通用 → 工作区恢复」选择快照和会话。本次新恢复的会话默认绑定到当前设备，可在恢复前取消勾选。完成后可从结果页逐个进入。',
+    'rs.p2':'恢复工作区时会保留已有终端。重名时依次建议 <code>name-restored</code>、<code>name-restored-2</code>，手机上可修改建议名称。即使首页的一小时提示已过期或已选择「不再提示」，仍可从「设置 → 通用 → 恢复工作区」选择 Handmux 保存的快照和要恢复的终端。新恢复的终端默认添加到本机，可在恢复前取消勾选。完成后可从结果页逐个进入。',
     'rs.c1':'# 预览最新恢复计划','rs.c2':'# 恢复；TTY 交互选择，非 TTY 用最新','rs.c3':'# 列出保留的 checkpoint','rs.c4':'# 明确选择最新 checkpoint','rs.c5':'# 只恢复一个原始会话',
     'rs.select':'未显式指定 checkpoint 时：只有一份则直接选中；有多份且 stdin/stdout 是 TTY 时按新到旧交互选择，脚本或 SSH 非交互运行则使用最新一份。<code>--checkpoint</code> 跳过选择；<code>--session</code> 可重复；<code>--dry-run</code> 可与 checkpoint/session 过滤组合；<code>--list</code> 独占使用。',
     'rs.p3':'在安全可表达的范围内重建窗口、linked window、窗格、工作目录和布局。只有经过验证的 Claude Code / Codex pane 会用已持久化的 agent session ID 续接。普通 pane 只在原目录打开 shell：不会重放命令、任意进程或终端输出。',
@@ -1154,7 +1154,7 @@ const I18N = {
     'th.flag':'参数','th.desc':'说明','th.def':'默认值','th.var':'变量',
     'cj.h2':'配置文件',
     'cj.p1':'每次 <code>start</code> 都会读取 <code>~/.handmux/config.json</code>，由 <code>handmux setup</code> 创建和维护，也可直接手动编辑。用 <code>--config PATH</code> 使用其他文件。',
-    'cj.rex':'Rex 为实验性功能，默认关闭。在 <code>handmux setup</code> 的<strong>终端后端</strong>中开启 Rex，保存后运行 <code>handmux restart</code>。本机同一账号下有兼容的 Rex Server 运行时，即可绑定带 Rex 标签的会话。仍需安装 tmux。',
+    'cj.rex':'Rex 为实验性功能，默认关闭。在 <code>handmux setup</code> 的<strong>终端后端</strong>中开启 Rex，保存后运行 <code>handmux restart</code>。本机同一账号下有兼容的 Rex Server 运行时，即可添加带 Rex 标签的终端。仍需安装 tmux。',
     'cj.comment':'// ~/.handmux/config.json（由 `handmux setup` 生成）',
     'cj.shortcuts':'// 所有设备共享；每台手机可在本机排序或移除；文字必须明确是否回车',
     'cj.f.tun':'// "none"|"cloudflare"|"cloudflare-named"|"ssh"|"natapp"|"cpolar"','cj.f.port':'// 服务器端口','cj.f.host':'// 绑定地址',
@@ -1239,12 +1239,14 @@ const I18N = {
   }
 };
 
+I18N.en['cc.lens-p'] += ' To continue a conversation when creating an Agent, choose History and select a conversation saved by the Agent in the current directory. Restore workspace in Settings rebuilds the terminal layout from a Handmux snapshot. It does not roll conversations back to the snapshot time.';
+I18N.zh['cc.lens-p'] += ' 新建 Agent 时，点「选历史」可从 Agent 在当前目录下保存的历史对话中选择一条，点「继续对话」启动。设置中的「恢复工作区」按 Handmux 快照重建终端布局，不会把对话回滚到快照保存时。';
 I18N.en['cc.lens-p'] += ' On desktop, <code>Shift+Enter</code> focuses the composer or inserts a newline when already focused, <code>Enter</code> sends, and <code>Esc</code> releases focus without stopping the Agent.';
 I18N.zh['cc.lens-p'] += ' 电脑端可用 <code>Shift+Enter</code> 聚焦输入框，聚焦后该组合键换行，<code>Enter</code> 发送，<code>Esc</code> 只取消聚焦而不会停止 Agent。';
-I18N.en['cc.lens-p'] += ' The Codex context popover also offers a confirmed Restart session action. Handmux stops Codex only after verifying the pane and process identity, then resumes the same session and keeps its history. The current task is interrupted and is never resent automatically; new sends stay paused until the managed session is ready. Progress stays visible during startup, with a terminal reminder after 30 seconds. Upgrade or trust prompts require manual confirmation in the terminal. If safe automatic recovery cannot complete, copy the recovery command or continue in the terminal.';
-I18N.zh['cc.lens-p'] += ' Codex 上下文弹窗还提供需确认的“重启会话”操作。Handmux 会先核验分屏和进程身份，只在确认安全后结束 Codex，再恢复同一会话并保留历史。当前任务会中断且不会自动重发；托管会话重新就绪前会暂停新消息。启动期间持续显示进度，30 秒后提示前往终端；遇升级或信任提示需在终端手动确认。若无法安全自动恢复，可复制恢复命令或前往终端继续。';
-I18N.en['cc.lens-p'] += ' For a project Codex Agent, Restart session first checks that the saved conversation can be restored. It then stops the Agent and resumes that conversation in a new project pane. If the Agent stops but does not restart, choose Resume from the project Agent menu.';
-I18N.zh['cc.lens-p'] += ' 重启项目 Codex Agent 时，Handmux 会先确认原会话可恢复，再停止 Agent，在新的项目窗格中恢复同一会话。若已停止但未能恢复，可在项目 Agent 菜单中选择“恢复运行”。';
+I18N.en['cc.lens-p'] += ' The Codex context popover also offers a confirmed Restart Agent action. Handmux stops Codex only after verifying the pane and process identity, then resumes the same session and keeps its history. The current task is interrupted and is never resent automatically; new sends stay paused until the managed session is ready. Progress stays visible during startup, with a terminal reminder after 30 seconds. Upgrade or trust prompts require manual confirmation in the terminal. If safe automatic recovery cannot complete, copy the recovery command or continue in the terminal.';
+I18N.zh['cc.lens-p'] += ' Codex 上下文弹窗还提供需确认的“重启 Agent”操作。Handmux 会先核验分屏和进程身份，只在确认安全后结束 Codex，再继续原对话并保留历史。当前任务会中断且不会自动重发；对话视图重新就绪前会暂停新消息。启动期间持续显示进度，30 秒后提示前往终端；遇升级或信任提示需在终端手动确认。若无法安全自动恢复，可复制恢复命令或前往终端继续。';
+I18N.en['cc.lens-p'] += ' For a project Codex Agent, Restart Agent first checks that the saved conversation can be restored. It then stops the Agent and resumes that conversation in a new project pane. If the Agent stops but does not restart, choose Continue previous conversation from the project Agent menu.';
+I18N.zh['cc.lens-p'] += ' 重启项目 Codex Agent 时，Handmux 会先确认可以继续原对话，再停止 Agent，在新的项目分屏中继续原对话。若已停止但未能重启，可在项目 Agent 菜单中选择“继续原对话”。';
 I18N.en['cc.lens-p'] += ' For Agents that support the corresponding native commands, the same context popover offers Compact session and New session. Compact keeps the current session; New session requires confirmation and does not delete previous session history.';
 I18N.zh['cc.lens-p'] += ' Agent 支持对应原生命令时，同一上下文弹窗还提供“压缩会话”和“新会话”。压缩继续当前会话；新会话需确认，旧会话历史不会删除。';
 I18N.en['cc.code-copy-p'] = 'Code blocks in documents and conversation replies offer one-click copying. The copy button stays fixed while the code scrolls horizontally.';
