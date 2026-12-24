@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>handmux docs — CLI reference</title>
-<meta name="description" content="Complete CLI reference for handmux: commands, flags, tunnels, config file, agent integration. · handmux 完整命令参考：命令、参数、隧道、配置文件、agent 集成。">
+<title>handmux — User guide and CLI reference</title>
+<meta name="description" content="Connect your phone, open terminals, resume Agent conversations and manage access. · handmux 使用手册：手机连接、项目与终端、继续 Agent 对话、访问管理及命令参考。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handmux.com/docs">
-<meta property="og:title" content="handmux docs — CLI reference">
-<meta property="og:description" content="Complete CLI reference for handmux: commands, flags, tunnels, config file, agent integration. · handmux 完整命令参考：命令、参数、隧道、配置文件、agent 集成。">
-<meta property="og:image" content="https://handmux.com/og-card.png?v=2">
+<meta property="og:title" content="handmux — User guide and CLI reference">
+<meta property="og:description" content="Connect your phone, open terminals, resume Agent conversations and manage access. · handmux 使用手册：手机连接、项目与终端、继续 Agent 对话、访问管理及命令参考。">
+<meta property="og:image" content="https://handmux.com/og-card.png?v=4">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://handmux.com/og-card.png?v=2">
-<meta name="theme-color" content="#0a0b09">
+<meta name="twitter:image" content="https://handmux.com/og-card.png?v=4">
+<meta name="theme-color" content="#060d14">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <!-- Preload the brand wordmark font so it paints in Fredoka from the first frame (no fallback flash). -->
@@ -20,18 +20,18 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root {
-  --bg: #0a0b09; --bg-1: #111310; --bg-2: #181b15;
-  --ink: #ece6d4; --dim: #8f8b76; --faint: #5c5a4d;
+  --bg: #060d14; --bg-1: #0b1621; --bg-2: #132230;
+  --ink: #f1f7fb; --dim: #b1c4d5; --faint: #899fb3;
   --amber: #ffb454; --amber-deep: #d98a2b;
-  --green: #74e6a0; --green-deep: #46d6a2;
-  --pink: #e879a6; --blue: #6ea8ff; --line: #2a2b22;
+  --green: #73ebcf; --green-deep: #68ebcf;
+  --pink: #e879a6; --blue: #6ea8ff; --line: #233544;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
-  --display: "Martian Mono", ui-monospace, monospace;
+  --display: system-ui, sans-serif;
   --sidebar-w: 224px; --topbar-h: 53px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 
 /* topbar */
 .topbar { position: sticky; top: 0; z-index: 50; background: var(--bg-1); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); height: var(--topbar-h); }
@@ -55,10 +55,10 @@ body { background: var(--bg); color: var(--ink); font-family: var(--mono); font-
 .lang-btn:hover { color: var(--green); }
 .lang-chevron { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
 .lang-drop.open .lang-chevron { transform: rotate(180deg); }
-.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); background: #141610; border: 1px solid var(--line); min-width: 86px; z-index: 200; padding: 4px 0; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); background: var(--bg-2); border: 1px solid var(--line); min-width: 86px; z-index: 200; padding: 4px 0; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
 .lang-menu[hidden] { display: none; }
 .lang-opt { display: block; width: 100%; padding: 7px 14px; background: none; border: none; color: var(--dim); font-family: var(--mono); font-size: 13px; text-align: left; cursor: pointer; white-space: nowrap; }
-.lang-opt:hover { color: var(--ink); background: rgba(116,230,160,.05); }
+.lang-opt:hover { color: var(--ink); background: rgba(104,235,207,.05); }
 .lang-opt.on { color: var(--green); }
 
 /* layout */
@@ -72,42 +72,42 @@ body { background: var(--bg); color: var(--ink); font-family: var(--mono); font-
 .nav-grp-label { font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); padding: 0 20px 7px; display: block; }
 .nav-link { display: block; padding: 4px 20px; color: var(--dim); text-decoration: none; font-size: 12.5px; transition: color .15s; border-right: 2px solid transparent; }
 .nav-link:hover { color: var(--ink); }
-.nav-link.active { color: var(--green); border-right-color: var(--green); background: rgba(116,230,160,.05); }
+.nav-link.active { color: var(--green); border-right-color: var(--green); background: rgba(104,235,207,.05); }
 .nav-link.sub { padding-left: 34px; font-size: 12px; }
 .nav-link code { font-size: 11.5px; }
 
 /* content */
 .content { padding: 44px 52px 100px; min-width: 0; }
 .page-eyebrow { font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--green-deep); margin-bottom: 10px; }
-.content h1 { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -.03em; margin-bottom: 12px; }
+.content h1 { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -.03em; margin-bottom: 12px; }
 .page-lead { color: var(--dim); font-size: 15px; margin-bottom: 36px; max-width: 68ch; }
-.page-lead code { font-size: .9em; color: var(--green); background: rgba(116,230,160,.08); border: 1px solid rgba(116,230,160,.2); padding: 1px 5px; }
+.page-lead code { font-size: .9em; color: var(--green); background: rgba(104,235,207,.08); border: 1px solid rgba(104,235,207,.2); padding: 1px 5px; }
 
 .content section { scroll-margin-top: 72px; }
-.content h2 { font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: -.01em; color: var(--green-deep); margin: 52px 0 14px; padding-top: 52px; border-top: 1px solid var(--line); }
+.content h2 { font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -.01em; color: var(--green-deep); margin: 52px 0 14px; padding-top: 52px; border-top: 1px solid var(--line); }
 .content h2.first { margin-top: 0; padding-top: 0; border-top: none; }
-.content h3 { font-family: var(--display); font-weight: 600; font-size: 13.5px; color: var(--ink); margin: 28px 0 10px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.content h3 .badge { font-family: var(--display); font-size: 10px; font-weight: 600; padding: 1px 8px; letter-spacing: .08em; border: 1px solid rgba(116,230,160,.3); color: var(--green); background: rgba(116,230,160,.08); }
+.content h3 { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--ink); margin: 28px 0 10px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.content h3 .badge { font-family: var(--display); font-size: 10px; font-weight: 600; padding: 1px 8px; letter-spacing: .08em; border: 1px solid rgba(104,235,207,.3); color: var(--green); background: rgba(104,235,207,.08); }
 .content h3 .dim-badge { color: var(--faint); font-weight: 400; font-size: 12px; border: none; background: none; padding: 0; }
 .content p { color: var(--dim); margin-bottom: 12px; max-width: 74ch; }
 .content p b, .content p strong { color: var(--ink); font-weight: 500; }
-.content a { color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(116,230,160,.3); }
+.content a { color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(104,235,207,.3); }
 .content a:hover { border-bottom-color: var(--green); }
 .content ul, .content ol { color: var(--dim); padding-left: 20px; margin-bottom: 14px; }
 .content li { margin-bottom: 5px; max-width: 72ch; }
 .content li b, .content li strong { color: var(--ink); font-weight: 500; }
-.content code { font-family: var(--mono); font-size: .875em; color: var(--green); background: rgba(116,230,160,.08); border: 1px solid rgba(116,230,160,.2); padding: 1px 5px; }
+.content code { font-family: var(--mono); font-size: .875em; color: var(--green); background: rgba(104,235,207,.08); border: 1px solid rgba(104,235,207,.2); padding: 1px 5px; }
 .content pre code { background: none; border: none; padding: 0; color: inherit; font-size: 1em; }
 em { font-style: italic; color: var(--ink); }
 
 /* cmd heading */
 .cmd-sig { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.cmd-name { font-family: var(--mono); font-size: 15px; color: var(--green); background: rgba(116,230,160,.08); border: 1px solid rgba(116,230,160,.22); padding: 3px 12px; }
+.cmd-name { font-family: var(--mono); font-size: 15px; color: var(--green); background: rgba(104,235,207,.08); border: 1px solid rgba(104,235,207,.22); padding: 3px 12px; }
 .cmd-args { color: var(--faint); font-size: 13px; }
 
 /* code block */
-.cb { background: #0c0e0a; border: 1px solid var(--line); padding: 16px 20px; margin: 14px 0; overflow-x: auto; font-size: 12.5px; line-height: 1.85; }
-.cb pre { color: var(--dim); white-space: pre; }
+.cb { border-radius: 12px; background: #09121c; border: 1px solid var(--line); padding: 16px 20px; margin: 14px 0; overflow-x: auto; font-size: 12.5px; line-height: 1.85; }
+.cb pre { font-family: var(--mono); color: var(--dim); white-space: pre; }
 .cb pre b { color: var(--green); font-weight: 500; }
 .cb pre i { color: var(--faint); font-style: normal; }
 .cb pre .u { color: var(--ink); }
@@ -115,9 +115,9 @@ em { font-style: italic; color: var(--ink); }
 .cb pre .a { color: var(--amber); }
 /* install-method tabs (npm / Homebrew) */
 .qs-install { margin: 14px 0; }
-.qs-install .qs-c { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--faint); margin-bottom: 8px; }
+.qs-install p { font-size: 14px; }
 .pm-tabs { display: inline-flex; gap: 4px; padding: 3px; margin-bottom: 8px; border: 1px solid var(--line); background: var(--bg-2); border-radius: 9px; }
-.pm-tab { font-family: var(--mono); font-size: 12.5px; line-height: 1; color: var(--dim); background: transparent; border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer; transition: background .15s, color .15s; }
+.pm-tab { font-family: var(--mono); font-size: 12.5px; line-height: 1; color: var(--dim); background: transparent; border: 0; border-radius: 6px; padding: 11px 16px; cursor: pointer; transition: background .15s, color .15s; }
 .pm-tab:hover { color: var(--ink); }
 .pm-tab[aria-selected="true"] { background: var(--bg); color: var(--green); box-shadow: inset 0 0 0 1px var(--green-deep); }
 .qs-install .cb { margin-top: 0; }
@@ -126,7 +126,7 @@ em { font-style: italic; color: var(--ink); }
 /* table */
 .tbl { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12.5px; }
 .tbl th { text-align: left; color: var(--faint); font-weight: 500; padding: 6px 12px; border-bottom: 1px solid var(--line); font-family: var(--display); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-.tbl td { padding: 8px 12px; border-bottom: 1px solid rgba(42,43,34,.6); vertical-align: top; }
+.tbl td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .tbl tr:last-child td { border-bottom: none; }
 .tbl td:first-child { color: var(--green); white-space: nowrap; }
 .tbl td.amber { color: var(--amber); }
@@ -134,27 +134,9 @@ em { font-style: italic; color: var(--ink); }
 .tbl td:nth-child(3) { color: var(--faint); font-size: 12px; white-space: nowrap; }
 .tbl tr:hover td { background: rgba(255,255,255,.015); }
 
-/* comparison table — handmux vs wrapper apps vs the official app */
-.cmp-wrap { margin: 14px 0; border: 1px solid var(--line); overflow-x: auto; }
-.cmp { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 12.5px; line-height: 1.55; }
-.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
-.cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: none; }
-.cmp thead th { font-family: var(--display); font-weight: 600; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); background: var(--bg-1); }
-.cmp thead th.hm { color: var(--green); }
-.cmp td.hm, .cmp thead th.hm { background: rgba(116,230,160,.055); }
-.cmp tbody th { font-weight: 500; color: var(--ink); width: 140px; }
-.cmp td { color: var(--dim); }
-.cmp td.hm { color: var(--ink); }
-.cmp td b { color: var(--ink); font-weight: 500; }
-.cmp .mk { font-family: var(--display); font-weight: 700; }
-.cmp .mk.ok { color: var(--green); }
-.cmp .mk.warn { color: var(--amber); }
-.cmp-note { font-size: 12px; color: var(--faint); max-width: none; }
-.cmp-note a { color: var(--dim); }
-
 /* callout */
 .note { border-left: 2px solid var(--amber); background: rgba(255,180,84,.055); padding: 11px 16px; margin: 16px 0; font-size: 13px; color: var(--dim); }
-.note.tip { border-color: var(--green); background: rgba(116,230,160,.055); }
+.note.tip { border-color: var(--green); background: rgba(104,235,207,.055); }
 .note p { margin: 0; max-width: none; color: inherit; }
 .note b { color: var(--amber); font-weight: 600; }
 .note.tip b { color: var(--green); }
@@ -184,6 +166,10 @@ em { font-style: italic; color: var(--ink); }
 
   /* content */
   .content { padding: 24px 16px 60px; }
+  .content section { scroll-margin-top: 106px; }
+  .cb { padding: 14px; }
+  .topbar nav { gap: 12px; }
+  .nav-docs { margin-left: 0; }
 
   /* tables: contained scroll, no page bleed */
   .tbl { display: block; overflow-x: auto; white-space: nowrap; }
@@ -233,7 +219,17 @@ em { font-style: italic; color: var(--ink); }
       <a class="nav-link" href="#windows" data-i18n="l.win">Windows (WSL2)</a>
     </div>
     <div class="nav-grp">
+      <span class="nav-grp-label" data-i18n="guide.label">Using handmux</span>
+      <a class="nav-link" href="#projects" data-i18n="guide.projects">Projects and terminals</a>
+      <a class="nav-link" href="#history" data-i18n="guide.history">Continue a conversation</a>
+      <a class="nav-link" href="#chat" data-i18n="guide.chat">Agent chat</a>
+      <a class="nav-link" href="#files" data-i18n="guide.files">Files, Git and previews</a>
+      <a class="nav-link" href="#claude-code" data-i18n="guide.claude-code">Inbox and notifications</a>
+      <a class="nav-link" href="#usage" data-i18n="guide.usage">Usage and API balances</a>
+    </div>
+    <div class="nav-grp">
       <span class="nav-grp-label" data-i18n="g.cmds">Commands</span>
+      <a class="nav-link" href="#cmd-auth"><code>auth</code></a>
       <a class="nav-link" href="#cmd-start"><code>start</code></a>
       <a class="nav-link" href="#cmd-open"><code>open</code></a>
       <a class="nav-link" href="#cmd-restore"><code>restore</code></a>
@@ -244,10 +240,12 @@ em { font-style: italic; color: var(--ink); }
       <a class="nav-link" href="#cmd-config"><code>config</code></a>
       <a class="nav-link" href="#cmd-update"><code>update</code></a>
       <a class="nav-link" href="#cmd-agent"><code>agent</code></a>
+      <a class="nav-link" href="#script-push"><code>push</code></a>
       <a class="nav-link" href="#cmd-service"><code>service</code></a>
     </div>
     <div class="nav-grp">
       <span class="nav-grp-label" data-i18n="g.ref">Reference</span>
+      <a class="nav-link" href="#browser" data-i18n="br.h2">Web preview</a>
       <a class="nav-link" href="#flags" data-i18n="l.flags">Flags</a>
       <a class="nav-link" href="#config-file" data-i18n="l.cfgfile">Config file</a>
       <a class="nav-link" href="#tunnels" data-i18n="l.tunnels">Tunnels</a>
@@ -260,45 +258,42 @@ em { font-style: italic; color: var(--ink); }
       <a class="nav-link" href="#env-vars" data-i18n="l.env">Env variables</a>
     </div>
     <div class="nav-grp">
-      <span class="nav-grp-label" data-i18n="g.int">Integrations</span>
-      <a class="nav-link" href="#cmd-agent">Pi</a>
-      <a class="nav-link" href="#claude-code">Claude Code</a>
-    </div>
-    <div class="nav-grp">
       <span class="nav-grp-label" data-i18n="g.comm">Community</span>
       <a class="nav-link" href="#feedback" data-i18n="l.feedback">Feedback</a>
     </div>
   </nav>
 
   <div class="content">
-    <div class="page-eyebrow" data-i18n="page.eyebrow">CLI Reference</div>
+    <div class="page-eyebrow" data-i18n="page.eyebrow">User guide &amp; CLI</div>
     <h1 data-i18n="page.h1">Documentation</h1>
-    <p class="page-lead" data-i18n="page.lead">Complete reference for the <code>handmux</code> CLI. Install once, configure once with <code>handmux setup</code>, run forever.</p>
+    <p class="page-lead" data-i18n="page.lead">Keep the computer running handmux awake and online. For your first connection, use the same trusted network on both devices. See <a href="#windows">Windows (WSL2)</a> or <a href="#tunnels">remote access</a> for other setups.</p>
 
     <!-- QUICK START -->
     <section id="quickstart">
       <h2 class="first" data-i18n="qs.h2">Quick start</h2>
-      <p data-i18n="qs.p">Three steps. If you already have <code>tmux</code>, step one is done.</p>
-      <div class="cb"><pre><i data-i18n="qs.c1"># 1 — check prerequisites</i>
-node -v   <i data-i18n="qs.n1"># need Node ≥ 22.16  →  nodejs.org</i>
-tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></pre></div>
-
+      <h3 data-i18n="qs.install">1. Install and start handmux on your computer</h3>
       <div class="qs-install">
-        <i class="qs-c" data-i18n="qs.c2"># 2 — install</i>
         <div class="pm-tabs" role="tablist" aria-label="install method">
           <button class="pm-tab" role="tab" aria-selected="true" data-pm="npm">npm</button>
           <button class="pm-tab" role="tab" aria-selected="false" data-pm="brew">Homebrew</button>
         </div>
-        <div class="cb pm-panel" data-pm="npm"><pre><b>npm i -g handmux</b></pre></div>
-        <div class="cb pm-panel" data-pm="brew" hidden><pre><b>brew install handmux/tap/handmux</b>   <i data-i18n="qs.c2b"># macOS · Linux (if you already use Homebrew)</i></pre></div>
+        <div class="pm-panel" data-pm="npm">
+          <p data-i18n="qs.npm">Check that <code>node -v</code> reports 22.16 or later and <code>tmux -V</code> reports 3.0 or later. <a href="#requirements">Requirements</a></p>
+          <div class="cb"><pre><b>npm i -g handmux</b>
+<b>handmux start</b></pre></div>
+        </div>
+        <div class="pm-panel" data-pm="brew" hidden>
+          <p data-i18n="qs.brew">On macOS, Homebrew installs Node and tmux along with handmux. You can also use Homebrew on Linux.</p>
+          <div class="cb"><pre><b>brew install handmux/tap/handmux</b>
+<b>handmux start</b></pre></div>
+        </div>
       </div>
-
-      <div class="cb"><pre><i data-i18n="qs.c3"># 3 — run (LAN-only by default, zero config)</i>
-<b>handmux start</b>
-
-<i data-i18n="qs.c4"># reach it from anywhere:</i>
-<b>handmux start --tunnel cloudflare</b></pre></div>
-      <div class="note tip"><p><b data-i18n="qs.tip-b">Tip:</b> <span data-i18n="qs.tip">scan the QR with your phone camera — it encodes the token so you sign in automatically.</span></p></div>
+      <h3 data-i18n="qs.connect">2. Connect your phone</h3>
+      <p data-i18n="qs.scan">Scan the QR code on your computer to open the address. Enter the token displayed separately. Keep it private.</p>
+      <p data-i18n="qs.authorize">If prompted to authorize your device, keep the page open. Run <code>handmux auth device add</code> on your computer and enter the six-digit code from your phone. Verify the details and approve only your own device. <a href="#cmd-auth">Manage access</a></p>
+      <h3 data-i18n="qs.check">3. Check your connection</h3>
+      <p data-i18n="qs.try">In <a href="#projects">Terminals</a>, open a running tmux session. If the output matches your computer, you are connected. No session yet? Create a terminal and run <code>pwd</code> to see the working directory on your computer.</p>
+      <p data-i18n="qs.next"><a href="#history">Continue a chat</a> · <a href="#claude-code">Check the inbox</a> · <a href="#browser">Preview a site</a> · <a href="#usage">Check usage</a> · <a href="#cmd-restore">Restore a workspace</a></p>
     </section>
 
     <!-- ADD TO HOME SCREEN -->
@@ -311,7 +306,7 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
         <li data-i18n="a2h.ios2">Tap “More”, or scroll down the actions list.</li>
         <li data-i18n="a2h.ios3">Choose “Add to Home Screen”, then “Add”.</li>
       </ol>
-      <div class="note"><p><b data-i18n="a2h.ios-note-b">Note:</b> <span data-i18n="a2h.ios-note">only Safari can install a PWA on iOS. If you opened the link in another browser, reopen it in Safari first.</span></p></div>
+      <div class="note"><p><b data-i18n="a2h.ios-note-b">Note:</b> <span data-i18n="a2h.ios-note">If the browser does not offer this action, reopen the link in Safari. Open the installed app to enable notifications.</span></p></div>
       <h3 data-i18n="a2h.and-h">Android — Chrome</h3>
       <p data-i18n="a2h.and-p">Tap the browser menu (⋮) and choose “Install app” / “Add to Home screen” — or accept the install banner if it appears.</p>
     </section>
@@ -341,12 +336,81 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
       <div class="note"><p><b data-i18n="win.n2-b">Autostart needs systemd.</b> <span data-i18n="win.n2"><code>handmux service</code> uses systemd; enable it once by adding <code>[boot]</code> / <code>systemd=true</code> to <code>/etc/wsl.conf</code>, then <code>wsl --shutdown</code>. Without it, just run <code>handmux start</code> in a terminal you keep open.</span></p></div>
     </section>
 
+    <section id="projects">
+      <h2 data-i18n="guide.projects">Projects and terminals</h2>
+      <p data-i18n="guide.terminal">Open the sidebar and choose <strong>Terminals</strong> to connect to a running tmux session or create a terminal. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the same terminal named <code>myproj</code>.</p>
+      <p data-i18n="guide.project">Choose <strong>Projects</strong> to organize work by directory. Add an existing project or choose a directory and give it a name. From the project home, create a terminal for commands or an Agent with a name and responsibilities. Open the same project on another device to find its Agents and terminals.</p>
+      <p data-i18n="guide.move">Before moving a running pane into a project, check the source pane and destination. Moving the last pane closes its original window. Removing a project from this device leaves it running. Deleting the project affects all devices and closes its Agents and terminals, but keeps the files.</p>
+      <h3 data-i18n="guide.panes">Managing panes</h3>
+      <p data-i18n="guide.layout">Long-press a window to change its size. To resize one pane without changing the whole window, open the pane map and long-press that pane. Scroll up in a terminal to read earlier output, then return to the bottom to follow it live.</p>
+      <p data-i18n="guide.keys">On desktop, type directly into the terminal. Press <code>Shift+Enter</code> to focus the draft box or insert a line break there, <code>Enter</code> to send and <code>Esc</code> to return to direct input. In direct mode, <code>Ctrl+C</code> interrupts the running command.</p>
+      <p data-i18n="guide.rex">To try local Rex terminals, enable Rex under Terminal backend in <code>handmux setup</code>, then restart handmux. This experimental option shows Rex sessions under the current computer account. Workspace snapshots cover tmux only.</p>
+    </section>
+
+    <section id="history">
+      <h2 data-i18n="guide.history">Continue a conversation</h2>
+      <p data-i18n="guide.resume">In a project or terminal, choose <strong>New Agent</strong>, select Codex, Claude Code, CodeBuddy or Pi, and choose <strong>History</strong>. You can also choose an Agent when creating a window. Check the working directory first. Each Agent keeps its own conversation history.</p>
+      <p data-i18n="guide.pick">Search the titles of the 100 most recently active conversations in this directory. Select one and choose <strong>Continue conversation</strong>. For a dimmed entry, check its status. Open a running conversation in the original terminal or an occupied one in its project.</p>
+      <h3 data-i18n="guide.transfer">Moving an Agent into tmux</h3>
+      <p data-i18n="guide.takeover">If the inbox offers <strong>Continue in terminal</strong> for an Agent outside tmux, choose an available tmux terminal or create one. Leave the new name blank for automatic naming. If asked to select history, verify the conversation before confirming. Once the new session loads it, handmux tries to end the original process. This may interrupt unfinished work.</p>
+      <p data-i18n="guide.restart"><strong>Restart Agent</strong> interrupts the current Codex task and resumes the same conversation without resending the task. Check the terminal for trust or upgrade prompts. To rebuild terminals after a reboot, use <a href="#cmd-restore">Restore workspace</a>. It does not roll conversations back to the snapshot time.</p>
+    </section>
+
+    <section id="chat">
+      <h2 data-i18n="guide.chat">Agent chat</h2>
+      <p data-i18n="guide.chatstart">Check <a href="#cmd-agent">Agent integrations</a> first. When chat is available, switch between the terminal and conversation to follow output, reply to questions and review permission requests. Available controls depend on the Agent. If a prompt requires terminal input, switch back to the terminal.</p>
+      <h3 data-i18n="guide.send">Messages and tasks</h3>
+      <p data-i18n="guide.scheduled">While an Agent is working, queue your next instruction. You can edit or remove pending messages. To send later, schedule a one-time or repeating message. The computer handles delivery while your browser is closed, so keep handmux and the target session running.</p>
+      <p data-i18n="guide.delivery">If delivery is uncertain, check the conversation before sending again to avoid a duplicate. In a desktop browser, press <code>Shift+Enter</code> to focus the composer or insert a new line, <code>Enter</code> to send and <code>Esc</code> to leave the composer.</p>
+      <h3 data-i18n="guide.context">Context and models</h3>
+      <p data-i18n="guide.details">Tap the context ring to check usage and session details. For supported Agents, <strong>Compact context</strong> keeps the conversation, while <strong>New conversation</strong> starts with an empty context and retains the earlier history.</p>
+      <p data-i18n="guide.codex">In Codex, check the running session version and working directory in session details. The model picker offers reasoning effort and Fast when supported. Use <code>/goal</code> to manage a persistent task goal, or <code>/goal &lt;objective&gt;</code> to set one.</p>
+      <h3 data-i18n="guide.read">Read and share</h3>
+      <p data-i18n="guide.markdown">Jump to the start of a long answer, then return to the bottom to follow new output. Answers can include tables, formulas and Mermaid diagrams. Tap a diagram to zoom in or inspect its source. Long-press text to select it or copy the Markdown of a completed answer.</p>
+      <p data-i18n="guide.share">Choose <strong>Share conversation</strong> below a completed answer to create a long screenshot. Choose whether to include the question, check the preview for sensitive information, then save or share. Very long answers split into multiple images.</p>
+    </section>
+
+    <section id="files">
+      <h2 data-i18n="guide.files">Files, Git and previews</h2>
+      <p data-i18n="guide.edit">Open a file from a link or the file list. Search and copy source code, toggle wrapping, edit Markdown or HTML, and download the original file. You can also upload files from your phone to the computer.</p>
+      <p data-i18n="guide.git">In Git, inspect changed files, compare branches or open a commit to review its diff. To check the result in a browser, open a static folder or a development server in <a href="#browser">Web preview</a>. For a server bound to the computer’s localhost, configure the computer proxy first.</p>
+    </section>
+
+    <section id="claude-code">
+      <h2 data-i18n="guide.claude-code">Inbox and notifications</h2>
+      <p data-i18n="guide.status">In the inbox, open a <strong>Needs you</strong> item to review a permission request or answer a question. Open a completed task to read its final answer. For Claude Code and CodeBuddy, enable the <a href="#cmd-agent">integration</a> and start a new session so the hooks load.</p>
+      <p data-i18n="guide.push">Configure Web Push in <code>handmux setup</code>. Open handmux over HTTPS, enable push notifications in Settings and allow notifications on each device. On iPhone, open it from the <a href="#add-to-home">Home Screen</a> first. For build alerts, use <a href="#script-push">handmux push</a>.</p>
+    </section>
+
+    <section id="usage">
+      <h2 data-i18n="guide.usage">Usage and API balances</h2>
+      <p data-i18n="guide.subscription">Open <strong>Usage → Subscriptions</strong> to check Claude Code and Codex limits and reset times. To collect Claude Code usage, run <a href="#cmd-setup">handmux setup</a> on the computer and follow the prompts to set up the usage capturer. Start a new Claude Code session to load it. handmux reads Codex limits automatically.</p>
+      <p data-i18n="guide.refresh">Refresh one subscription from its card menu. If the provider is unavailable, check the last update time before relying on the displayed values.</p>
+      <p data-i18n="guide.balance">In <strong>Usage → API</strong>, add a DeepSeek or Moonshot (Kimi) account to see its balance. Adding or replacing a key requires HTTPS or localhost. The computer stores the key and never sends it back to your phone.</p>
+    </section>
+
+    <section id="cmd-auth">
+      <h2 data-i18n="guide.cmd-auth">handmux auth</h2>
+      <p data-i18n="guide.auth">The Token grants access to a writable terminal when device protection is off. Keep it private. With protection enabled, open handmux in the browser you want to authorize and enter the Token. On the computer, run <code>handmux auth device add</code>, enter the six-digit code shown in that browser, check the details and confirm the device name and expiry. An already authorized device can also approve a new one.</p>
+      <div class="cb"><pre><b>handmux auth device status</b>
+<b>handmux auth device add</b>
+<b>handmux auth device list</b>
+<b>handmux auth device edit &lt;id&gt; --name phone</b>
+<b>handmux auth device revoke &lt;id&gt;</b></pre></div>
+      <p data-i18n="guide.origin">If the address is rejected, verify the scheme, hostname and port before adding it. Use an HTTPS address you control for public access. Device and address protection have separate CLI switches. Check their status before making changes.</p>
+      <div class="cb"><pre><b>handmux auth address status</b>
+<b>handmux auth address add https://handmux.example.com</b>
+<b>handmux auth address remove https://handmux.example.com</b>
+<b>handmux auth address on</b>
+<b>handmux auth device on</b></pre></div>
+    </section>
+
     <!-- CMD: START -->
     <section id="cmd-start">
       <h2><div class="cmd-sig"><span class="cmd-name">handmux start</span><span class="cmd-args">[flags]</span></div></h2>
       <p data-i18n="s.p1">Start the server and tunnel. Reads <code>~/.handmux/config.json</code> if it exists; any flag overrides one value for this run only and is never persisted.</p>
-      <p data-i18n="s.p2">With no config file, starts LAN-only (<code>--tunnel none</code>), auto-generates a token, and prints the URL + QR code. Use <code>handmux setup</code> to persist settings.</p>
-      <div class="cb"><pre><b>handmux start</b>                        <i data-i18n="s.c1"># LAN-only — nothing exposed to the internet</i>
+      <p data-i18n="s.p2">Without a tunnel, use the LAN address on a trusted network. The QR code contains the address only. Keep the separately printed Token private and redact it from screenshots.</p>
+      <div class="cb"><pre><b>handmux start</b>                        <i data-i18n="s.c1"># no tunnel by default</i>
 <b>handmux start --tunnel cloudflare</b>    <i data-i18n="s.c2"># public https URL (random Cloudflare hostname)</i>
 <b>handmux start --port 8080</b>            <i data-i18n="s.c3"># listen on port 8080 instead of 19999</i>
 <b>handmux start -f</b>                     <i data-i18n="s.c4"># foreground mode — Ctrl-C to stop</i>
@@ -365,17 +429,16 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
     <!-- CMD: RESTORE -->
     <section id="cmd-restore">
       <h2><div class="cmd-sig"><span class="cmd-name">handmux restore</span><span class="cmd-args">[options]</span></div></h2>
-      <p data-i18n="rs.p1">handmux silently maintains two redundant copies of the latest tmux workspace metadata. Ordinary changes and deletions handmux can confirm update that current state; a selectable checkpoint is archived only when the computer or tmux environment changes. If the final tmux session disappears outside handmux, it cannot distinguish a deliberate deletion from a crash, so it retains the last state and offers recovery immediately without waiting for a new tmux server or session. Every checkpoint from the latest 24 hours is kept; older history is then trimmed to the newest 10, while the latest valid checkpoint never expires just because of age.</p>
-      <p data-i18n="rs.p2">Restoring a workspace leaves existing terminals intact. If a name is taken, handmux suggests <code>name-restored</code>, then <code>name-restored-2</code>. On your phone you can edit the suggestion. Open Settings → General → Restore workspace to select terminals from a Handmux snapshot, even after the one-hour home screen reminder expires or you dismiss it. Newly restored terminals are added to this device by default. You can turn that off before restoring and open individual terminals from the results.</p>
+      <p data-i18n="rs.p1">After a computer or tmux restart, open Settings → General → Restore workspace. Choose a snapshot and preview the terminals before restoring. You can still do this after dismissing the home screen reminder.</p>
+      <p data-i18n="rs.p2">Existing terminals stay running. If a name is taken, edit the suggested name on your phone. Newly restored terminals are added to this device unless you clear that option. To resume a single conversation without rebuilding a layout, use <a href="#history">Agent history</a>.</p>
       <div class="cb"><pre><b>handmux restore --dry-run</b>                         <i data-i18n="rs.c1"># preview the latest plan</i>
 <b>handmux restore</b>                                  <i data-i18n="rs.c2"># restore; TTY picker, otherwise latest</i>
 <b>handmux restore --list</b>                           <i data-i18n="rs.c3"># list retained checkpoints</i>
 <b>handmux restore --checkpoint latest</b>              <i data-i18n="rs.c4"># explicitly choose the latest checkpoint</i>
 <b>handmux restore --checkpoint &lt;id&gt; --session api</b>  <i data-i18n="rs.c5"># restore one original session</i></pre></div>
       <p data-i18n="rs.select">With no explicit checkpoint, one usable checkpoint is selected directly; several checkpoints open a newest-first picker only when stdin/stdout are a TTY, while scripts and SSH non-interactive runs use the latest. <code>--checkpoint</code> skips the picker. <code>--session</code> is repeatable, <code>--dry-run</code> combines with checkpoint/session filters, and <code>--list</code> is used alone.</p>
-      <p data-i18n="rs.p3">Windows, linked windows, panes, working directories and layouts are rebuilt where they can be represented safely. Only verified Claude Code / Codex panes are resumed from persisted agent session IDs. Ordinary panes reopen as shells in their saved directories: commands, arbitrary processes and terminal scrollback are never replayed.</p>
+      <p data-i18n="rs.p3">Handmux rebuilds tmux windows, panes, working directories and layouts where possible. It tries to resume verified Claude Code and Codex conversations. Ordinary panes reopen a shell in their saved directory. Restoring does not replay commands, restore arbitrary processes or bring back terminal scrollback.</p>
       <div class="note"><p><b data-i18n="rs.privacy-b">Privacy:</b> <span data-i18n="rs.privacy">metadata is stored under <code>~/.handmux/workspaces/</code> and may include paths, tmux names/layout and agent session IDs, but not pane output.</span></p></div>
-      <div class="note"><p><b data-i18n="rs.verify-b">Verification boundary:</b> <span data-i18n="rs.verify">the restart, boot-identity and tmux-generation scenarios are tested with real tmux inside isolated Docker containers; the current computer was not restarted. Host-specific macOS launchd timing and WSL/full-host reboot timing still need platform verification.</span></p></div>
     </section>
 
     <!-- CMD: SETUP -->
@@ -388,7 +451,6 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
         <li data-i18n="su.li3">Enable Pi integration when Pi has been used on this computer</li>
         <li data-i18n="su.li2">Set up the <strong>usage capturer</strong> — feeds the phone's Claude 5-hour / weekly quota bars; the Codex account, plan, account/model limits, remaining resets, and each provided expiry are read automatically</li>
       </ul>
-      <p data-i18n="su.api-balance">On the phone, Usage is split into <strong>Subscriptions</strong> and <strong>API</strong>. Each visible subscription provider can refresh its latest limits from the card action menu and keeps the previous values visible if that provider cannot be reached. The API tab can save DeepSeek and Moonshot (Kimi) accounts on this computer and display provider balance data. Adding or replacing a key requires HTTPS (or localhost); saved keys are never returned to browsers.</p>
       <div class="cb"><pre><b>handmux setup</b>                        <i data-i18n="su.c1"># interactive — walks through all options</i>
 <b>handmux setup --config ~/work.json</b>   <i data-i18n="su.c2"># write to a custom config file</i></pre></div>
     </section>
@@ -414,7 +476,7 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
   tunnel   cloudflare   ·   pid 21352
   🌐 open   https://elementary-incidents.trycloudflare.com
   💻 local  localhost:19999
-  🔑 token  aicbHOGWdQ
+  🔑 token  &lt;redacted&gt;
   ✓ reachable</pre></div>
     </section>
 
@@ -439,8 +501,10 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
     <!-- CMD: UPDATE -->
     <section id="cmd-update">
       <h2><div class="cmd-sig"><span class="cmd-name">handmux update</span></div></h2>
-      <p data-i18n="up.p1">Upgrade the global install to the latest published version — a convenience wrapper for <code>npm i -g handmux@latest</code>, run through your own npm so a China mirror / private registry is honoured. It doesn't restart a running instance: after it finishes, run <code>handmux restart</code> to actually run the new version.</p>
-      <div class="cb"><pre><b>handmux update</b>      <i data-i18n="up.c1"># npm i -g handmux@latest</i>
+      <p data-i18n="up.p1">Use the same package manager you installed with, then run <code>handmux restart</code>. For npm installs, <code>handmux update</code> reports the installed version before and after the update.</p>
+      <div class="cb"><pre><b>handmux update</b>      <i data-i18n="up.c1"># npm</i>
+<b>brew update &amp;&amp; brew upgrade handmux</b>    <i># Homebrew</i>
+
 <b>handmux restart</b>     <i data-i18n="up.c2"># then apply it to the running server</i></pre></div>
       <div class="note tip"><p><b data-i18n="up.note-b">The app nudges you.</b> <span data-i18n="up.note">handmux checks for a newer release about once an hour; when one exists, your phone lights a dot on the settings gear and Settings shows the current / latest version — a reminder to run this on your computer. After the server update, Settings → Reload app loads the new client without quitting the home-screen app.</span></p></div>
     </section>
@@ -448,7 +512,7 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
     <!-- CMD: AGENT -->
     <section id="cmd-agent">
       <h2><div class="cmd-sig"><span class="cmd-name">handmux agent</span><span class="cmd-args">[list | enable | status | disable] [Agent]</span></div></h2>
-      <p data-i18n="ag.p1">Use short top-level Agent commands for everyday launches, and use <code>handmux agent</code> to manage Handmux integration. <code>handmux codex</code> inherits the directory where it was launched unless an explicit <code>-C</code>/<code>--cd</code> is supplied; other arguments after <code>handmux pi</code> or <code>handmux codex</code> are passed through unchanged. Codex integration is built in; Pi and Claude Code are explicitly enabled.</p>
+      <p data-i18n="ag.p1">Install and run the Agent CLI once on the computer. Check Settings → Agent integrations or run <code>handmux agent</code>. Codex integration is built in. Enable Claude Code, CodeBuddy or Pi as needed. Open a new Agent session after enabling the integration.</p>
       <div class="cb"><pre><b>handmux codex [args...]</b>              <i data-i18n="ag.c1"># start Codex; integration is built in</i>
 <b>handmux pi [args...]</b>                 <i data-i18n="ag.c2"># start the native Pi TUI</i>
 
@@ -459,17 +523,20 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
 <b>handmux agent enable claude</b>         <i data-i18n="ag.c7"># enable Claude Code integration</i>
 <b>handmux agent status claude</b>
 <b>handmux agent disable claude</b>
+<b>handmux agent enable codebuddy</b>
+<b>handmux agent status codebuddy</b>
+<b>handmux agent disable codebuddy</b>
 <b>handmux agent status codex</b>          <i data-i18n="ag.c8"># ready when Codex is installed — integration is built in</i></pre></div>
       <div class="note tip"><p><b data-i18n="ag.compat-b">Claude compatibility:</b> <span data-i18n="ag.compat">the older <code>handmux hooks install|uninstall</code> commands remain aliases, but new usage should use <code>handmux agent enable|disable claude</code>.</span></p></div>
-      <p data-i18n="ag.claude-events">Claude hooks save both the current state and events for completion and approval reminders. After upgrading, <code>handmux restart</code> refreshes hooks that are already enabled; no extra environment variable is needed. Events recorded while Handmux is stopped can replay when the same Claude process is verified again. Resolved approval requests are not replayed as new reminders. Phone push still requires notification permission and a subscription.</p>
+      <p data-i18n="ag.claude-events">Claude Code hooks record completion and approval events on the computer. Run <code>handmux restart</code> after upgrading to refresh enabled hooks. Start a new Claude Code session to load changes to <code>~/.claude/settings.json</code>. For alerts, enable <a href="#claude-code">notifications</a> on each device.</p>
       <p data-i18n="ag.claude-wrapper">For a custom launcher such as <code>my-claude</code>, do your environment setup first, then end the script with <code>exec claude "$@"</code>. This replaces the launcher with Claude and preserves its arguments. If your launcher is itself named <code>claude</code>, use the real Claude executable's absolute path to avoid recursion. A launcher that must stay running for cleanup after Claude exits needs separate adaptation; arbitrary wrapper names are not automatically recognized.</p>
-      <div class="note"><p><b data-i18n="ag.safe-b">Safe Pi ownership:</b> <span data-i18n="ag.safe">Pi integration writes only Handmux's wrapper at <code>~/.pi/agent/extensions/handmux/index.ts</code>. A foreign file or non-file target is never overwritten or deleted. After enabling or disabling, open a new Pi session or run <code>/reload</code>. Handmux upgrades refresh an already-enabled wrapper automatically and give each Connector build a content-fingerprinted import URL, so <code>/reload</code> cannot reuse the previous build from the module cache. Pi remains usable while Handmux is offline, and durable terminal results replay after the Server returns. Pi chat's shared context ring reads live context-window usage, activity and working directory; reload an already-running Pi session after upgrading Handmux to expose newly added Connector capabilities.</span></p></div>
+      <div class="note"><p><b data-i18n="ag.safe-b">Pi extension</b> <span data-i18n="ag.safe">Handmux manages only its own Pi extension at <code>~/.pi/agent/extensions/handmux/index.ts</code>. After enabling, disabling or updating it, open a new Pi session or run <code>/reload</code> in an existing session.</span></p></div>
     </section>
 
     <!-- CMD: SERVICE -->
     <section id="cmd-service">
       <h2><div class="cmd-sig"><span class="cmd-name">handmux service</span><span class="cmd-args">install | uninstall</span></div></h2>
-      <p data-i18n="sv.p">Register handmux as a login item so it starts at boot.</p>
+      <p data-i18n="sv.p">Start handmux automatically when you sign in to your computer.</p>
       <ul>
         <li data-i18n="sv.mac"><strong>macOS:</strong> launchd plist in <code>~/Library/LaunchAgents/</code></li>
         <li data-i18n="sv.linux"><strong>Linux:</strong> systemd user unit in <code>~/.config/systemd/user/</code></li>
@@ -484,6 +551,7 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
     <section id="browser">
       <h2 data-i18n="br.h2">Web preview</h2>
       <p data-i18n="br.p1">Web Preview embeds URLs and computer-side static folders inside Handmux; it is not a full browser. It is intended for development servers, localhost, intranet pages, sites that allow embedding, and local static output. New pages default to Direct mode. Run <code>handmux setup</code>, choose <strong>Web preview</strong>, and configure a proxy domain plus wildcard routing/TLS to enable computer proxy mode.</p>
+      <p data-i18n="guide.preview">To try the <a href="index.html#overview">demo</a> with your own development server on port <code>5173</code>, configure the proxy first. In Web preview, select <strong>Proxy</strong>, enter <code>5173</code> and open the page. Use the actual port if yours differs.</p>
       <ul>
         <li data-i18n="br.l1">Each tab has its own direct or proxy mode. Direct mode remains independent; all proxy tabs on the same device use one Cookie Profile, which is never shared with another device.</li>
         <li data-i18n="br.l2">The Profile applies normal Cookie rules against real target URLs—Domain, Path, Secure and the other attributes—so enterprise SSO Cookies can be reused across systems without sending every Cookie to every site. localStorage, IndexedDB and Service Workers are not shared across systems.</li>
@@ -512,9 +580,9 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
           <tr><td>--tunnel</td><td data-i18n="fl.tunnel"><code>none</code> · <code>cloudflare</code> · <code>cloudflare-named</code> · <code>ssh</code> · <code>natapp</code> · <code>cpolar</code></td><td><code>none</code></td></tr>
           <tr><td>--port</td><td data-i18n="fl.port">Server listen port</td><td><code>19999</code></td></tr>
           <tr><td>--host</td><td data-i18n="fl.host">Server bind address</td><td><code>0.0.0.0</code></td></tr>
-          <tr><td>--token</td><td data-i18n="fl.token">Auth token (random 16-character alphanumeric token generated if unset)</td><td data-i18n="fl.token-d">generated</td></tr>
+          <tr><td>--token</td><td data-i18n="fl.token">Access token (reuses the saved token or generates one on first use)</td><td data-i18n="fl.token-d">saved or generated</td></tr>
           <tr><td>--name</td><td data-i18n="fl.name">App name in browser tab and home-screen icon</td><td><code>handmux</code></td></tr>
-          <tr><td>--public-url</td><td data-i18n="fl.pub-url">Override the URL printed and embedded in the QR. Works with any tunnel including <code>none</code></td><td data-i18n="fl.pub-url-d">from tunnel</td></tr>
+          <tr><td>--public-url</td><td data-i18n="fl.pub-url">Advertise your external address, including with <code>none</code>. Temporary Cloudflare tunnels use their generated URL.</td><td data-i18n="fl.pub-url-d">from tunnel</td></tr>
           <tr><td>--foreground, -f</td><td data-i18n="fl.fg">Stay in foreground; Ctrl-C to stop</td><td>—</td></tr>
           <tr><td>--no-qr</td><td data-i18n="fl.noqr">Skip the QR code</td><td>—</td></tr>
           <tr><td>--config</td><td data-i18n="fl.cfg">Use this JSON file instead of <code>~/.handmux/config.json</code></td><td>—</td></tr>
@@ -556,14 +624,14 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
       <h2 data-i18n="cj.h2">Config file</h2>
       <p data-i18n="cj.p1">handmux reads <code>~/.handmux/config.json</code> on every <code>start</code>. Created and maintained by <code>handmux setup</code>; you can also edit it directly. Pass <code>--config PATH</code> to use a different file.</p>
       <p data-i18n="cj.rex">Rex is experimental and off by default. In <code>handmux setup</code>, open <strong>Terminal backends</strong>, enable Rex, save and run <code>handmux restart</code>. Add a terminal marked Rex from a compatible local Rex Server running under the same account. tmux is still required.</p>
-      <div class="cb"><pre><i data-i18n="cj.comment">// ~/.handmux/config.json (written by `handmux setup`)</i>
+      <div class="cb"><pre><i data-i18n="cj.comment">// Annotated example. Remove comments and replace placeholders before saving JSON.</i>
 {
-  <span class="k">"tunnel"</span>:        <span class="u">"cloudflare"</span>,     <i data-i18n="cj.f.tun">// "none"|"cloudflare"|"cloudflare-named"|"ssh"|"natapp"|"cpolar"</i>
+  <span class="k">"tunnel"</span>:        <span class="u">"none"</span>,     <i data-i18n="cj.f.tun">// "none"|"cloudflare"|"cloudflare-named"|"ssh"|"natapp"|"cpolar"</i>
   <span class="k">"port"</span>:          <span class="u">19999</span>,            <i data-i18n="cj.f.port">// server port</i>
   <span class="k">"host"</span>:          <span class="u">"0.0.0.0"</span>,        <i data-i18n="cj.f.host">// bind address</i>
   <span class="k">"name"</span>:          <span class="u">"My Box"</span>,         <i data-i18n="cj.f.name">// browser tab title (null = default)</i>
-  <span class="k">"token"</span>:         <span class="u">"your-secret"</span>,    <i data-i18n="cj.f.token">// omit to regenerate on every start</i>
-  <span class="k">"publicUrl"</span>:     <span class="u">"https://…"</span>,      <i data-i18n="cj.f.pub">// override printed URL (optional)</i>
+  <span class="k">"token"</span>:         <span class="u">"your-secret"</span>,    <i data-i18n="cj.f.token">// keep secret, use handmux setup to change</i>
+  <span class="k">"publicUrl"</span>:     <span class="u">"https://handmux.example.com"</span>,      <i data-i18n="cj.f.pub">// override printed URL (optional)</i>
 
   <i data-i18n="cj.shortcuts">// Shared across devices; each phone can reorder or remove locally; text declares Enter behavior</i>
   <span class="k">"shortcuts"</span>: {
@@ -589,7 +657,6 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
 
   <i data-i18n="cj.natapp">// natapp / cpolar — only read when tunnel = "natapp" or "cpolar"</i>
   <span class="k">"authtoken"</span>:     <span class="u">"your-provider-token"</span>,
-  <span class="k">"publicUrl"</span>:     <span class="u">"https://your.natapp.cc"</span>,   <i data-i18n="cj.natapp-pub">// reserved domain — omit for a temporary one</i>
   <span class="k">"cpolarRegion"</span>:  <span class="u">"cn"</span>,               <i data-i18n="cj.natapp-region">// cpolar only, optional</i>
 
   <i data-i18n="cj.push">// Web Push — VAPID keys added by `handmux setup` when you enable notifications</i>
@@ -612,12 +679,12 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
     <!-- TUNNELS -->
     <section id="tunnels">
       <h2 data-i18n="tn.h2">Tunnels</h2>
-      <p data-i18n="tn.p">Ways to make the server reachable. Pick one per run with <code>--tunnel</code>, or set it permanently with <code>handmux setup</code>. Every tunnel runs on <strong>your own free third-party account</strong> — handmux only wires it up and operates no relay of its own.</p>
+      <p data-i18n="tn.p">On a trusted LAN, connect directly. For remote access, use your own HTTPS reverse proxy or pick a tunnel with <code>--tunnel</code>. Save a preference with <code>handmux setup</code>. Tunnel traffic goes through the provider or server you choose. handmux operates no relay.</p>
     </section>
 
     <section id="tunnel-none">
       <h3><code>--tunnel none</code> <span class="dim-badge" data-i18n="tn.none.badge">(default)</span></h3>
-      <p data-i18n="tn.none.p1">No tunnel — the phone reaches your machine directly at its own address. Prints a LAN URL (<code>http://192.168.x.x:19999/…</code>) and local URL, so it's ideal when phone and computer share the same Wi-Fi. But direct isn't LAN-only: if your machine already has a public IP or domain, <code>none</code> is all you need — add <code>--public-url</code> to advertise that address, no tunnel required. This is the most private path — nothing sits in between.</p>
+      <p data-i18n="tn.none.p1">The phone connects directly to the computer, typically over trusted Wi-Fi. By default handmux listens on <code>0.0.0.0</code>, so a public host or a forwarded port may also be reachable from the internet. Restrict incoming connections with your firewall. For a local HTTPS reverse proxy, bind handmux to <code>127.0.0.1</code>.</p>
     </section>
 
     <section id="tunnel-cloudflare">
@@ -638,10 +705,11 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
       <h3><code>--tunnel ssh</code> <span class="badge" data-i18n="tn.ssh.badge">your server</span></h3>
       <p data-i18n="tn.ssh.p1">Reverse SSH tunnel to your own VPS via <code>tunlite</code>. Stable and fully under your control — the pick when you already run a server. (No server? For mainland China, <code>natapp</code> / <code>cpolar</code> below need only a free account.)</p>
       <p data-i18n="tn.ssh.p2">Requires <strong>passwordless SSH</strong> to the target. If not configured, <code>handmux start</code> offers to set it up interactively, or run <code>tunlite setup-key user@host</code> yourself.</p>
-      <p data-i18n="tn.ssh.p3">If nginx terminates HTTPS in front of the forwarded port, it must also pass WebSocket upgrades or the terminal will stay on snapshot pulling:</p>
+      <p data-i18n="tn.ssh.p3">This example uses nginx on HTTPS port 443 and forwards to local HTTP port 9000. Configure TLS separately and pass WebSocket upgrades. Keep port 9000 private.</p>
       <div class="cb"><pre>location / {
   proxy_pass http://127.0.0.1:9000;
   proxy_http_version 1.1;
+  proxy_set_header Host $host;
   proxy_set_header Upgrade $http_upgrade;
   proxy_set_header Connection "upgrade";
   client_max_body_size 60m;
@@ -651,7 +719,7 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
 
 <i data-i18n="tn.ssh.c2"># with a custom remote port + explicit public URL:</i>
 <b>handmux start --tunnel ssh --ssh-host user@vps.example.com \
-  --remote-port 9000 --public-url https://vps.example.com:9000</b>
+  --remote-port 9000 --public-url https://vps.example.com</b>
 
 <i data-i18n="tn.ssh.c3"># through a bastion / jump host:</i>
 <b>handmux start --tunnel ssh --ssh-host user@inner \
@@ -702,108 +770,6 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
       </table>
     </section>
 
-    <!-- CLAUDE CODE -->
-    <section id="claude-code">
-      <h2>Claude Code</h2>
-      <p data-i18n="cc.p1">handmux drives any agent or TUI — and with Claude Code it goes furthest. Lifecycle hooks record each pane's state (working · needs you · done) locally. An internal private bridge feeds the canonical inbox, while the same local state powers push when the Server is online. Hooks never wait for the Server; offline events replay into the inbox in session order after it returns.</p>
-
-      <h3 data-i18n="cc.setup-h">Setup</h3>
-      <div class="cb"><pre><i data-i18n="cc.c1"># during handmux setup (recommended — wizard prompts you)</i>
-<b>handmux setup</b>
-
-<i data-i18n="cc.c2"># or on its own:</i>
-<b>handmux agent enable claude</b></pre></div>
-      <p data-i18n="cc.p2">After enabling, open a <strong>new Claude Code session</strong> — its Handmux-owned hooks load from <code>~/.claude/settings.json</code> and an existing session only picks them up after a restart.</p>
-
-      <h3 data-i18n="cc.inbox-h">Inbox states</h3>
-      <p data-i18n="cc.p3">Once hooks are active, every Claude pane is tagged:</p>
-      <ul>
-        <li><span style="color:var(--blue)" data-i18n="cc.working">working</span><span data-i18n="cc.w-p"> — Claude is running</span></li>
-        <li><span style="color:var(--amber)" data-i18n="cc.needs">needs you</span><span data-i18n="cc.n-p"> — permission prompt or plan approval waiting; push sent to your phone</span></li>
-        <li><span style="color:var(--green)" data-i18n="cc.done">done</span><span data-i18n="cc.d-p"> — task finished; push sent</span></li>
-        <li><span style="color:var(--red)" data-i18n="cc.error">error</span><span data-i18n="cc.e-p"> — the turn stopped and will not continue automatically; push sent</span></li>
-      </ul>
-      <p data-i18n="cc.read-p">Done and error reads are stored by the Handmux Server, so refreshing or switching devices does not make an acknowledged result unread again.</p>
-      <p data-i18n="cc.p4">To receive pushes, configure Web Push credentials via <code>handmux setup</code> (generates VAPID keys). On the phone, tap the notification bell in the app to subscribe the device.</p>
-
-      <h3 data-i18n="cc.lens-h">Chat view</h3>
-      <p data-i18n="cc.lens-p">Codex chat is stable; Claude Code and Pi chat are independently enabled experimental options in Settings. File paths and HTTP(S) URLs in assistant output use the same recognition, confirmation and in-app opening flow as terminal output; unrecognized Markdown targets are plain text. Text-file paths open regardless of extension after a content check, while binary files remain download-only. Managed Codex uses App Server as the single source for messages, tool calls, questions, approvals, stopping and inbox state. Start a new managed session with <code>handmux codex</code>. For an existing plain <code>codex</code> pane, including a history session opened with native <code>codex resume</code> after it was created by Handmux or an editor integration, open chat and confirm Start managed mode: before exiting Codex, Handmux identifies the exact root session from the verified foreground process and resumes it in place without parsing screen text. If the page or Server disconnects after exit, the recovery page survives refresh; it retries only when the original pane is still provably safe, otherwise it offers a copyable command and Terminal. If Codex cannot exit from its current screen or waits for a startup confirmation, the page offers a return to the terminal. Replies stream into their Markdown bubble as Codex produces them. A long reply follows until its beginning reaches the top of the conversation, then holds the reading position; View latest answer resumes live following, and scrolling upward pauses it again. The persisted transcript remains the recovery source after a connection interruption. During an active turn, a read-only task strip with an activity indicator sits immediately above quick replies; tap it for the full plan in a Bottom Sheet. An active or paused Goal stays in one row below that task strip; user-set and restarted Goals appear on the right, Codex terminal feedback stays with its originating turn on the left, and every entry opens the same Goal Bottom Sheet. The current terminal Goal can be edited before restarting, while historical Goals remain read-only. Terminal Goals are removed from the composer row immediately. When the turn ends, its latest plan becomes one expandable summary below the final reply and is restored with conversation history. Every sendable Agent uses the same persistent server queue: queued messages can be viewed, edited or deleted and are delivered automatically; Guide now appears only when that Agent supports steering. Editing pauses automatic delivery until saved or cancelled. The composer footer changes the active model, offers Fast when the selected model supports it, and keeps reasoning effort on a draggable step slider. A three-colour ring beside the microphone shows current context usage; tap it for live status, token counts, project, branch, permissions and a copyable session ID. <code>/goal</code> views and manages the active chat’s persistent task goal; <code>/model</code> and <code>/effort</code> use the same model controls, while <code>/compact</code> and <code>/clear</code> run natively in chat. Other slash commands stay in the composer and show a brief bottom hint instead of being sent to the terminal. On desktop, <code>Shift+Enter</code> focuses the composer or inserts a newline when already focused, <code>Enter</code> sends, and <code>Esc</code> releases focus without stopping the Agent.</p>
-      <p data-i18n="cc.tool-paths-p">Local paths in Agent tool input and output remain readable, with user home directories shortened to <code>~/</code>. Passwords, tokens, cookies, URL credentials and private endpoints remain redacted.</p>
-      <p data-i18n="cc.code-copy-p">Code blocks in documents and conversation replies offer one-click copying. The copy button stays fixed while the code scrolls horizontally.</p>
-      <p data-i18n="cc.precise-copy-p">On touch devices, long-press message, tool, diff or error text to select the touched word. Drag the two handles to refine the range, or expand it to the rendered line or semantic paragraph before copying. The selection stays inside its current message or tool body. Desktop browsers keep native mouse selection.</p>
-      <p data-i18n="cc.completed-entry-p">Opening a completed inbox item refreshes the authoritative latest tail and starts at its final completed AI answer. Polling and late updates keep that reading position until you explicitly return to the bottom or send another message.</p>
-      <p data-i18n="cc.delivery-p">Failed sends remain visible and retry under the same request ID. If App Server still cannot confirm delivery, the message returns to the conversation and asks before a new send, with a warning that this may deliver it twice.</p>
-      <p data-i18n="cc.worktree-p">The context-ring session details resolve the Git worktree from the current thread working directory and show its absolute root path and branch. They perform no scan or persistent bookkeeping.</p>
-      <p data-i18n="cc.goal-start-p">Entering <code>/goal &lt;objective&gt;</code>, setting a Goal, or restarting one creates a fresh active native Goal, immediately adds the user-side “Goal set” card, and lets Codex start its built-in automatic continuation. Goal details use one equal-width iOS-style action row. Clearing removes the resident Goal and closes its sheet; the historical chat card remains.</p>
-
-      <h3 data-i18n="cc.layout-h">Window and pane sizing</h3>
-      <p data-i18n="cc.layout-p">Long-press a Window to adjust its whole width or height, including with multiple panes, or restore automatic sizing. Open the pane map and long-press a pane to resize it internally without changing the window size; Restore returns to the layout captured before the first adjustment. If a pane has no neighbour on an axis, resize that dimension in window management instead. Maps and size hints follow accepted changes. Session, window, and pane management sheets show their tmux IDs; opening window management closes the pane map.</p>
-
-      <h3 data-i18n="cc.desktop-h">Real-time terminal and desktop keyboard</h3>
-      <p data-i18n="cc.desktop-p">Terminal output streams in real time on phone and desktop. The mobile command keyboard keeps Alt in its top row and provides a direct Space key below it. Scroll up immediately to browse recent tmux history and keep going to load older content; returning to the bottom resynchronizes on the same connection. A short source pane uses spare rows for recent history, separated from the live grid by a faint dashed line. Leaving the page pauses delivery; after 10 seconds away, returning starts from a fresh current screen instead of replaying stale output. Live pushing uses WebSocket, automatically falls back to snapshot pulling on a poor connection, and returns after 30 stable seconds. One top-right tag combines the actual mode and current latency; click it to see connection quality, the configured mode, fallback reason and retry countdown. Settings can keep this browser on snapshot pulling at an active interval from 0.8 to 2 seconds. On desktop, open the same URL and type into the current pane immediately — no “Show keyboard” step, and keys remain connected after focus lands on the Window toolbar. Press <code>Shift+Enter</code> or click the draft field for shortcuts, upload, history or voice; <code>Enter</code> sends, <code>Shift+Enter</code> inserts a newline, and <code>Esc</code> or a terminal click returns to direct input. <code>F5</code> and <code>F12</code> stay with the browser. Dialogs and Settings subpages form a real stack: Back or <code>Esc</code> closes only the top layer. Mouse selection and native copy/paste work, while <code>Ctrl+C</code> remains the terminal interrupt.</p>
-
-      <h3 data-i18n="cc.cmp-h">How handmux compares</h3>
-      <p data-i18n="cc.cmp-p">Same job — driving Claude Code from your phone — three very different architectures. And the architecture decides whose cloud your session crosses, and whether your subscription is safe.</p>
-      <div class="cmp-wrap">
-        <table class="cmp">
-          <thead>
-            <tr><th></th><th class="hm">handmux</th><th>Happy</th><th data-i18n="cmp.th.of">Claude app (official)</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th data-i18n="cmp.r1.h">Your Claude subscription</th>
-              <td class="hm"><span class="mk ok">✓</span> <span data-i18n="cmp.r1.hm">Fully within Anthropic's terms — you run the official Claude Code yourself in a real terminal; handmux is just a window onto that session.</span></td>
-              <td><span class="mk warn">!</span> <span data-i18n="cmp.r1.hp">At risk — it wraps Claude Code as a third-party harness; Anthropic's 2026 policy limits subscription OAuth to first-party clients and is banning such harnesses in waves (enforcement began April 2026).</span></td>
-              <td><span class="mk ok">✓</span> <span data-i18n="cmp.r1.of">First-party.</span></td>
-            </tr>
-            <tr>
-              <th data-i18n="cmp.r2.h">Agents it can drive</th>
-              <td class="hm"><span data-i18n="cmp.r2.hm"><b>Claude Code · Codex</b> — plus any terminal agent or TUI: if it runs in a terminal, handmux drives it.</span></td>
-              <td data-i18n="cmp.r2.hp">Claude Code &amp; Codex only.</td>
-              <td data-i18n="cmp.r2.of">Claude only.</td>
-            </tr>
-            <tr>
-              <th data-i18n="cmp.r3.h">What you install</th>
-              <td class="hm"><span data-i18n="cmp.r3.hm">Nothing — a web app; add to Home Screen for a full-screen PWA.</span></td>
-              <td data-i18n="cmp.r3.hp">A native app, plus a wrapper CLI on your computer.</td>
-              <td data-i18n="cmp.r3.of">A native app.</td>
-            </tr>
-            <tr>
-              <th data-i18n="cmp.r4.h">Data path</th>
-              <td class="hm"><span data-i18n="cmp.r4.hm">Phone ↔ your computer — no middleman, no handmux account.</span></td>
-              <td data-i18n="cmp.r4.hp">Relayed through Happy's cloud (end-to-end encrypted).</td>
-              <td data-i18n="cmp.r4.of">Relayed through Anthropic's cloud.</td>
-            </tr>
-            <tr>
-              <th data-i18n="cmp.r5.h">Same session as your PC</th>
-              <td class="hm"><span class="mk ok">✓</span> <span data-i18n="cmp.r5.hm">The same live tmux pane — close the laptop, keep going.</span></td>
-              <td data-i18n="cmp.r5.hp">A wrapped session — restarted in remote mode when you take over from the phone.</td>
-              <td data-i18n="cmp.r5.of">Remote Control via cloud relay.</td>
-            </tr>
-            <tr>
-              <th data-i18n="cmp.r6.h">Beyond the agent</th>
-              <td class="hm"><span data-i18n="cmp.r6.hm">The full terminal — git, shells, editors, anything in the pane.</span></td>
-              <td data-i18n="cmp.r6.hp">Agent sessions only.</td>
-              <td data-i18n="cmp.r6.of">Claude only.</td>
-            </tr>
-            <tr>
-              <th data-i18n="cmp.r7.h">Coding companions</th>
-              <td class="hm"><span data-i18n="cmp.r7.hm">A full cockpit: a git client with colored diffs, one-tap localhost previews, a doc reader with read-aloud, two-way file transfer, per-window idea lists.</span></td>
-              <td data-i18n="cmp.r7.hp">—</td>
-              <td data-i18n="cmp.r7.of">—</td>
-            </tr>
-            <tr>
-              <th data-i18n="cmp.r8.h">Reachable in mainland China</th>
-              <td class="hm"><span class="mk ok">✓</span> <span data-i18n="cmp.r8.hm">Self-hosted — direct connect, or a tunnel on your own account (incl. natapp / cpolar).</span></td>
-              <td data-i18n="cmp.r8.hp">Relay hosted abroad.</td>
-              <td data-i18n="cmp.r8.of">Effectively unusable.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="cmp-note" data-i18n="cmp.note">Happy's own README lists Claude Code &amp; Codex as its two supported agents. Anthropic's credential policy: subscription OAuth tokens are licensed for first-party clients only — see <a href="https://code.claude.com/docs/en/legal-and-compliance">Anthropic's legal docs</a>.</p>
-    </section>
-
     <!-- SCRIPT PUSH -->
     <section id="script-push">
       <h2 data-i18n="sp.h2">Script push</h2>
@@ -850,17 +816,64 @@ tmux -V   <i data-i18n="qs.n2"># need tmux ≥ 3.0  →  brew install tmux</i></
 <script>
 const I18N = {
   en: {
+    'guide.label':'Using handmux',
+    'guide.projects':'Projects and terminals',
+    'guide.terminal':'Open the sidebar and choose <strong>Terminals</strong> to connect to a running tmux session or create a terminal. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the same terminal named <code>myproj</code>.',
+    'guide.project':'Choose <strong>Projects</strong> to organize work by directory. Add an existing project or choose a directory and give it a name. From the project home, create a terminal for commands or an Agent with a name and responsibilities. Open the same project on another device to find its Agents and terminals.',
+    'guide.move':'Before moving a running pane into a project, check the source pane and destination. Moving the last pane closes its original window. Removing a project from this device leaves it running. Deleting the project affects all devices and closes its Agents and terminals, but keeps the files.',
+    'guide.panes':'Managing panes',
+    'guide.layout':'Long-press a window to change its size. To resize one pane without changing the whole window, open the pane map and long-press that pane. Scroll up in a terminal to read earlier output, then return to the bottom to follow it live.',
+    'guide.keys':'On desktop, type directly into the terminal. Press <code>Shift+Enter</code> to focus the draft box or insert a line break there, <code>Enter</code> to send and <code>Esc</code> to return to direct input. In direct mode, <code>Ctrl+C</code> interrupts the running command.',
+    'guide.rex':'To try local Rex terminals, enable Rex under Terminal backend in <code>handmux setup</code>, then restart handmux. This experimental option shows Rex sessions under the current computer account. Workspace snapshots cover tmux only.',
+    'guide.history':'Continue a conversation',
+    'guide.resume':'In a project or terminal, choose <strong>New Agent</strong>, select Codex, Claude Code, CodeBuddy or Pi, and choose <strong>History</strong>. You can also choose an Agent when creating a window. Check the working directory first. Each Agent keeps its own conversation history.',
+    'guide.pick':'Search the titles of the 100 most recently active conversations in this directory. Select one and choose <strong>Continue conversation</strong>. For a dimmed entry, check its status. Open a running conversation in the original terminal or an occupied one in its project.',
+    'guide.transfer':'Moving an Agent into tmux',
+    'guide.takeover':'If the inbox offers <strong>Continue in terminal</strong> for an Agent outside tmux, choose an available tmux terminal or create one. Leave the new name blank for automatic naming. If asked to select history, verify the conversation before confirming. Once the new session loads it, handmux tries to end the original process. This may interrupt unfinished work.',
+    'guide.restart':'<strong>Restart Agent</strong> interrupts the current Codex task and resumes the same conversation without resending the task. Check the terminal for trust or upgrade prompts. To rebuild terminals after a reboot, use <a href="#cmd-restore">Restore workspace</a>. It does not roll conversations back to the snapshot time.',
+    'guide.chat':'Agent chat',
+    'guide.chatstart':'Check <a href="#cmd-agent">Agent integrations</a> first. When chat is available, switch between the terminal and conversation to follow output, reply to questions and review permission requests. Available controls depend on the Agent. If a prompt requires terminal input, switch back to the terminal.',
+    'guide.send':'Messages and tasks',
+    'guide.scheduled':'While an Agent is working, queue your next instruction. You can edit or remove pending messages. To send later, schedule a one-time or repeating message. The computer handles delivery while your browser is closed, so keep handmux and the target session running.',
+    'guide.delivery':'If delivery is uncertain, check the conversation before sending again to avoid a duplicate. In a desktop browser, press <code>Shift+Enter</code> to focus the composer or insert a new line, <code>Enter</code> to send and <code>Esc</code> to leave the composer.',
+    'guide.context':'Context and models',
+    'guide.details':'Tap the context ring to check usage and session details. For supported Agents, <strong>Compact context</strong> keeps the conversation, while <strong>New conversation</strong> starts with an empty context and retains the earlier history.',
+    'guide.codex':'In Codex, check the running session version and working directory in session details. The model picker offers reasoning effort and Fast when supported. Use <code>/goal</code> to manage a persistent task goal, or <code>/goal &lt;objective&gt;</code> to set one.',
+    'guide.read':'Read and share',
+    'guide.markdown':'Jump to the start of a long answer, then return to the bottom to follow new output. Answers can include tables, formulas and Mermaid diagrams. Tap a diagram to zoom in or inspect its source. Long-press text to select it or copy the Markdown of a completed answer.',
+    'guide.share':'Choose <strong>Share conversation</strong> below a completed answer to create a long screenshot. Choose whether to include the question, check the preview for sensitive information, then save or share. Very long answers split into multiple images.',
+    'guide.files':'Files, Git and previews',
+    'guide.edit':'Open a file from a link or the file list. Search and copy source code, toggle wrapping, edit Markdown or HTML, and download the original file. You can also upload files from your phone to the computer.',
+    'guide.git':'In Git, inspect changed files, compare branches or open a commit to review its diff. To check the result in a browser, open a static folder or a development server in <a href="#browser">Web preview</a>. For a server bound to the computer’s localhost, configure the computer proxy first.',
+    'guide.claude-code':'Inbox and notifications',
+    'guide.status':'In the inbox, open a <strong>Needs you</strong> item to review a permission request or answer a question. Open a completed task to read its final answer. For Claude Code and CodeBuddy, enable the <a href="#cmd-agent">integration</a> and start a new session so the hooks load.',
+    'guide.push':'Configure Web Push in <code>handmux setup</code>. Open handmux over HTTPS, enable push notifications in Settings and allow notifications on each device. On iPhone, open it from the <a href="#add-to-home">Home Screen</a> first. For build alerts, use <a href="#script-push">handmux push</a>.',
+    'guide.cmd-auth':'handmux auth',
+    'guide.auth':'The Token grants access to a writable terminal when device protection is off. Keep it private. With protection enabled, open handmux in the browser you want to authorize and enter the Token. On the computer, run <code>handmux auth device add</code>, enter the six-digit code shown in that browser, check the details and confirm the device name and expiry. An already authorized device can also approve a new one.',
+    'guide.origin':'If the address is rejected, verify the scheme, hostname and port before adding it. Use an HTTPS address you control for public access. Device and address protection have separate CLI switches. Check their status before making changes.',
     'nav.home':'home','nav.docs':'docs',
-    'g.start':'Getting started','g.cmds':'Commands','g.ref':'Reference','g.int':'Integrations','g.comm':'Community','l.feedback':'Feedback',
+    'g.start':'Getting started','g.cmds':'Commands','g.ref':'Reference','g.comm':'Community','l.feedback':'Feedback',
     'fb.h2':'Feedback',
     'fb.p1':'Bugs and feature requests go to <a href="https://github.com/handmux/handmux/issues"><strong>GitHub Issues</strong></a> — that\'s the channel that actually gets tracked; Chinese or English both welcome.',
     'fb.p2':'Users in China can also join the <a href="index.html#community"><strong>WeChat user group</strong></a> for quick feedback and tips.',
     'l.quickstart':'Quick start','l.a2hs':'Add to Home Screen','l.req':'Requirements','l.flags':'Flags','l.cfgfile':'Config file','l.tunnels':'Tunnels','l.env':'Env variables',
-    'page.eyebrow':'CLI Reference','page.h1':'Documentation',
-    'page.lead':'Complete reference for the <code>handmux</code> CLI. Install once, configure once with <code>handmux setup</code>, run forever.',
-    'qs.h2':'Quick start','qs.p':'Three steps. If you already have <code>tmux</code>, step one is done.',
-    'qs.c1':'# 1 — check prerequisites','qs.n1':'# need Node ≥ 22.16  →  nodejs.org','qs.n2':'# need tmux ≥ 3.0  →  brew install tmux',
-    'qs.c2':'# 2 — install','qs.c2b':'# macOS · Linux (if you already use Homebrew)','qs.c3':'# 3 — run (LAN-only, zero config)','qs.c4':'# reach it from anywhere:',
+    'page.eyebrow':'User guide &amp; CLI','page.h1':'Documentation',
+    'qs.h2':'Quick start',
+    'page.lead':'Keep the computer running handmux awake and online. For your first connection, use the same trusted network on both devices. See <a href="#windows">Windows (WSL2)</a> or <a href="#tunnels">remote access</a> for other setups.',
+    'qs.install':'1. Install and start handmux on your computer',
+    'qs.npm':'Check that <code>node -v</code> reports 22.16 or later and <code>tmux -V</code> reports 3.0 or later. <a href="#requirements">Requirements</a>',
+    'qs.brew':'On macOS, Homebrew installs Node and tmux along with handmux. You can also use Homebrew on Linux.',
+    'qs.connect':'2. Connect your phone',
+    'qs.scan':'Scan the QR code on your computer to open the address. Enter the token displayed separately. Keep it private.',
+    'qs.authorize':'If prompted to authorize your device, keep the page open. Run <code>handmux auth device add</code> on your computer and enter the six-digit code from your phone. Verify the details and approve only your own device. <a href="#cmd-auth">Manage access</a>',
+    'qs.check':'3. Check your connection',
+    'qs.try':'In <a href="#projects">Terminals</a>, open a running tmux session. If the output matches your computer, you are connected. No session yet? Create a terminal and run <code>pwd</code> to see the working directory on your computer.',
+    'qs.next':'<a href="#history">Continue a chat</a> · <a href="#claude-code">Check the inbox</a> · <a href="#browser">Preview a site</a> · <a href="#usage">Check usage</a> · <a href="#cmd-restore">Restore a workspace</a>',
+    'guide.usage':'Usage and API balances',
+    'guide.subscription':'Open <strong>Usage → Subscriptions</strong> to check Claude Code and Codex limits and reset times. To collect Claude Code usage, run <a href="#cmd-setup">handmux setup</a> on the computer and follow the prompts to set up the usage capturer. Start a new Claude Code session to load it. handmux reads Codex limits automatically.',
+    'guide.refresh':'Refresh one subscription from its card menu. If the provider is unavailable, check the last update time before relying on the displayed values.',
+    'guide.balance':'In <strong>Usage → API</strong>, add a DeepSeek or Moonshot (Kimi) account to see its balance. Adding or replacing a key requires HTTPS or localhost. The computer stores the key and never sends it back to your phone.',
+    'guide.preview':'To try the <a href="index.html#overview">demo</a> with your own development server on port <code>5173</code>, configure the proxy first. In Web preview, select <strong>Proxy</strong>, enter <code>5173</code> and open the page. Use the actual port if yours differs.',
     'a2h.h2':'Add to Home Screen',
     'a2h.p':'handmux runs as a PWA — add it to your home screen to open it full-screen, like a native app. On iPhone this is also required for push, so it can ping you the moment a pane needs you.',
     'a2h.ios-h':'iPhone / iPad — Safari',
@@ -868,10 +881,9 @@ const I18N = {
     'a2h.ios2':'Tap “More”, or scroll down the actions list.',
     'a2h.ios3':'Choose “Add to Home Screen”, then “Add”.',
     'a2h.ios-note-b':'Note:',
-    'a2h.ios-note':'only Safari can install a PWA on iOS. If you opened the link in another browser, reopen it in Safari first.',
+    'a2h.ios-note':'If the browser does not offer this action, reopen the link in Safari. Open the installed app to enable notifications.',
     'a2h.and-h':'Android — Chrome',
     'a2h.and-p':'Tap the browser menu (⋮) and choose “Install app” / “Add to Home screen” — or accept the install banner if it appears.',
-    'qs.tip-b':'Tip:','qs.tip':"scan the QR with your phone camera — it carries the token so you sign in automatically.",
     'req.h2':'Requirements','th.what':'What','th.ver':'Version','th.note':'Note',
     'req.node':'≥ 22.16','req.tmux':'≥ 3.0','req.tmux-how':'brew install tmux · apt install tmux',
     'req.phone':'Phone browser','req.phone-v':'any modern','req.phone-n':'no app to install',
@@ -882,27 +894,25 @@ const I18N = {
     'win.n1-b':'Use a tunnel.','win.n1':"WSL2 is a NAT'd VM with its own IP, so the same-wifi LAN URL won't reach your phone. Start with <code>handmux start --tunnel cloudflare</code> — the public link works regardless.",
     'win.n2-b':'Autostart needs systemd.','win.n2':'<code>handmux service</code> uses systemd; enable it once by adding <code>[boot]</code> / <code>systemd=true</code> to <code>/etc/wsl.conf</code>, then <code>wsl --shutdown</code>. Without it, just run <code>handmux start</code> in a terminal you keep open.',
     's.p1':'Start the server and tunnel. Reads <code>~/.handmux/config.json</code> if it exists; any flag overrides one value for this run only and is never persisted.',
-    's.p2':'With no config file, starts LAN-only (<code>--tunnel none</code>), auto-generates a token, and prints the URL + QR code. Use <code>handmux setup</code> to persist settings.',
-    's.c1':'# LAN-only — nothing exposed to the internet','s.c2':'# public https URL (random Cloudflare hostname)',
+    's.p2':'Without a tunnel, use the LAN address on a trusted network. The QR code contains the address only. Keep the separately printed Token private and redact it from screenshots.',
+    's.c1':'# no tunnel by default','s.c2':'# public https URL (random Cloudflare hostname)',
     's.c3':'# listen on port 8080 instead of 19999','s.c4':'# foreground mode — Ctrl-C to stop','s.c5':'# custom browser tab / home-screen name',
     's.note-b':'Note:','s.note':'flags are one-run overrides. To make a change stick, run <code>handmux setup</code> or edit <code>~/.handmux/config.json</code>.',
     'op.p1':'A friendly wrapper around tmux\'s create/attach: attaches the named session, <strong>creating it first if it doesn\'t exist</strong>. Run inside tmux, it refuses with a hint (don\'t nest tmux in tmux). Its main job is the reverse hand-off — a session you created <strong>from the phone</strong> is one command away on the computer.',
     'op.c1':'# attach session "myproj" — created on the spot if missing',
     'op.note-b':'Note:',
     'op.note':'it never starts or stops the handmux server — it\'s purely the tmux-side shortcut (≈ <code>tmux new -A -s</code>, minus the incantation).',
-    'rs.p1':'handmux silently maintains two redundant copies of the latest tmux workspace metadata. Ordinary changes and deletions handmux can confirm update that current state; a selectable checkpoint is archived only when the computer or tmux environment changes. If the final tmux session disappears outside handmux, it cannot distinguish a deliberate deletion from a crash, so it retains the last state and offers recovery immediately without waiting for a new tmux server or session. Every checkpoint from the latest 24 hours is kept; older history is then trimmed to the newest 10, while the latest valid checkpoint never expires just because of age.',
-    'rs.p2':'Restoring a workspace leaves existing terminals intact. If a name is taken, handmux suggests <code>name-restored</code>, then <code>name-restored-2</code>. On your phone you can edit the suggestion. Open Settings → General → Restore workspace to select terminals from a Handmux snapshot, even after the one-hour home screen reminder expires or you dismiss it. Newly restored terminals are added to this device by default. You can turn that off before restoring and open individual terminals from the results.',
+    'rs.p1':'After a computer or tmux restart, open Settings → General → Restore workspace. Choose a snapshot and preview the terminals before restoring. You can still do this after dismissing the home screen reminder.',
+    'rs.p2':'Existing terminals stay running. If a name is taken, edit the suggested name on your phone. Newly restored terminals are added to this device unless you clear that option. To resume a single conversation without rebuilding a layout, use <a href="#history">Agent history</a>.',
     'rs.c1':'# preview the latest plan','rs.c2':'# restore; TTY picker, otherwise latest','rs.c3':'# list retained checkpoints','rs.c4':'# explicitly choose the latest checkpoint','rs.c5':'# restore one original session',
     'rs.select':'With no explicit checkpoint, one usable checkpoint is selected directly; several checkpoints open a newest-first picker only when stdin/stdout are a TTY, while scripts and SSH non-interactive runs use the latest. <code>--checkpoint</code> skips the picker. <code>--session</code> is repeatable, <code>--dry-run</code> combines with checkpoint/session filters, and <code>--list</code> is used alone.',
-    'rs.p3':'Windows, linked windows, panes, working directories and layouts are rebuilt where they can be represented safely. Only verified Claude Code / Codex panes are resumed from persisted agent session IDs. Ordinary panes reopen as shells in their saved directories: commands, arbitrary processes and terminal scrollback are never replayed.',
+    'rs.p3':'Handmux rebuilds tmux windows, panes, working directories and layouts where possible. It tries to resume verified Claude Code and Codex conversations. Ordinary panes reopen a shell in their saved directory. Restoring does not replay commands, restore arbitrary processes or bring back terminal scrollback.',
     'rs.privacy-b':'Privacy:','rs.privacy':'metadata is stored under <code>~/.handmux/workspaces/</code> and may include paths, tmux names/layout and agent session IDs, but not pane output.',
-    'rs.verify-b':'Verification boundary:','rs.verify':'the restart, boot-identity and tmux-generation scenarios are tested with real tmux inside isolated Docker containers; the current computer was not restarted. Host-specific macOS launchd timing and WSL/full-host reboot timing still need platform verification.',
     'su.p1':'An interactive <strong>menu hub</strong> — arrow to any setting and edit just that: connection (tunnel), app name, port, the Web Preview proxy domain, push-notification &amp; voice-input credentials, and the CLI language. Voice fields are trimmed before saving and checked directly with the selected provider after initial configuration, a profile switch, or a field edit. Choose <strong>Web preview</strong> to configure wildcard routing/TLS for computer proxy mode; leaving it blank keeps Direct mode available. Writes <code>~/.handmux/config.json</code>; re-run any time to change anything.',
     'su.p2':"When it's done it also offers to:",
     'su.li1':'Enable Claude Code integration for inbox states and notifications — Codex integration is built in',
     'su.li3':'Enable Pi integration when Pi has been used on this computer',
     'su.li2':'Set up the <strong>usage capturer</strong> — feeds the phone\'s Claude 5-hour / weekly quota bars; the Codex account, plan, account/model limits, remaining resets, and each provided expiry are read automatically',
-    'su.api-balance':'On the phone, Usage is split into <strong>Subscriptions</strong> and <strong>API</strong>. Each visible subscription provider can refresh its latest limits from the card action menu and keeps the previous values visible if that provider cannot be reached. The API tab can save DeepSeek and Moonshot (Kimi) accounts on this computer and display provider balance data. Adding or replacing a key requires HTTPS (or localhost); saved keys are never returned to browsers.',
     'su.c1':'# interactive — walks through all options','su.c2':'# write to a custom config file',
     'sh.p1':'Shared quick items for command and chat modes. Both defaults include Ctrl+C. The phone editor shows the effective quick-bar order, can interleave shared and phone-local items, and can remove a shared item from this device only with immediate undo. Adding a local item confirms success and returns to the list.',
     'sh.c1':'# edit ~/.handmux/config.json','sh.c2':'# edit a custom config file',
@@ -915,17 +925,17 @@ const I18N = {
     'lo.c1':'# last 200 lines','lo.c2':'# stream live (tail -f)','lo.c3':'# last 50 lines',
     'cf.p1':'Print the effective config that would be used on next <code>start</code>, with each value\'s origin: <strong>flag</strong> (this run), <strong>file</strong> (path shown), <strong>env</strong>, or <strong>default</strong>. Secrets are masked; push / voice credentials shown as <em>on</em> or <em>off</em>.',
     'cf.c1':'# read ~/.handmux/config.json','cf.c2':'# inspect a different file','cf.c3':'# preview with a flag applied',
-    'up.p1':'Upgrade the global install to the latest published version — a convenience wrapper for <code>npm i -g handmux@latest</code>, run through your own npm so a China mirror / private registry is honoured. It doesn\'t restart a running instance: after it finishes, run <code>handmux restart</code> to actually run the new version.',
-    'up.c1':'# npm i -g handmux@latest','up.c2':'# then apply it to the running server',
+    'up.p1':'Use the same package manager you installed with, then run <code>handmux restart</code>. For npm installs, <code>handmux update</code> reports the installed version before and after the update.',
+    'up.c1':'# npm','up.c2':'# then apply it to the running server',
     'up.note-b':'The app nudges you.','up.note':'handmux checks for a newer release about once an hour; when one exists, your phone lights a dot on the settings gear and Settings shows the current / latest version — a reminder to run this on your computer. After the server update, Settings → Reload app loads the new client without quitting the home-screen app.',
-    'ag.p1':'Use short top-level Agent commands for everyday launches, and use <code>handmux agent</code> to manage Handmux integration. <code>handmux codex</code> inherits the directory where it was launched unless an explicit <code>-C</code>/<code>--cd</code> is supplied; other arguments after <code>handmux pi</code> or <code>handmux codex</code> are passed through unchanged. Codex integration is built in; Pi and Claude Code are explicitly enabled.',
+    'ag.p1':'Install and run the Agent CLI once on the computer. Check Settings → Agent integrations or run <code>handmux agent</code>. Codex integration is built in. Enable Claude Code, CodeBuddy or Pi as needed. Open a new Agent session after enabling the integration.',
     'ag.c1':'# start Codex; integration is built in','ag.c2':'# start the native Pi TUI','ag.c3':'# list every Agent integration',
     'ag.c4':'# enable Pi integration','ag.c5':'# inspect Pi integration','ag.c6':'# disable Pi integration','ag.c7':'# enable Claude Code integration','ag.c8':'# ready — built in',
     'ag.compat-b':'Claude compatibility:','ag.compat':'the older <code>handmux hooks install|uninstall</code> commands remain aliases, but new usage should use <code>handmux agent enable|disable claude</code>.',
-    'ag.claude-events':'Claude hooks save both the current state and events for completion and approval reminders. After upgrading, <code>handmux restart</code> refreshes hooks that are already enabled; no extra environment variable is needed. Events recorded while Handmux is stopped can replay when the same Claude process is verified again. Resolved approval requests are not replayed as new reminders. Phone push still requires notification permission and a subscription.',
+    'ag.claude-events':'Claude Code hooks record completion and approval events on the computer. Run <code>handmux restart</code> after upgrading to refresh enabled hooks. Start a new Claude Code session to load changes to <code>~/.claude/settings.json</code>. For alerts, enable <a href="#claude-code">notifications</a> on each device.',
     'ag.claude-wrapper':'For a custom launcher such as <code>my-claude</code>, do your environment setup first, then end the script with <code>exec claude "$@"</code>. This replaces the launcher with Claude and preserves its arguments. If your launcher is itself named <code>claude</code>, use the real Claude executable\'s absolute path to avoid recursion. A launcher that must stay running for cleanup after Claude exits needs separate adaptation; arbitrary wrapper names are not automatically recognized.',
-    'ag.safe-b':'Safe Pi ownership:','ag.safe':'Pi integration writes only Handmux\'s wrapper at <code>~/.pi/agent/extensions/handmux/index.ts</code>. A foreign file or non-file target is never overwritten or deleted. After enabling or disabling, open a new Pi session or run <code>/reload</code>. Handmux upgrades refresh an already-enabled wrapper automatically and give each Connector build a content-fingerprinted import URL, so <code>/reload</code> cannot reuse the previous build from the module cache. Pi remains usable while Handmux is offline, and durable terminal results replay after the Server returns. Pi chat\'s shared context ring reads live context-window usage, activity and working directory; reload an already-running Pi session after upgrading Handmux to expose newly added Connector capabilities.',
-    'sv.p':'Register handmux as a login item so it starts at boot.',
+    'ag.safe-b':'Pi extension','ag.safe':'Handmux manages only its own Pi extension at <code>~/.pi/agent/extensions/handmux/index.ts</code>. After enabling, disabling or updating it, open a new Pi session or run <code>/reload</code> in an existing session.',
+    'sv.p':'Start handmux automatically when you sign in to your computer.',
     'sv.mac':'<strong>macOS:</strong> launchd plist in <code>~/Library/LaunchAgents/</code>',
     'sv.linux':'<strong>Linux:</strong> systemd user unit in <code>~/.config/systemd/user/</code>',
     'sv.c1':'# bake current config into a login item','sv.c2':'# override tunnel for the autostart','sv.c3':'# remove the login item',
@@ -948,9 +958,9 @@ const I18N = {
     'fl.general':'General',
     'fl.tunnel':'<code>none</code> · <code>cloudflare</code> · <code>cloudflare-named</code> · <code>ssh</code> · <code>natapp</code> · <code>cpolar</code>',
     'fl.port':'Server listen port','fl.host':'Server bind address',
-    'fl.token':'Auth token (random 16-character alphanumeric token generated if unset)','fl.token-d':'generated',
+    'fl.token':'Access token (reuses the saved token or generates one on first use)','fl.token-d':'saved or generated',
     'fl.name':'App name in browser tab and home-screen icon',
-    'fl.pub-url':'Override the URL printed and in the QR. Works with any tunnel including <code>none</code>','fl.pub-url-d':'from tunnel',
+    'fl.pub-url':'Advertise your external address, including with <code>none</code>. Temporary Cloudflare tunnels use their generated URL.','fl.pub-url-d':'from tunnel',
     'fl.fg':'Stay in foreground; Ctrl-C to stop','fl.noqr':'Skip the QR code',
     'fl.cfg':'Use this JSON file instead of <code>~/.handmux/config.json</code>',
     'fl.ssh-h':'SSH tunnel flags','fl.ssh-note':'only with --tunnel ssh',
@@ -961,29 +971,29 @@ const I18N = {
     'cj.h2':'Config file',
     'cj.p1':'handmux reads <code>~/.handmux/config.json</code> on every <code>start</code>. Created and maintained by <code>handmux setup</code>; you can also edit it directly. Pass <code>--config PATH</code> to use a different file.',
     'cj.rex':'Rex is experimental and off by default. In <code>handmux setup</code>, open <strong>Terminal backends</strong>, enable Rex, save and run <code>handmux restart</code>. Add a terminal marked Rex from a compatible local Rex Server running under the same account. tmux is still required.',
-    'cj.comment':'// ~/.handmux/config.json (written by `handmux setup`)',
+    'cj.comment':'// Annotated example. Remove comments and replace placeholders before saving JSON.',
     'cj.shortcuts':'// Shared across devices; each phone can reorder or remove locally; text declares Enter behavior',
     'cj.f.tun':'// "none"|"cloudflare"|"cloudflare-named"|"ssh"|"natapp"|"cpolar"','cj.f.port':'// server port','cj.f.host':'// bind address',
-    'cj.f.name':'// browser tab title (null = default)','cj.f.token':'// omit to regenerate on every start','cj.f.pub':'// override printed URL (optional)',
+    'cj.f.name':'// browser tab title (null = default)','cj.f.token':'// keep secret, use handmux setup to change','cj.f.pub':'// override printed URL (optional)',
     'cj.ssh':'// SSH tunnel — only read when tunnel = "ssh"','cj.cf':'// Cloudflare named tunnel — only read when tunnel = "cloudflare-named"',
     'cj.push':'// Web Push — VAPID keys added by `handmux setup` when you enable notifications',
     'cj.voice':'// Voice input — select a provider and mode; both credential sets may be kept',
     'cj.voice-compat':'In <code>handmux setup</code>, choose iFlytek live dictation, Tencent live ASR, or Tencent sentence ASR. Every provider field is trimmed before persistence. After initial configuration, a profile switch, or a field edit, Setup runs the selected adapter\'s real provider check; a failure keeps the entered values available for correction and never prints long-lived secrets. Every mode uses tap to start and tap to stop, and shows the same live level waveform while recording; terminal chat and Agent conversations also share the same green speaking animation. Live modes update while you speak; sentence mode fills the whole result after stopping. Recognized text is inserted at the starting caret without clearing the existing draft. App Settings shows the enabled state. When voice is off, provider controls stay hidden and the footer points to <code>handmux setup</code>; Setup keeps the selected mode and all saved provider credentials, so turning it on again reuses them. When enabled, Settings shows the current voice profile using the same name as Setup and a browser-local Low/Medium/High filler-word filtering slider, defaulting to Medium. Both Tencent modes support it; iFlytek reports it as unsupported. Tencent sentence ASR requires the SecretId to have the CAM action <code>asr:SentenceRecognition</code>. Long-lived keys remain on the computer. Legacy configs without <code>enabled</code> remain enabled, and those without <code>mode</code> stay in streaming mode.',
-    'tn.h2':'Tunnels','tn.p':'Ways to make the server reachable. Pick one per run with <code>--tunnel</code>, or set it permanently with <code>handmux setup</code>. Every tunnel runs on <strong>your own free third-party account</strong> — handmux only wires it up and operates no relay of its own.',
-    'tn.none.badge':'(default)','tn.none.p1':'No tunnel — the phone reaches your machine directly at its own address. Prints a LAN URL (<code>http://192.168.x.x:19999/…</code>) and local URL, so it\'s ideal when phone and computer share the same Wi-Fi. But direct isn\'t LAN-only: if your machine already has a public IP or domain, <code>none</code> is all you need — add <code>--public-url</code> to advertise that address, no tunnel required. This is the most private path — nothing sits in between.',
+    'tn.h2':'Tunnels','tn.p':'On a trusted LAN, connect directly. For remote access, use your own HTTPS reverse proxy or pick a tunnel with <code>--tunnel</code>. Save a preference with <code>handmux setup</code>. Tunnel traffic goes through the provider or server you choose. handmux operates no relay.',
+    'tn.none.badge':'(default)','tn.none.p1':'The phone connects directly to the computer, typically over trusted Wi-Fi. By default handmux listens on <code>0.0.0.0</code>, so a public host or a forwarded port may also be reachable from the internet. Restrict incoming connections with your firewall. For a local HTTPS reverse proxy, bind handmux to <code>127.0.0.1</code>.',
     'tn.cf.badge':'zero-config','tn.cf.p1':'One outbound connection to Cloudflare\'s edge gives you a random public <code>https://xxx.trycloudflare.com</code> URL. No account, no port forwarding, no TLS setup. <code>cloudflared</code> is auto-downloaded to <code>~/.handmux/</code> on first use.',
     'tn.cf.note-b':'Note:','tn.cf.note':'the hostname is random and changes every restart — and Cloudflare\'s public edge can be unstable or unreliable in some regions (e.g. mainland China). For a stable URL use <code>cloudflare-named</code>; for reliable access inside mainland China use <code>natapp</code> / <code>cpolar</code> (or self-hosted <code>ssh</code>).',
     'tn.cfn.badge':'stable domain','tn.cfn.p1':'A permanent Cloudflare Tunnel on your own domain, e.g. <code>https://handmux.example.com</code>. Requires a Cloudflare account and a domain on Cloudflare DNS.',
     'tn.cfn.p2':'Run <code>handmux setup</code> and pick <em>cloudflare-named</em> — it walks you through creating the tunnel, setting the DNS CNAME, and saving credentials.',
     'tn.ssh.badge':'your server','tn.ssh.p1':'Reverse SSH tunnel to your own VPS via <code>tunlite</code>. Stable and fully under your control — the pick when you already run a server. (No server? For mainland China, <code>natapp</code> / <code>cpolar</code> below need only a free account.)',
     'tn.ssh.p2':'Requires <strong>passwordless SSH</strong> to the target. If not configured, <code>handmux start</code> offers to set it up interactively, or run <code>tunlite setup-key user@host</code> yourself.',
-    'tn.ssh.p3':'If nginx terminates HTTPS in front of the forwarded port, it must also pass WebSocket upgrades or the terminal will stay on snapshot pulling:',
+    'tn.ssh.p3':'This example uses nginx on HTTPS port 443 and forwards to local HTTP port 9000. Configure TLS separately and pass WebSocket upgrades. Keep port 9000 private.',
     'tn.ssh.c2':'# with a custom remote port + explicit public URL:','tn.ssh.c3':'# through a bastion / jump host:',
     'fl.natapp-h':'natapp / cpolar flags','fl.natapp-note':'only with --tunnel natapp / cpolar',
     'fl.authtoken':'Provider authtoken from <code>natapp.cn</code> / <code>cpolar.com</code> — required',
     'fl.natapp-pub':'Your reserved/fixed domain (bare host is fine); omit for a free temporary one','fl.natapp-pub-d':'temporary',
     'fl.cpolar-region':'cpolar edge region, e.g. <code>cn</code> for mainland — cpolar only',
-    'cj.natapp':'// natapp / cpolar — only read when tunnel = "natapp" or "cpolar"','cj.natapp-pub':'// reserved domain — omit for a temporary one','cj.natapp-region':'// cpolar only, optional',
+    'cj.natapp':'// natapp / cpolar — only read when tunnel = "natapp" or "cpolar"','cj.natapp-region':'// cpolar only, optional',
     'tn.natapp.badge':'mainland China',
     'tn.natapp.p1':'A domestic tunnel via <a href="https://natapp.cn" target="_blank" rel="noopener">natapp.cn</a> — a good pick when Cloudflare\'s public edge is unreliable inside mainland China. It runs on <strong>your own free natapp account</strong>: sign up, create a tunnel, and copy its <code>authtoken</code>.',
     'tn.natapp.p2':'Omit <code>--public-url</code> for a free temporary domain, or pass your <strong>reserved domain</strong> as <code>--public-url</code> for a stable one. natapp\'s client is login-gated, so install it once from natapp.cn into <code>~/.handmux/bin/</code>.',
@@ -998,38 +1008,6 @@ const I18N = {
     'ev.pub':'Override advertised URL',
     'ev.ssh-host':'SSH tunnel target','ev.rport':'Port on the SSH host','ev.jump':'SSH bastion',
     'ev.cf-host':'Cloudflare named tunnel hostname','ev.cf-name':'Cloudflare tunnel name','th.flag':'Flag',
-    'cc.p1':'handmux drives any agent or TUI — and with Claude Code it goes furthest. Lifecycle hooks record each pane\'s state (working · needs you · done) locally. An internal private bridge feeds the canonical inbox, while the same local state powers push when the Server is online. Hooks never wait for the Server; offline events replay into the inbox in session order after it returns.',
-    'cc.setup-h':'Setup','cc.c1':'# during handmux setup (recommended — wizard prompts you)','cc.c2':'# or on its own:',
-    'cc.p2':'After enabling, open a <strong>new Claude Code session</strong> — its Handmux-owned hooks load from <code>~/.claude/settings.json</code> and an existing session only picks them up after a restart.',
-    'cc.inbox-h':'Inbox states','cc.p3':'Once hooks are active, every Claude pane is tagged:',
-    'cc.working':'working','cc.w-p':' — Claude is running',
-    'cc.needs':'needs you','cc.n-p':' — permission prompt or plan approval waiting; push sent to your phone',
-    'cc.done':'done','cc.d-p':' — task finished; push sent',
-    'cc.error':'error','cc.e-p':' — the turn stopped and will not continue automatically; push sent',
-    'cc.read-p':'Done and error reads are stored by the Handmux Server, so refreshing or switching devices does not make an acknowledged result unread again.',
-    'cc.p4':'To receive pushes, configure Web Push credentials via <code>handmux setup</code> (generates VAPID keys). On the phone, tap the notification bell to subscribe the device.',
-    'cc.lens-h':'Chat view',
-    'cc.completed-entry-p':'Opening a completed inbox item refreshes the authoritative latest tail and starts at its final completed AI answer. Polling and late updates keep that reading position until you explicitly return to the bottom or send another message.',
-    'cc.precise-copy-p':'On touch devices, long-press message, tool, diff or error text to select the touched word. Drag the two handles to refine the range, or expand it to the rendered line or semantic paragraph before copying. The selection stays inside its current message or tool body. Desktop browsers keep native mouse selection.',
-    'cc.worktree-p':'The context-ring session details resolve the Git worktree from the current thread working directory and show its absolute root path and branch. They perform no scan or persistent bookkeeping.',
-    'cc.goal-start-p':'Entering <code>/goal &lt;objective&gt;</code>, setting a Goal, or restarting one creates a fresh active native Goal, immediately adds the user-side “Goal set” card, and lets Codex start its built-in automatic continuation. Goal details use one equal-width iOS-style action row. Clearing removes the resident Goal and closes its sheet; the historical chat card remains.',
-    'cc.lens-p':'Codex chat is stable; Claude Code and Pi chat are independently enabled experimental options in Settings. File paths and HTTP(S) URLs in assistant output use the same recognition, confirmation and in-app opening flow as terminal output; unrecognized Markdown targets are plain text. Text-file paths open regardless of extension after a content check, while binary files remain download-only. Managed Codex uses App Server as the single source for messages, tool calls, questions, approvals, stopping and inbox state. Start a new managed session with <code>handmux codex</code>. For an existing plain <code>codex</code> pane, including a history session opened with native <code>codex resume</code> after it was created by Handmux or an editor integration, open chat and confirm Start managed mode: before exiting Codex, Handmux identifies the exact root session from the verified foreground process and resumes it in place without parsing screen text. If the page or Server disconnects after exit, the recovery page survives refresh; it retries only when the original pane is still provably safe, otherwise it offers a copyable command and Terminal. If Codex cannot exit from its current screen or waits for a startup confirmation, the page offers a return to the terminal. Replies stream into their Markdown bubble as Codex produces them. A long reply follows until its beginning reaches the top of the conversation, then holds the reading position; View latest answer resumes live following, and scrolling upward pauses it again. The persisted transcript remains the recovery source after a connection interruption. During an active turn, a read-only task strip with an activity indicator sits immediately above quick replies; tap it for the full plan in a Bottom Sheet. An active or paused Goal stays in one row below that task strip; user-set and restarted Goals appear on the right, Codex terminal feedback stays with its originating turn on the left, and every entry opens the same Goal Bottom Sheet. The current terminal Goal can be edited before restarting, while historical Goals remain read-only. Terminal Goals are removed from the composer row immediately. When the turn ends, its latest plan becomes one expandable summary below the final reply and is restored with conversation history. Every sendable Agent uses the same persistent server queue: queued messages can be viewed, edited or deleted and are delivered automatically; Guide now appears only when that Agent supports steering. Editing pauses automatic delivery until saved or cancelled. The composer footer changes the active model, offers Fast when the selected model supports it, and keeps reasoning effort on a draggable step slider. A three-colour ring beside the microphone shows current context usage; tap it for live status, token counts, project, branch, permissions and a copyable session ID. <code>/goal</code> views and manages the active chat’s persistent task goal; <code>/model</code> and <code>/effort</code> use the same model controls, while <code>/compact</code> and <code>/clear</code> run natively in chat. Other slash commands stay in the composer and show a brief bottom hint instead of being sent to the terminal.',
-    'cc.layout-h':'Window and pane sizing',
-    'cc.layout-p':'Long-press a Window to adjust its whole width or height, including with multiple panes, or restore automatic sizing. Open the pane map and long-press a pane to resize it internally without changing the window size; Restore returns to the layout captured before the first adjustment. If a pane has no neighbour on an axis, resize that dimension in window management instead. Maps and size hints follow accepted changes. Session, window, and pane management sheets show their tmux IDs; opening window management closes the pane map.',
-    'cc.desktop-h':'Real-time terminal and desktop keyboard',
-    'cc.desktop-p':'Terminal output streams in real time on phone and desktop. The mobile command keyboard keeps Alt in its top row and provides a direct Space key below it. Scroll up immediately to browse recent tmux history and keep going to load older content; returning to the bottom resynchronizes on the same connection. A short source pane uses spare rows for recent history, separated from the live grid by a faint dashed line. Leaving the page pauses delivery; after 10 seconds away, returning starts from a fresh current screen instead of replaying stale output. Live pushing uses WebSocket, automatically falls back to snapshot pulling on a poor connection, and returns after 30 stable seconds. One top-right tag combines the actual mode and current latency; click it to see connection quality, the configured mode, fallback reason and retry countdown. Settings can keep this browser on snapshot pulling at an active interval from 0.8 to 2 seconds. On desktop, open the same URL and type into the current pane immediately — no “Show keyboard” step, and keys remain connected after focus lands on the Window toolbar. Press <code>Shift+Enter</code> or click the draft field for shortcuts, upload, history or voice; <code>Enter</code> sends, <code>Shift+Enter</code> inserts a newline, and <code>Esc</code> or a terminal click returns to direct input. <code>F5</code> and <code>F12</code> stay with the browser. Dialogs and Settings subpages form a real stack: Back or <code>Esc</code> closes only the top layer. Mouse selection and native copy/paste work, while <code>Ctrl+C</code> remains the terminal interrupt.',
-    'cc.cmp-h':'How handmux compares',
-    'cc.cmp-p':'Same job — driving Claude Code from your phone — three very different architectures. And the architecture decides whose cloud your session crosses, and whether your subscription is safe.',
-    'cmp.th.of':'Claude app (official)',
-    'cmp.r1.h':'Your Claude subscription','cmp.r1.hm':'Fully within Anthropic\'s terms — you run the official Claude Code yourself in a real terminal; handmux is just a window onto that session.','cmp.r1.hp':'At risk — it wraps Claude Code as a third-party harness; Anthropic\'s 2026 policy limits subscription OAuth to first-party clients and is banning such harnesses in waves (enforcement began April 2026).','cmp.r1.of':'First-party.',
-    'cmp.r2.h':'Agents it can drive','cmp.r2.hm':'<b>Claude Code · Codex</b> — plus any terminal agent or TUI: if it runs in a terminal, handmux drives it.','cmp.r2.hp':'Claude Code &amp; Codex only.','cmp.r2.of':'Claude only.',
-    'cmp.r3.h':'What you install','cmp.r3.hm':'Nothing — a web app; add to Home Screen for a full-screen PWA.','cmp.r3.hp':'A native app, plus a wrapper CLI on your computer.','cmp.r3.of':'A native app.',
-    'cmp.r4.h':'Data path','cmp.r4.hm':'Phone ↔ your computer — no middleman, no handmux account.','cmp.r4.hp':'Relayed through Happy\'s cloud (end-to-end encrypted).','cmp.r4.of':'Relayed through Anthropic\'s cloud.',
-    'cmp.r5.h':'Same session as your PC','cmp.r5.hm':'The same live tmux pane — close the laptop, keep going.','cmp.r5.hp':'A wrapped session — restarted in remote mode when you take over from the phone.','cmp.r5.of':'Remote Control via cloud relay.',
-    'cmp.r6.h':'Beyond the agent','cmp.r6.hm':'The full terminal — git, shells, editors, anything in the pane.','cmp.r6.hp':'Agent sessions only.','cmp.r6.of':'Claude only.',
-    'cmp.r7.h':'Coding companions','cmp.r7.hm':'A full cockpit: a git client with colored diffs, one-tap localhost previews, a doc reader with read-aloud, two-way file transfer, per-window idea lists.','cmp.r7.hp':'—','cmp.r7.of':'—',
-    'cmp.r8.h':'Reachable in mainland China','cmp.r8.hm':'Self-hosted — direct connect, or a tunnel on your own account (incl. natapp / cpolar).','cmp.r8.hp':'Relay hosted abroad.','cmp.r8.of':'Effectively unusable.',
-    'cmp.note':'Happy\'s own README lists Claude Code &amp; Codex as its two supported agents. Anthropic\'s credential policy: subscription OAuth tokens are licensed for first-party clients only — see <a href="https://code.claude.com/docs/en/legal-and-compliance">Anthropic\'s legal docs</a>.',
     'sp.h2':'Script push',
     'sp.p1':'Send a push notification to your phone from any script, CI step, or build hook — runs on your computer against the already-running handmux server (loopback + local server token, no config, no remote endpoint). Web Push must be configured first via <code>handmux setup</code>.',
     'sp.c1':'# notify all devices','sp.c2':'# target a specific tmux session','sp.c3':'# target a specific device by key',
@@ -1044,17 +1022,64 @@ const I18N = {
     'sp.rel-p':'Web Push is best-effort — delivery is not guaranteed in real time. For delivery-critical alerts use a dedicated messaging app (WeChat, Slack, etc.).',
   },
   zh: {
+    'guide.label':'使用指南',
+    'guide.projects':'项目与终端',
+    'guide.terminal':'打开侧栏，切到<strong>终端</strong>，可接入正在运行的 tmux 会话，或新建终端。新终端默认使用当前 Shell，也可填写启动命令。例如在手机上创建了名为 <code>myproj</code> 的终端，在电脑的 tmux 外执行 <code>handmux open myproj</code> 就能打开同一终端。',
+    'guide.project':'切到<strong>项目</strong>，可添加已有项目，或选择电脑上的目录并命名。进入项目首页，新建终端运行命令，或新建 Agent 并填写名称和职责。在其他设备添加同一项目，即可找到其中的 Agent 和终端。',
+    'guide.move':'将运行中的分屏移入项目前，请核对来源分屏和目标项目。移走最后一个分屏会关闭原窗口。从本机移除项目会保留运行中的会话。删除项目会影响所有设备，并关闭项目管理的 Agent 和终端，项目文件仍会保留。',
+    'guide.panes':'管理分屏',
+    'guide.layout':'长按窗口可调整整个窗口的尺寸。只想调整分屏时，打开分屏地图，长按目标分屏。向上滚动终端可阅读较早的输出，回到底部继续跟随实时画面。',
+    'guide.keys':'电脑浏览器可直接向终端输入。按 <code>Shift+Enter</code> 聚焦草稿框，再按可换行。按 <code>Enter</code> 发送，按 <code>Esc</code> 回到直接输入。直接输入时 <code>Ctrl+C</code> 会中断正在执行的命令。',
+    'guide.rex':'若要使用本机 Rex 终端，在 <code>handmux setup</code> 的「终端后端」中启用 Rex，再重启 handmux。这项实验性功能会显示当前电脑账号的 Rex 会话。工作区快照只覆盖 tmux。',
+    'guide.history':'继续历史对话',
+    'guide.resume':'在项目或终端中点「新建 Agent」，选择 Codex、Claude Code、CodeBuddy 或 Pi，再点「选历史」。新建窗口时也可选择 Agent。请先核对工作目录，每种 Agent 都有自己的历史记录。',
+    'guide.pick':'列表按最近活动时间倒序排列，可按标题搜索当前目录下最近的 100 条对话。选中一条后点「继续对话」。灰色条目会标明原因。显示「运行中」时回到原终端，显示「项目占用」时到对应项目中打开。',
+    'guide.transfer':'把外部 Agent 转入 tmux',
+    'guide.takeover':'对于在 tmux 外运行的 Agent，如果收件箱提供「在终端中继续」，可选择可用的 tmux 终端或新建终端，名称留空会自动命名。若提示手动选择历史，请核对对话再确认。新会话载入所选对话后，handmux 会尝试结束原进程，未完成的任务可能中断。',
+    'guide.restart':'「重启 Agent」会中断当前 Codex 任务，继续原对话，但不会自动重发任务。若遇到信任或升级提示，请到终端确认。电脑重启后想重建终端，请用<a href="#cmd-restore">恢复工作区</a>，对话不会回滚到快照时刻。',
+    'guide.chat':'Agent 对话',
+    'guide.chatstart':'先检查<a href="#cmd-agent">Agent 集成</a>。对话视图可用后，可以在终端与对话之间切换，跟进输出、回答问题、处理授权。具体操作因 Agent 而异。遇到需要在终端处理的提示，请切回终端。',
+    'guide.send':'消息与任务',
+    'guide.scheduled':'Agent 忙碌时，可将下一条指令加入待发队列，发送前还能编辑或删除。也可设置一次性或重复发送的定时消息。即使关闭浏览器，电脑也会按计划发送，请保持 handmux 和目标会话运行。',
+    'guide.delivery':'若提示无法确认是否送达，请先查看对话再决定是否重发。电脑浏览器可用 <code>Shift+Enter</code> 聚焦输入框或换行，<code>Enter</code> 发送，<code>Esc</code> 取消聚焦。',
+    'guide.context':'上下文与模型',
+    'guide.details':'点上下文圆环查看用量与会话状态。Agent 支持时，「压缩上下文」会继续当前对话，「新对话」会从空白开始并保留旧对话的历史。',
+    'guide.codex':'在 Codex 的会话状态中可查看当前会话运行的版本和工作目录。模型支持时，可以调整思考强度、切换 Fast。使用 <code>/goal</code> 管理任务目标，输入 <code>/goal &lt;目标&gt;</code> 设置新目标。',
+    'guide.read':'阅读与分享',
+    'guide.markdown':'阅读长回答时，可跳到开头，回到底部继续跟随输出。回答中的表格、公式和 Mermaid 图表可直接阅读，点图可放大或查看源码。长按文字可选取片段，也可在回答完成后复制整条 Markdown 原文。',
+    'guide.share':'点已完成回答下方的「分享会话」生成长截图，可选择是否包含提问。在预览中检查有没有敏感内容，再保存或分享。超长回答会自动分成多张图片。',
+    'guide.files':'文件、Git 与预览',
+    'guide.edit':'从链接或文件列表打开文件，可搜索和复制源码、切换换行、编辑 Markdown 和 HTML，也可下载原文件，或将手机上的文件上传到电脑。',
+    'guide.git':'在 Git 中查看修改的文件、对比不同分支，或打开一次提交查看差异。要检查网页效果，在<a href="#browser">网页预览器</a>中打开静态目录或开发服务器。如果服务仅监听电脑的 localhost，请先配置电脑代理。',
+    'guide.claude-code':'收件箱与通知',
+    'guide.status':'在收件箱打开「需要你」的任务，可查看授权请求或回答问题。打开已完成的任务可阅读最终回答。使用 Claude Code 或 CodeBuddy 时，请先启用<a href="#cmd-agent">对应集成</a>，再新开会话让 hooks 生效。',
+    'guide.push':'在 <code>handmux setup</code> 中配置 Web Push。通过 HTTPS 打开 handmux，在设置中开启推送，并在每台设备上允许通知。iPhone 请先从<a href="#add-to-home">主屏图标</a>打开。构建提醒可使用 <a href="#script-push">handmux push</a>。',
+    'guide.cmd-auth':'handmux auth',
+    'guide.auth':'请妥善保管 Token。关闭设备保护后，仅凭 Token 就能操作终端。开启设备保护时，在要授权的浏览器打开 handmux 并输入 Token。在电脑上执行 <code>handmux auth device add</code>，输入浏览器显示的六位校验码，核对后确认设备名称和有效期。也可用已授权设备批准新设备。',
+    'guide.origin':'若访问地址不受信任，请核对协议、主机名和端口，确认无误再登记。公网访问请使用自己控制的 HTTPS 地址。设备保护和地址限制分别控制，调整前请先检查状态。',
     'nav.home':'首页','nav.docs':'文档',
-    'g.start':'上手','g.cmds':'命令','g.ref':'参考','g.int':'集成','g.comm':'社区','l.feedback':'反馈',
+    'g.start':'上手','g.cmds':'命令','g.ref':'参考','g.comm':'社区','l.feedback':'反馈',
     'fb.h2':'反馈',
     'fb.p1':'bug 和功能建议请发 <a href="https://github.com/handmux/handmux/issues"><strong>GitHub Issues</strong></a>——这是真正会被跟踪处理的渠道,中英文都行。',
     'fb.p2':'国内用户也可以加入<a href="index.html#community"><strong>用户微信群</strong></a>,反馈直达、用法交流。',
     'l.quickstart':'快速开始','l.a2hs':'添加到主屏','l.req':'环境要求','l.flags':'参数','l.cfgfile':'配置文件','l.tunnels':'隧道','l.env':'环境变量',
-    'page.eyebrow':'CLI 参考','page.h1':'文档',
-    'page.lead':'<code>handmux</code> CLI 完整参考。装一次、<code>handmux setup</code> 配一次，之后让它跑着就好。',
-    'qs.h2':'快速开始','qs.p':'三步跑起来。已在用 <code>tmux</code> 的话，第一步算完成了。',
-    'qs.c1':'# 1 — 检查基础环境','qs.n1':'# 需要 Node ≥ 22.16  →  nodejs.org','qs.n2':'# 需要 tmux ≥ 3.0  →  brew install tmux',
-    'qs.c2':'# 2 — 安装','qs.c2b':'# macOS · Linux（若你已在用 Homebrew）','qs.c3':'# 3 — 跑起来（默认仅局域网，零配置）','qs.c4':'# 从任何地方连：',
+    'page.eyebrow':'使用手册与命令参考','page.h1':'文档',
+    'qs.h2':'快速开始',
+    'page.lead':'运行 handmux 的电脑需要保持唤醒并联网。首次连接时，建议手机和电脑使用同一可信网络。其他情况请看 <a href="#windows">Windows（WSL2）</a>或<a href="#tunnels">外网访问</a>。',
+    'qs.install':'1. 在电脑上安装并启动',
+    'qs.npm':'运行 <code>node -v</code> 和 <code>tmux -V</code>，确认 Node ≥ 22.16、tmux ≥ 3.0。<a href="#requirements">查看环境要求</a>',
+    'qs.brew':'在 macOS 上，Homebrew 会同时安装 Node 和 tmux。已使用 Homebrew 的 Linux 用户也可以选择这种方式。',
+    'qs.connect':'2. 用手机连接',
+    'qs.scan':'扫描电脑上的二维码打开地址，输入电脑单独显示的 Token。请妥善保管 Token。',
+    'qs.authorize':'如果提示授权设备，保持页面打开。在电脑上运行 <code>handmux auth device add</code>，输入手机显示的六位校验码，核对后只授权自己的设备。<a href="#cmd-auth">管理访问权限</a>',
+    'qs.check':'3. 确认连接成功',
+    'qs.try':'在<a href="#projects">终端</a>中接入正在运行的 tmux 会话，看到与电脑相同的输出就说明已连接。还没有会话？新建终端，运行 <code>pwd</code> 查看电脑上的工作目录。',
+    'qs.next':'<a href="#history">继续历史对话</a> · <a href="#claude-code">查看收件箱</a> · <a href="#browser">预览网页</a> · <a href="#usage">查看用量</a> · <a href="#cmd-restore">恢复工作区</a>',
+    'guide.usage':'订阅用量与 API 余额',
+    'guide.subscription':'打开「用量 → 订阅」查看 Claude Code 和 Codex 的额度与重置时间。要查看 Claude Code 用量，先在电脑上运行 <a href="#cmd-setup">handmux setup</a>，按提示配置用量采集器，再新开一个 Claude Code 会话。Codex 额度由 handmux 自动读取。',
+    'guide.refresh':'在订阅卡片的菜单中可单独刷新该账号。服务商暂时无法连接时，卡片会保留上次的数值，请留意更新时间。',
+    'guide.balance':'在「用量 → API」添加 DeepSeek 或 Moonshot（Kimi）账户即可查看余额。添加或更换密钥需使用 HTTPS 或 localhost。密钥保存在电脑上，保存后不会回传到手机。',
+    'guide.preview':'想试试<a href="index.html#overview">演示中</a>的操作？先配置电脑代理并启动开发服务。在网页预览器选择「代理」，输入服务端口（例如 <code>5173</code>），即可预览电脑上的网页。',
     'a2h.h2':'添加到主屏',
     'a2h.p':'handmux 以 PWA 运行——把它添加到主屏,就能像原生 App 一样全屏打开。在 iPhone 上,这也是收到推送的前提,pane 需要你时才能推到手机。',
     'a2h.ios-h':'iPhone / iPad —— Safari',
@@ -1062,10 +1087,9 @@ const I18N = {
     'a2h.ios2':'点「更多」，或向下滑动操作列表。',
     'a2h.ios3':'选「添加到主屏幕」，再点「添加」。',
     'a2h.ios-note-b':'注意：',
-    'a2h.ios-note':'iOS 上只有 Safari 能安装 PWA。如果你是用别的浏览器打开的，请先在 Safari 里重新打开。',
+    'a2h.ios-note':'若当前浏览器没有此选项，请用 Safari 重新打开链接。要接收通知，请从主屏图标打开后开启推送。',
     'a2h.and-h':'Android —— Chrome',
     'a2h.and-p':'点浏览器菜单（⋮），选「安装应用」/「添加到主屏幕」——或在弹出的安装提示里确认。',
-    'qs.tip-b':'提示：','qs.tip':'用手机相机扫打印出来的二维码——二维码里带了 token，扫完自动登录。',
     'req.h2':'环境要求','th.what':'依赖','th.ver':'版本','th.note':'说明',
     'req.node':'≥ 22.16','req.tmux':'≥ 3.0','req.tmux-how':'brew install tmux · apt install tmux',
     'req.phone':'手机浏览器','req.phone-v':'现代浏览器即可','req.phone-n':'不用装 App',
@@ -1076,27 +1100,25 @@ const I18N = {
     'win.n1-b':'务必走隧道。','win.n1':'WSL2 是带独立 IP 的 NAT 虚拟机，同 wifi 的局域网地址手机连不到。直接用 <code>handmux start --tunnel cloudflare</code>，公网链接不受影响。',
     'win.n2-b':'自启需要 systemd。','win.n2':'<code>handmux service</code> 依赖 systemd；在 <code>/etc/wsl.conf</code> 加 <code>[boot]</code> / <code>systemd=true</code> 再 <code>wsl --shutdown</code> 启用一次即可。不启用的话，开个终端跑 <code>handmux start</code> 并保持窗口即可。',
     's.p1':'启动服务器和隧道。若 <code>~/.handmux/config.json</code> 存在则读取它；参数只对本次运行生效，不会写入配置。',
-    's.p2':'无配置文件时默认仅局域网（<code>--tunnel none</code>），自动生成 token 并打印 URL 和二维码。用 <code>handmux setup</code> 持久化设置。',
-    's.c1':'# 仅局域网 — 不对外网暴露','s.c2':'# 公网 https URL（Cloudflare 随机主机名）',
+    's.p2':'未启用隧道时，在可信网络内使用局域网地址。二维码仅包含访问地址。请妥善保管单独显示的 Token，分享截图前将它遮住。',
+    's.c1':'# 默认不启用隧道','s.c2':'# 公网 https URL（Cloudflare 随机主机名）',
     's.c3':'# 用 8080 端口替代默认的 19999','s.c4':'# 前台运行，Ctrl-C 停止','s.c5':'# 自定义浏览器标签页/主屏名称',
     's.note-b':'注意：','s.note':'参数只是本次覆盖，不会持久化。要永久生效，运行 <code>handmux setup</code> 或直接编辑 <code>~/.handmux/config.json</code>。',
     'op.p1':'对 tmux 新建/接入命令的友好包装：接入指定会话，<strong>不存在则先创建</strong>。在 tmux 里运行时会拒绝并给出提示（不要在 tmux 里嵌套 tmux）。它的主要用途是反向接力——<strong>手机上新建的</strong>终端，在电脑上运行一条命令就能打开。',
     'op.c1':'# 接入会话 "myproj"——不存在则当场创建',
     'op.note-b':'注意：',
     'op.note':'它绝不启动或停止 handmux 服务——纯粹是 tmux 侧的快捷方式（≈ <code>tmux new -A -s</code>，省去咒语）。',
-    'rs.p1':'handmux 会静默维护最新 tmux 工作区元数据的两份容灾副本。日常变动和 handmux 能确认的主动删除只更新当前状态；只有电脑或 tmux 环境换代时才归档可选择的 checkpoint。若最后一个 tmux 会话在 handmux 外消失，无法区分主动删除与崩溃，handmux 会保留最后状态并立即提供恢复，无需等待新 tmux server 或 session 出现。最近 24 小时内的全部保留；更早历史再裁到最新 10 份，最新有效 checkpoint 不会只因过期而消失。',
-    'rs.p2':'恢复工作区时会保留已有终端。重名时依次建议 <code>name-restored</code>、<code>name-restored-2</code>，手机上可修改建议名称。即使首页的一小时提示已过期或已选择「不再提示」，仍可从「设置 → 通用 → 恢复工作区」选择 Handmux 保存的快照和要恢复的终端。新恢复的终端默认添加到本机，可在恢复前取消勾选。完成后可从结果页逐个进入。',
+    'rs.p1':'电脑或 tmux 重启后，打开「设置 → 通用 → 恢复工作区」，选择快照，预览并勾选要恢复的终端。关闭首页提醒后，仍可从设置进入。',
+    'rs.p2':'已有终端保持运行。发生重名时，可在手机上修改建议名称。新恢复的终端默认添加到本机，可取消勾选。若只想继续一段对话，请直接<a href="#history">选择 Agent 历史对话</a>。',
     'rs.c1':'# 预览最新恢复计划','rs.c2':'# 恢复；TTY 交互选择，非 TTY 用最新','rs.c3':'# 列出保留的 checkpoint','rs.c4':'# 明确选择最新 checkpoint','rs.c5':'# 只恢复一个原始会话',
     'rs.select':'未显式指定 checkpoint 时：只有一份则直接选中；有多份且 stdin/stdout 是 TTY 时按新到旧交互选择，脚本或 SSH 非交互运行则使用最新一份。<code>--checkpoint</code> 跳过选择；<code>--session</code> 可重复；<code>--dry-run</code> 可与 checkpoint/session 过滤组合；<code>--list</code> 独占使用。',
-    'rs.p3':'在安全可表达的范围内重建窗口、linked window、窗格、工作目录和布局。只有经过验证的 Claude Code / Codex pane 会用已持久化的 agent session ID 续接。普通 pane 只在原目录打开 shell：不会重放命令、任意进程或终端输出。',
+    'rs.p3':'Handmux 会尽量重建 tmux 窗口、分屏、工作目录和布局，并尝试继续能确认身份的 Claude Code 和 Codex 对话。普通分屏在原目录打开 Shell，不会重放命令、还原任意进程或找回终端滚动记录。',
     'rs.privacy-b':'隐私：','rs.privacy':'元数据保存在 <code>~/.handmux/workspaces/</code>，可能包含路径、tmux 名称/布局和 agent session ID，但不包含 pane 输出。',
-    'rs.verify-b':'验证边界：','rs.verify':'重启、boot identity 与 tmux generation 场景均在隔离 Docker 容器中用真实 tmux 验证，没有重启当前电脑。macOS launchd 的主机时序、WSL / 整机真实重启时序仍需对应平台验证。',
     'su.p1':'一个交互式<strong>菜单中枢</strong>——方向键选中哪项就只改哪项：连接（隧道）、应用名称、端口、网页预览器代理域名、推送通知与语音输入凭证、命令行语言。语音字段在保存前会自动去掉前后空格；首次配置、切换方案或修改字段后会直接向当前服务商验证。选择<strong>网页预览器</strong>即可配置电脑代理所需的通配路由与证书；留空时仍可手机直连。写入 <code>~/.handmux/config.json</code>，随时可重跑修改。',
     'su.p2':'配完后它还会问你要不要：',
     'su.li1':'启用 Claude Code 接入，提供收件箱状态与通知——Codex 接入已内置',
     'su.li3':'这台电脑使用过 Pi 时，启用 Pi 接入',
     'su.li2':'配置<strong>用量采集器</strong>——为手机端的 Claude 5 小时 / 每周额度条供数；Codex 账号、套餐、主账号/特定模型额度、剩余重置次数与官方提供的各次到期时间会自动读取',
-    'su.api-balance':'手机用量页分为<strong>订阅</strong>和 <strong>API</strong>。每个已开启显示的订阅 Provider 都可从卡片操作菜单单独刷新最新额度，厂家暂时不可达时仍保留上一份数值。API 页可在此电脑保存 DeepSeek 和 Moonshot (Kimi) 账户，并显示厂家余额数据。添加或替换 Key 只允许 HTTPS（或 localhost）；已保存 Key 永远不会返回浏览器。',
     'su.c1':'# 交互式，一步步引导','su.c2':'# 写到自定义配置文件',
     'sh.p1':'命令 / 聊天模式共享常用项，两种默认配置都含 Ctrl+C。手机编辑器按快捷栏实际顺序统一显示共享与本机项，可自由混排，也可只从本机移除共享项并即时撤销。本机新增成功后会明确提示并直接返回列表。',
     'sh.c1':'# 编辑 ~/.handmux/config.json','sh.c2':'# 编辑指定配置文件',
@@ -1109,17 +1131,17 @@ const I18N = {
     'lo.c1':'# 最后 200 行','lo.c2':'# 实时流式输出（tail -f）','lo.c3':'# 最后 50 行',
     'cf.p1':'打印下次 <code>start</code> 生效的配置，以及每个值的来源：<strong>flag</strong>（本次运行）、<strong>file</strong>（文件路径）、<strong>env</strong> 或 <strong>default</strong>。Token 被掩码；推送/语音凭证仅显示 <em>on</em>/<em>off</em>。',
     'cf.c1':'# 读取 ~/.handmux/config.json','cf.c2':'# 查看其他文件','cf.c3':'# 预览加上参数后的效果',
-    'up.p1':'把全局安装升级到最新发布版——就是 <code>npm i -g handmux@latest</code> 的便捷封装，走你自己的 npm(所以国内镜像 / 私有源都照用)。它不会重启正在运行的实例:装完后再跑 <code>handmux restart</code> 才真正切到新版本。',
-    'up.c1':'# npm i -g handmux@latest','up.c2':'# 再重启,让运行中的服务用上新版',
+    'up.p1':'使用原来的安装方式升级，再运行 <code>handmux restart</code>。通过 npm 安装时，<code>handmux update</code> 会显示升级前后的实际版本。',
+    'up.c1':'# npm','up.c2':'# 再重启,让运行中的服务用上新版',
     'up.note-b':'App 会提醒你。','up.note':'handmux 大约每小时查一次有没有新版;有的话,手机端设置齿轮上会亮个点、设置里显示当前 / 最新版本号——提醒你到电脑上跑这条命令。服务端更新完成后,在设置首层点「重新加载应用」即可载入新版客户端,无需退出主屏应用。',
-    'ag.p1':'日常用顶层 Agent 短命令启动，用 <code>handmux agent</code> 管理 Handmux 接入。<code>handmux codex</code> 默认继承运行该命令时的目录，显式传入 <code>-C</code>/<code>--cd</code> 时以它为准；<code>handmux pi</code> 或 <code>handmux codex</code> 的其他参数仍会原样透传。Codex 接入已内置，Pi 和 Claude Code 需要显式启用。',
+    'ag.p1':'先在电脑上安装并运行一次需要的 Agent，再到「设置 → Agent 集成」或运行 <code>handmux agent</code> 查看状态。Codex 集成已内置，Claude Code、CodeBuddy 和 Pi 按需启用。启用后请新开 Agent 会话。',
     'ag.c1':'# 启动 Codex，接入已内置','ag.c2':'# 启动原生 Pi TUI','ag.c3':'# 列出所有 Agent 接入',
     'ag.c4':'# 启用 Pi 接入','ag.c5':'# 检查 Pi 接入','ag.c6':'# 禁用 Pi 接入','ag.c7':'# 启用 Claude Code 接入','ag.c8':'# 已安装 Codex 时就绪——接入已内置',
     'ag.compat-b':'Claude 兼容命令：','ag.compat':'旧的 <code>handmux hooks install|uninstall</code> 暂作兼容别名，新用法请使用 <code>handmux agent enable|disable claude</code>。',
-    'ag.claude-events':'Claude hooks 同时保存当前状态和用于完成、确认提醒的事件。升级后执行 <code>handmux restart</code>，已启用的 hooks 会自动刷新，无需额外设置环境变量。Handmux 停止期间记录的事件，在恢复并重新核实同一个 Claude 进程后可补发；已经解除的确认请求不会再次提醒。手机推送仍需开启通知权限并订阅。',
+    'ag.claude-events':'Claude Code 的 hooks 在电脑上记录完成与授权事件。升级后执行 <code>handmux restart</code> 刷新已启用的 hooks。新开 Claude Code 会话以载入 <code>~/.claude/settings.json</code> 的变更。要接收提醒，请在各设备上开启<a href="#claude-code">通知</a>。',
     'ag.claude-wrapper':'使用 <code>my-claude</code> 等自定义启动脚本时，先完成环境设置，最后用 <code>exec claude "$@"</code> 启动，让 Claude 替换外层脚本并保留传入参数。如果脚本本身也叫 <code>claude</code>，请改用真实 Claude 可执行文件的绝对路径，避免递归调用。需要在 Claude 退出后继续做清理的常驻脚本仍需单独适配；系统不会自动识别任意 wrapper 名称。',
-    'ag.safe-b':'Pi 所有权安全：','ag.safe':'Pi 接入只写入 Handmux 自有的 <code>~/.pi/agent/extensions/handmux/index.ts</code> wrapper。目标若属于其他扩展或不是普通文件，绝不覆盖或删除。启用或禁用后新开 Pi 会话，或运行 <code>/reload</code>。Handmux 升级会自动刷新已启用的 wrapper，并为每份 Connector 内容生成带指纹的 import URL，避免 <code>/reload</code> 复用模块缓存里的旧版本。Handmux 离线时 Pi 仍可正常使用，持久终态会在 Server 恢复后重放。Pi 对话使用通用上下文圆环显示 Pi 的实时上下文用量、运行状态和工作目录；Handmux 升级后，已在运行的 Pi 会话需执行 <code>/reload</code> 才能获得新增的 Connector 能力。',
-    'sv.p':'把 handmux 注册为登录项，开机自动运行。',
+    'ag.safe-b':'Pi 扩展','ag.safe':'Handmux 仅管理自己的 Pi 扩展 <code>~/.pi/agent/extensions/handmux/index.ts</code>。启用、停用或升级后，请新开 Pi 会话，或在已有会话里运行 <code>/reload</code>。',
+    'sv.p':'将 handmux 注册为登录项，登录电脑后自动运行。',
     'sv.mac':'<strong>macOS：</strong>在 <code>~/Library/LaunchAgents/</code> 创建 launchd plist',
     'sv.linux':'<strong>Linux：</strong>在 <code>~/.config/systemd/user/</code> 创建 systemd 用户 unit',
     'sv.c1':'# 将当前配置写进登录项','sv.c2':'# 覆盖自启时的隧道','sv.c3':'# 移除登录项',
@@ -1142,9 +1164,9 @@ const I18N = {
     'fl.general':'通用',
     'fl.tunnel':'<code>none</code> · <code>cloudflare</code> · <code>cloudflare-named</code> · <code>ssh</code> · <code>natapp</code> · <code>cpolar</code>',
     'fl.port':'服务器监听端口','fl.host':'服务器绑定地址',
-    'fl.token':'认证 token（未设置时生成 16 位字母数字随机 token）','fl.token-d':'随机生成',
+    'fl.token':'访问 Token（优先复用已保存的值，首次使用时生成）','fl.token-d':'复用或生成',
     'fl.name':'浏览器标签页和主屏图标名称',
-    'fl.pub-url':'覆盖打印和二维码里的 URL，适用于任何隧道（包括 <code>none</code>）','fl.pub-url-d':'从隧道推导',
+    'fl.pub-url':'指定展示的外部地址，直连模式 <code>none</code> 也可用。Cloudflare 临时隧道使用自动分配的地址。','fl.pub-url-d':'从隧道推导',
     'fl.fg':'在前台运行，Ctrl-C 停止','fl.noqr':'不打印二维码',
     'fl.cfg':'使用此 JSON 文件替代 <code>~/.handmux/config.json</code>',
     'fl.ssh-h':'SSH 隧道参数','fl.ssh-note':'仅在 --tunnel ssh 时使用',
@@ -1155,29 +1177,29 @@ const I18N = {
     'cj.h2':'配置文件',
     'cj.p1':'每次 <code>start</code> 都会读取 <code>~/.handmux/config.json</code>，由 <code>handmux setup</code> 创建和维护，也可直接手动编辑。用 <code>--config PATH</code> 使用其他文件。',
     'cj.rex':'Rex 为实验性功能，默认关闭。在 <code>handmux setup</code> 的<strong>终端后端</strong>中开启 Rex，保存后运行 <code>handmux restart</code>。本机同一账号下有兼容的 Rex Server 运行时，即可添加带 Rex 标签的终端。仍需安装 tmux。',
-    'cj.comment':'// ~/.handmux/config.json（由 `handmux setup` 生成）',
+    'cj.comment':'// 带注释的示例。保存为 JSON 前，请删除注释并替换示例值。',
     'cj.shortcuts':'// 所有设备共享；每台手机可在本机排序或移除；文字必须明确是否回车',
     'cj.f.tun':'// "none"|"cloudflare"|"cloudflare-named"|"ssh"|"natapp"|"cpolar"','cj.f.port':'// 服务器端口','cj.f.host':'// 绑定地址',
-    'cj.f.name':'// 浏览器标签页标题（null = 默认）','cj.f.token':'// 不填则每次启动重新生成','cj.f.pub':'// 覆盖打印的 URL（可选）',
+    'cj.f.name':'// 浏览器标签页标题（null = 默认）','cj.f.token':'// 请保密，可在 handmux setup 中修改','cj.f.pub':'// 覆盖打印的 URL（可选）',
     'cj.ssh':'// SSH 隧道——仅在 tunnel = "ssh" 时读取','cj.cf':'// Cloudflare 命名隧道——仅在 tunnel = "cloudflare-named" 时读取',
     'cj.push':'// Web Push——启用通知时由 `handmux setup` 填入的 VAPID 密钥',
     'cj.voice':'// 语音输入——指定 provider 与 mode，可同时保存两套凭据',
     'cj.voice-compat':'在 <code>handmux setup</code> 中可选讯飞实时听写、腾讯实时识别或腾讯一句话识别。所有服务商字段在持久化前都会去掉前后空格；首次配置、切换方案或修改字段后，Setup 会执行当前 adapter 的真实服务商验证。验证失败时保留已输入内容供继续修改，且不会输出长期密钥。三者均点击开始、再次点击停止，录音时都在按钮内显示同样的实时音量波形，终端聊天与 Agent 对话还使用同一绿色说话动效；实时模式边说边回填，一句话模式停止后整段回填。识别文字只插入起录时的光标位置，不清空已有草稿。App 设置会显示启用状态；未开启时隐藏服务商与语气词过滤，并在板块底部提示通过 <code>handmux setup</code> 的“语音输入”完成设置。Setup 关闭语音时会保留当前模式和所有已保存的服务商凭据，再次开启时直接复用；开启后，设置显示与 Setup 一致的当前语音方案名称，以及仅保存在端上的低/中/高滑块（默认中）。腾讯两种模式均支持过滤，讯飞明确显示不支持。腾讯一句话识别所用的 SecretId 必须具备 CAM 权限 <code>asr:SentenceRecognition</code>。长期密钥只保存在电脑端；缺少 <code>enabled</code> 的旧配置仍按开启处理，缺少 <code>mode</code> 的旧配置继续按实时模式运行。',
-    'tn.h2':'隧道','tn.p':'让服务器对外可访问的几种方式。用 <code>--tunnel</code> 临时切换，或通过 <code>handmux setup</code> 永久配置。每条隧道都跑在<strong>你自己的免费第三方账号</strong>上，handmux 只负责接通、自身不设中转。',
-    'tn.none.badge':'（默认）','tn.none.p1':'不开隧道——手机直接连你电脑自己的地址。会打印局域网 URL（<code>http://192.168.x.x:19999/…</code>）和本地 URL，手机与电脑同一 Wi-Fi 时最方便。但"直连"并不限于局域网：电脑本身就有公网 IP 或域名时，用 <code>none</code> 就够了——加上 <code>--public-url</code> 告知外网地址即可，不需要隧道。这也是最私密的一条：中间什么都不经过。',
+    'tn.h2':'隧道','tn.p':'在可信局域网内可直连。外网访问可使用自建 HTTPS 反向代理，或通过 <code>--tunnel</code> 选择隧道。使用 <code>handmux setup</code> 保存配置。隧道流量经过你选择的服务商或服务器，handmux 不提供中转。',
+    'tn.none.badge':'（默认）','tn.none.p1':'手机直接连接电脑，常用于可信 Wi-Fi。handmux 默认监听 <code>0.0.0.0</code>，公网主机或启用了端口转发的电脑可能被外网访问。请用防火墙限制入站连接。若使用本机 HTTPS 反向代理，可让 handmux 只监听 <code>127.0.0.1</code>。',
     'tn.cf.badge':'零配置','tn.cf.p1':'向 Cloudflare 边缘拉一条出站连接，获得随机公网 <code>https://xxx.trycloudflare.com</code> URL。不需要账号，不用开端口，不用配 TLS。首次使用自动下载 <code>cloudflared</code> 到 <code>~/.handmux/</code>。',
     'tn.cf.note-b':'注意：','tn.cf.note':'主机名随机，每次重启都会变；而且 Cloudflare 公共边缘在部分地区（如中国大陆）可能不稳定。需要固定 URL 请用 <code>cloudflare-named</code>；要在中国大陆稳定访问，请用 <code>natapp</code> / <code>cpolar</code>（或自建 <code>ssh</code>）。',
     'tn.cfn.badge':'稳定域名','tn.cfn.p1':'用自己域名建立永久 Cloudflare 命名隧道，如 <code>https://handmux.example.com</code>。需要 Cloudflare 账号和接入 Cloudflare DNS 的域名。',
     'tn.cfn.p2':'运行 <code>handmux setup</code> 选 <em>cloudflare-named</em>——向导引导你创建隧道、设置 DNS CNAME 并保存凭证。',
     'tn.ssh.badge':'你的服务器','tn.ssh.p1':'通过 <code>tunlite</code> 向自己的 VPS 建立反向 SSH 隧道。稳定、完全可控——已有服务器时的首选。（没有服务器？中国大陆用下面的 <code>natapp</code> / <code>cpolar</code> 即可，只要一个免费账号。）',
     'tn.ssh.p2':'需要对目标主机配好<strong>免密 SSH</strong>。未配置时 <code>handmux start</code> 会提示交互式设置，或手动执行 <code>tunlite setup-key user@host</code>。',
-    'tn.ssh.p3':'如果转发端口前还有 nginx 负责 HTTPS，必须同时透传 WebSocket 升级头，否则终端会一直停留在快照拉取：',
+    'tn.ssh.p3':'示例中 nginx 在 443 端口提供 HTTPS，转发到本机 HTTP 端口 9000。请另行配置证书，透传 WebSocket 升级头，并避免向公网开放 9000 端口。',
     'tn.ssh.c2':'# 自定义远端端口并指定公网 URL：','tn.ssh.c3':'# 通过跳板机/堡垒机：',
     'fl.natapp-h':'natapp / cpolar 参数','fl.natapp-note':'仅在 --tunnel natapp / cpolar 时',
     'fl.authtoken':'来自 <code>natapp.cn</code> / <code>cpolar.com</code> 的 authtoken——必填',
     'fl.natapp-pub':'你的固定/保留域名（裸主机名也行）；留空则用免费临时域名','fl.natapp-pub-d':'临时',
     'fl.cpolar-region':'cpolar 边缘区域，如 <code>cn</code>（大陆）——仅 cpolar',
-    'cj.natapp':'// natapp / cpolar——仅在 tunnel = "natapp" 或 "cpolar" 时读取','cj.natapp-pub':'// 保留域名——留空则用临时域名','cj.natapp-region':'// 仅 cpolar，可选',
+    'cj.natapp':'// natapp / cpolar——仅在 tunnel = "natapp" 或 "cpolar" 时读取','cj.natapp-region':'// 仅 cpolar，可选',
     'tn.natapp.badge':'中国大陆',
     'tn.natapp.p1':'通过 <a href="https://natapp.cn" target="_blank" rel="noopener">natapp.cn</a> 的国内隧道——Cloudflare 公共边缘在大陆不稳定时的好选择。它跑在<strong>你自己的免费 natapp 账号</strong>上：注册、新建一条隧道、复制它的 <code>authtoken</code>。',
     'tn.natapp.p2':'留空 <code>--public-url</code> 用免费临时域名；把你的<strong>保留域名</strong>填进 <code>--public-url</code> 则得到固定地址。natapp 客户端需登录下载，请先从 natapp.cn 装一次到 <code>~/.handmux/bin/</code>。',
@@ -1192,38 +1214,6 @@ const I18N = {
     'ev.pub':'覆盖广播的 URL',
     'ev.ssh-host':'SSH 隧道目标','ev.rport':'SSH 主机上的端口','ev.jump':'SSH 跳板机',
     'ev.cf-host':'Cloudflare 命名隧道主机名','ev.cf-name':'Cloudflare 隧道名称',
-    'cc.p1':'handmux 能带任何 agent 或 TUI——配合 Claude Code 时发挥最大价值。生命周期 hooks 先在本机记录每个 pane 的状态（进行中·需要你·已完成）。内部私有 Bridge 把状态送入权威收件箱；Server 在线时，同一份本机状态也会驱动推送。Hook 从不等待 Server；离线事件会在恢复后按会话顺序补进收件箱。',
-    'cc.setup-h':'接入方式','cc.c1':'# 在 handmux setup 时接入（推荐——向导会提示你）','cc.c2':'# 或单独启用：',
-    'cc.p2':'启用后<strong>新开一个 Claude Code 会话</strong>——Handmux 自有 hooks 从 <code>~/.claude/settings.json</code> 加载，已有会话需重启才生效。',
-    'cc.inbox-h':'收件箱状态','cc.p3':'hooks 激活后，每个 Claude pane 都会被标注：',
-    'cc.working':'进行中','cc.w-p':'——Claude 正在运行',
-    'cc.needs':'需要你','cc.n-p':'——有授权提示或计划待批准，推送已发到手机',
-    'cc.done':'已完成','cc.d-p':'——任务结束，推送已发',
-    'cc.error':'出错','cc.e-p':'——本轮已经停止且不会自动继续，推送已发',
-    'cc.read-p':'已完成和出错结果的已读状态由 Handmux Server 统一记录，刷新页面或换设备后不会重新变成未读。',
-    'cc.p4':'要收到推送还需通过 <code>handmux setup</code> 配置 Web Push 凭证（生成 VAPID 密钥）。在手机上点 App 里的通知铃铛来为该设备订阅。',
-    'cc.lens-h':'对话视图',
-    'cc.completed-entry-p':'从收件箱打开“已完成”时，对话会刷新权威最新尾部，并从其中最后一条已完成 AI 回复的开头展示。轮询和迟到更新会保持该阅读位置，直到你主动回到底部或发送新消息。',
-    'cc.precise-copy-p':'触屏设备可在消息、工具、Diff 或错误文字上长按选中触点所在词，再拖动首尾手柄精调，或扩展到屏幕整行、语义整段后复制；选区始终限制在当前消息或工具正文内。电脑浏览器继续使用原生鼠标选择。',
-    'cc.worktree-p':'上下文圆环的会话详情根据当前 thread 工作目录解析 Git worktree，并显示绝对根路径和分支；不扫描其他目录，也不保存额外状态。',
-    'cc.goal-start-p':'输入 <code>/goal &lt;目标&gt;</code>、设置 Goal 或重新开始时，会创建全新的 active 原生 Goal，立即加入右侧“任务目标已设置”卡片，并由 Codex 启动自带的自动续跑。Goal 详情使用 iOS 风格单行等分操作；清除后会移除常驻目标并关闭详情，已经发生的历史卡片仍保留。',
-    'cc.lens-p':'Codex 对话为稳定功能；Claude Code 与 Pi 对话均需在设置中独立开启，且仍为实验性功能。Agent 输出中的文件路径和 HTTP(S) 网址与终端输出使用同一套识别、确认和应用内打开流程；未识别的 Markdown 目标只显示为普通文本。文本文件经过内容检测后不分扩展名均可预览，二进制文件仍只下载。托管 Codex 的消息、工具调用、提问、审批、停止和收件箱状态都由 App Server 统一提供。新会话可用 <code>handmux codex</code> 直接启动托管模式。已在运行的普通 <code>codex</code> pane，包括最初由 Handmux 或编辑器集成创建、后来通过原生 <code>codex resume</code> 打开的历史会话，均可在对话页确认后接管：Handmux 会在退出 Codex 前，从已验证的前台进程锁定准确根会话，再原位恢复，不解析屏幕提示文字。若退出后页面或服务断开，恢复页刷新后仍会保留；只有原窗格仍可证明安全时才允许继续，否则只提供可复制命令和终端入口。若 Codex 在当前页面无法正常退出，或启动时等待确认，页面会提示返回终端处理。回复会在同一个 Markdown 气泡中实时流出。长回答先自动跟随，开头到达对话区域顶部后固定阅读位置；点按“查看最新回答”可继续实时跟随，向上滚动则再次暂停。连接中断后仍以持久化对话记录恢复完整内容。当前回合中，带运行状态提示的只读任务条固定在快捷输入正上方，点按后用 Bottom Sheet 查看完整步骤；进行中或暂停的 Goal 紧接其下常驻，用户设置与重新开始靠右、Codex 终态反馈留在对应回合并靠左，三个入口统一打开同一个 Goal Bottom Sheet；当前终态 Goal 可修改后重新开始，历史 Goal 保持只读，终态后立即移除常驻行；回合结束后，最新计划折叠为最终回复下方的一条摘要，并随对话历史恢复。所有可发送 Agent 共用同一套持久服务端队列：待发消息可查看、编辑、删除并自动发送，只有 Agent 支持 steer 时才显示“立刻引导”；编辑期间会暂停自动发送，直到保存或取消。输入区底部可切换模型；当前模型支持时会显示 Fast 开关，思考强度仍通过单行步骤条拖动选择。麦克风旁的三色圆环显示当前上下文用量，点按可查看运行状态、Token、项目、分支、权限并复制会话 ID。<code>/goal</code> 可查看和管理当前会话的持久任务目标；<code>/model</code>、<code>/effort</code> 使用同一套模型设置，<code>/compact</code>、<code>/clear</code> 则直接在对话中执行。其他斜杠命令不会写入终端，而会留在输入框并显示短暂的底部提示。',
-    'cc.layout-h':'窗口与窗格尺寸',
-    'cc.layout-p':'长按窗口可调整整个窗口的宽高，多分屏窗口也适用，或恢复自动尺寸。打开分屏地图后长按目标分屏，可在窗口内部调整，不改变窗口总尺寸；“恢复”回到首次调整前的布局。某个方向没有相邻分屏时，请到窗口管理调整该方向的尺寸。地图与尺寸提示会同步更新。会话、窗口和分屏管理弹窗显示对应 tmux ID；打开窗口管理时会关闭分屏地图。',
-    'cc.desktop-h':'实时终端与电脑键盘',
-    'cc.desktop-p':'手机和电脑上的终端输出都会实时出现。手机命令键盘将 Alt 放在上排，并在其原位置提供直接空格键。首次向上滑动即可查看最近的 tmux 历史，继续向上会加载更早内容，回到底部后在同一连接上重新同步。远端 pane 较矮时，多出的区域展示最近历史，并用浅色破折线标出实时画面的起点。离开页面会立即暂停传输；超过 10 秒后回来会直接抓取最新画面，不补画旧输出。「实时推送」使用 WebSocket，网络较差时自动临时回退到「快照拉取」，持续稳定 30 秒后自动切回；右上角用一个标签合并显示当前模式和延迟，点击后可查看连接状态、设置模式、降级原因和恢复倒计时。设置中也可固定使用「快照拉取」，并选择 0.8–2 秒的活跃刷新频率。电脑浏览器打开同一个 Handmux URL，无需点「展开键盘」即可直接输入当前 pane；焦点落在 Window 工具栏后，终端页面上的按键仍然有效。按 <code>Shift+Enter</code> 或点击草稿框使用快捷用语、上传、历史和语音，<code>Enter</code> 发送，<code>Shift+Enter</code> 换行，按 <code>Esc</code> 或点击终端回到直通模式；<code>F5</code>、<code>F12</code> 保留给浏览器。弹窗和设置二级页面按堆栈叠加，返回或 <code>Esc</code> 每次只关闭最上层。鼠标选择和原生复制粘贴照常可用，<code>Ctrl+C</code> 仍是终端中断。',
-    'cc.cmp-h':'和同类比一比',
-    'cc.cmp-p':'同样是「在手机上驱动 Claude Code」，三条截然不同的技术路线——路线决定你的会话经过谁的云，也决定你的订阅安不安全。',
-    'cmp.th.of':'Claude 官方 App',
-    'cmp.r1.h':'你的 Claude 订阅','cmp.r1.hm':'完全合规——你自己在真实终端里跑官方 Claude Code，handmux 只是这个会话的一扇窗。','cmp.r1.hp':'有风险——它把 Claude Code 包装成第三方 harness；Anthropic 2026 新规把订阅 OAuth 限定在官方客户端，正分批封禁此类工具（2026 年 4 月已开始执行）。','cmp.r1.of':'官方出品。',
-    'cmp.r2.h':'能驱动哪些 agent','cmp.r2.hm':'<b>Claude Code · Codex</b>——以及任意终端 agent 或 TUI：终端里能跑的，handmux 都能驱动。','cmp.r2.hp':'仅 Claude Code 和 Codex。','cmp.r2.of':'仅 Claude。',
-    'cmp.r3.h':'要装什么','cmp.r3.hm':'什么都不装——一个网页，加到主屏就是全屏 PWA。','cmp.r3.hp':'原生 App，外加电脑上的包装 CLI。','cmp.r3.of':'原生 App。',
-    'cmp.r4.h':'数据路径','cmp.r4.hm':'手机直连你的电脑——没有中转，也不需要 handmux 账号。','cmp.r4.hp':'经 Happy 云端 relay 中转（端到端加密）。','cmp.r4.of':'经 Anthropic 云中继。',
-    'cmp.r5.h':'和电脑同一会话','cmp.r5.hm':'同一个真实 tmux pane——合上电脑，接着干。','cmp.r5.hp':'包装会话——手机接管时以远程模式重启。','cmp.r5.of':'Remote Control，经云中继。',
-    'cmp.r6.h':'agent 之外','cmp.r6.hm':'完整终端——git、shell、编辑器，pane 里的一切。','cmp.r6.hp':'只有 agent 会话。','cmp.r6.of':'只有 Claude。',
-    'cmp.r7.h':'编码配套工具','cmp.r7.hm':'一整套驾驶舱：git 客户端（彩色 diff）、localhost 一键预览、文档阅读与朗读、文件双向互传、随想随记的想法清单。','cmp.r7.hp':'—','cmp.r7.of':'—',
-    'cmp.r8.h':'国内可用','cmp.r8.hm':'自托管——直连，或你自己账号的隧道（含 natapp / cpolar）。','cmp.r8.hp':'relay 在境外。','cmp.r8.of':'基本不可用。',
-    'cmp.note':'Happy 官方 README 列出的支持 agent 为 Claude Code 与 Codex 两款。Anthropic 凭证政策：订阅 OAuth 仅限官方客户端使用——见 <a href="https://code.claude.com/docs/en/legal-and-compliance">Anthropic 官方说明</a>。',
     'sp.h2':'脚本推送',
     'sp.p1':'在脚本、CI 步骤或构建钩子中推送通知到手机——在你的电脑上直接对正在运行的 handmux 服务器执行（回环 + 本地服务器 token，无需配置，无远端端点）。需先通过 <code>handmux setup</code> 配置 Web Push。',
     'sp.c1':'# 推送到全部设备','sp.c2':'# 仅推送到指定 tmux 会话','sp.c3':'# 仅推送到指定设备 key',
@@ -1239,23 +1229,6 @@ const I18N = {
   }
 };
 
-I18N.en['cc.lens-p'] += ' To continue a conversation when creating an Agent, choose History and select a conversation saved by the Agent in the current directory. Restore workspace in Settings rebuilds the terminal layout from a Handmux snapshot. It does not roll conversations back to the snapshot time.';
-I18N.zh['cc.lens-p'] += ' 新建 Agent 时，点「选历史」可从 Agent 在当前目录下保存的历史对话中选择一条，点「继续对话」启动。设置中的「恢复工作区」按 Handmux 快照重建终端布局，不会把对话回滚到快照保存时。';
-I18N.en['cc.lens-p'] += ' On desktop, <code>Shift+Enter</code> focuses the composer or inserts a newline when already focused, <code>Enter</code> sends, and <code>Esc</code> releases focus without stopping the Agent.';
-I18N.zh['cc.lens-p'] += ' 电脑端可用 <code>Shift+Enter</code> 聚焦输入框，聚焦后该组合键换行，<code>Enter</code> 发送，<code>Esc</code> 只取消聚焦而不会停止 Agent。';
-I18N.en['cc.lens-p'] += ' The Codex context popover also offers a confirmed Restart Agent action. Handmux stops Codex only after verifying the pane and process identity, then resumes the same session and keeps its history. The current task is interrupted and is never resent automatically; new sends stay paused until the managed session is ready. Progress stays visible during startup, with a terminal reminder after 30 seconds. Upgrade or trust prompts require manual confirmation in the terminal. If safe automatic recovery cannot complete, copy the recovery command or continue in the terminal.';
-I18N.zh['cc.lens-p'] += ' Codex 上下文弹窗还提供需确认的“重启 Agent”操作。Handmux 会先核验分屏和进程身份，只在确认安全后结束 Codex，再继续原对话并保留历史。当前任务会中断且不会自动重发；对话视图重新就绪前会暂停新消息。启动期间持续显示进度，30 秒后提示前往终端；遇升级或信任提示需在终端手动确认。若无法安全自动恢复，可复制恢复命令或前往终端继续。';
-I18N.en['cc.lens-p'] += ' For a project Codex Agent, Restart Agent first checks that the saved conversation can be restored. It then stops the Agent and resumes that conversation in a new project pane. If the Agent stops but does not restart, choose Continue previous conversation from the project Agent menu.';
-I18N.zh['cc.lens-p'] += ' 重启项目 Codex Agent 时，Handmux 会先确认可以继续原对话，再停止 Agent，在新的项目分屏中继续原对话。若已停止但未能重启，可在项目 Agent 菜单中选择“继续原对话”。';
-I18N.en['cc.lens-p'] += ' For Agents that support the corresponding native commands, the same context popover offers Compact session and New session. Compact keeps the current session; New session requires confirmation and does not delete previous session history.';
-I18N.zh['cc.lens-p'] += ' Agent 支持对应原生命令时，同一上下文弹窗还提供“压缩会话”和“新会话”。压缩继续当前会话；新会话需确认，旧会话历史不会删除。';
-I18N.en['cc.code-copy-p'] = 'Code blocks in documents and conversation replies offer one-click copying. The copy button stays fixed while the code scrolls horizontally.';
-I18N.zh['cc.code-copy-p'] = '文档和对话回复的代码块均支持一键复制，代码横向滚动时复制按钮保持固定。';
-I18N.en['cc.tool-paths-p'] = 'Local paths in Agent tool input and output remain readable, with user home directories shortened to <code>~/</code>. Passwords, tokens, cookies, URL credentials and private endpoints remain redacted.';
-I18N.zh['cc.tool-paths-p'] = 'Agent 工具输入和输出中的本地路径保持可读，用户主目录缩写为 <code>~/</code>；密码、Token、Cookie、URL 凭证和私有地址仍会脱敏。';
-I18N.en['cc.delivery-p'] = 'Failed sends remain visible and retry under the same request ID. If App Server still cannot confirm delivery, the message returns to the conversation and asks before a new send, with a warning that this may deliver it twice.';
-I18N.zh['cc.delivery-p'] = '发送失败的消息会保留，并沿用同一个请求 ID 重试；若 App Server 仍无法确认是否送达，消息会回到对话中，征得确认后才作为新消息发送，并提示可能重复送达。';
-
 let curLang = 'en';
 function applyLang(lang) {
   if (!I18N[lang]) lang = 'en';
@@ -1268,6 +1241,11 @@ function applyLang(lang) {
   const lbl = document.getElementById('langLabel');
   if (lbl) lbl.textContent = lang === 'zh' ? '中' : 'EN';
   document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  if (location.hostname === 'handmux.com') {
+    const home = lang === 'zh' ? 'zh' : './';
+    document.querySelector('a.brand').setAttribute('href', home);
+    document.querySelectorAll('a[href^="index.html#"]').forEach(a => a.setAttribute('href', home + a.hash));
+  }
   try { localStorage.setItem('handmux_lang', lang); } catch(e) {}
 }
 const _langMenu = document.getElementById('langMenu');
@@ -1291,7 +1269,6 @@ if (!init) init = (navigator.language||'').toLowerCase().startsWith('zh') ? 'zh'
 applyLang(init);
 // Clean URLs on the real host only (source keeps .html so previews/local servers resolve).
 if (location.hostname === 'handmux.com') {
-  document.querySelector('a.brand').setAttribute('href', './');
   document.querySelectorAll('a[href="docs.html"]').forEach((a) => a.setAttribute('href', 'docs'));
 }
 
