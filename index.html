@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- head-i18n: deploy-site.sh swaps this block with zh-head.html to generate /zh -->
 <title>handmux — Your terminal and agents, wherever you go</title>
-<meta name="description" content="Access tmux and Rex (experimental) from your phone. Resume agent conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
+<meta name="description" content="Access tmux and Rex from your phone. Resume agent conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handmux.com/">
 <meta property="og:title" content="handmux — Your terminal and agents, wherever you go">
-<meta property="og:description" content="Access tmux and Rex (experimental) from your phone. Resume agent conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
-<meta property="og:image" content="https://handmux.com/og-card.png?v=5">
+<meta property="og:description" content="Access tmux and Rex from your phone. Resume agent conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
+<meta property="og:image" content="https://handmux.com/og-card.png?v=6">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="handmux — Your terminal and agents, wherever you go">
-<meta name="twitter:description" content="Access tmux and Rex (experimental) from your phone. Resume agent conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
-<meta name="twitter:image" content="https://handmux.com/og-card.png?v=5">
+<meta name="twitter:description" content="Access tmux and Rex from your phone. Resume agent conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
+<meta name="twitter:image" content="https://handmux.com/og-card.png?v=6">
 <!-- /head-i18n -->
 <meta name="theme-color" content="#060d14">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -39,9 +39,18 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, system-ui, sans-serif; }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  @media (hover: hover) {
+    a:hover { text-decoration: underline; text-underline-offset: .25em; }
+    .actions a:hover { background: #caffe9; }
+    .profiles a:hover, .lang-opt:hover { color: var(--accent); }
+  }
   button { color: inherit; cursor: pointer; border: 0; padding: 0; background: none; font: inherit; }
   button, a { touch-action: manipulation; }
+  button, a, .stage { -webkit-tap-highlight-color: transparent; }
+  button:not(.shot):active, a:active { opacity: .68; }
+  .shot:active { filter: brightness(.93); }
+  .shot[aria-pressed=false] { filter: brightness(.84); }
+  .shot[aria-pressed=false]:active { filter: brightness(.76); }
   :focus-visible { outline: 3px solid #87f8e9; outline-offset: 3px; }
   p { color: var(--dim); margin: 12px 0; text-wrap: pretty; }
   code, pre { font: .95em/1.7 "IBM Plex Mono", monospace; }
@@ -61,7 +70,7 @@
   .lang-menu { position: absolute; right: 0; top: 100%; z-index: 3; background: var(--panel);
     border: 1px solid var(--line); border-radius: 13px; min-width: 98px; box-shadow: 0 8px 24px #0006; }
   .lang-opt { display: block; width: 100%; padding: 11px 16px; text-align: left; }
-  .lang-opt:hover, .lang-opt.on { color: var(--accent); }
+  .lang-opt.on { color: var(--accent); }
 
   .hero { position: relative; isolation: isolate; overflow: hidden;
     background: linear-gradient(#050a12, #16374d 38%, #215568 55%, var(--bg) 95%); }
@@ -73,7 +82,6 @@
   .actions, #project-stats, .dots { justify-content: center; }
   .actions a { height: 50px; padding: 0 24px; border-radius: 28px; font-weight: 600; gap: 10px;
     background: #f0fffb; color: #071b21; box-shadow: 0 1px 2px #03132466, 0 3px 28px #67f6d429; }
-  .actions a:hover { background: #caffe9; }
   #project-stats { gap: 23px; margin-top: 5px; font-size: 14px; color: #d4e2ef; }
   #project-stats a { min-height: 44px; gap: 6px; color: inherit; }
   #stars-count, #downloads-count { color: white; font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -85,9 +93,11 @@
   .scene:not(:first-child) { opacity: 0; }
   .scene[aria-hidden=true] { cursor: pointer; }
   sync-demo { display: block; width: 100%; height: 100%; pointer-events: none; }
-  .shot { position: absolute; height: auto; width: min(55%, clamp(170px, 32vw, 206px)); max-height: 96%; aspect-ratio: 9/19.5; overflow: hidden;
+  .shot { position: absolute; height: auto; width: min(55%, clamp(162px, 30vw, 206px)); max-height: 96%; aspect-ratio: 390/892; overflow: hidden;
     background: #111; border-radius: 14% / 6.5%; border: 3px solid #101418; box-shadow: 0 0 0 1px #adc1ce, 0 15px 36px #02081399; }
-  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+  .shot::before { content: ""; position: absolute; inset: 0 0 auto; height: 5.4%;
+    background: #252527 url(phone-status.svg) center / 100% 100% no-repeat; pointer-events: none; }
+  .shot img { position: absolute; bottom: 0; left: 0; width: 100%; height: 94.6%; pointer-events: none; }
   .shot:first-child { transform: translateX(-36%) rotate(-5deg) scale(.88); }
   .shot:last-child { transform: translateX(36%) rotate(5deg) scale(.88); }
   .shot:focus-visible { z-index: 2; }
@@ -99,8 +109,23 @@
   .trio .shot[data-side=left] { transform: translateX(-63%) rotate(-6deg) scale(.85); }
   .trio .shot[data-side=right] { transform: translateX(63%) rotate(6deg) scale(.85); }
   .scene[aria-hidden=true] .shot { pointer-events: none; }
-  .caption { text-align: center; margin: 22px auto 0; padding: 0 15px; max-width: 680px;
+  .dots { margin-top: 12px; }
+  .caption { text-align: center; margin: 0 auto 16px; padding: 0 15px; max-width: 680px;
     font-size: clamp(16px, 2vw, 21px); font-weight: 550; color: var(--ink); text-wrap: balance; }
+  .demo-options:not([hidden]) { position: relative; isolation: isolate; display: grid; grid-auto-flow: column;
+    grid-auto-columns: 1fr; width: fit-content; max-width: 96%; margin: 0 auto 12px; padding: 3px;
+    border-radius: 13px; background: #1b2834; }
+  .demo-options::before { content: ""; position: absolute; z-index: -1; inset: 3px auto 3px 3px;
+    width: calc((100% - 6px) / var(--count)); border-radius: 10px; background: #354755;
+    box-shadow: 0 1px 4px #0004; transform: translateX(calc(var(--selected) * 100%)); }
+  .demo-options button { min-height: 44px; padding: 0 clamp(8px, 3vw, 18px); color: var(--dim);
+    font-size: clamp(13px, 3.6vw, 15px); border-radius: 10px; white-space: nowrap; }
+  .demo-options button[aria-pressed=true] { color: white; font-weight: 600; }
+  .agent-list { text-align: center; font-size: clamp(12px, 3.6vw, 15px); margin: -8px 8px 16px; }
+  .agent-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(6px, 2.5vw, 20px); }
+  .agent-logos span, .agent-terminal { display: flex; justify-content: center; align-items: center; gap: .3em; }
+  .agent-logos img { width: 1.25em; height: 1.25em; }
+  .agent-terminal { margin-top: 6px; color: var(--dim); }
   .dots button { width: 44px; height: 44px; display: grid; place-items: center; }
   .dots button::after { content: ""; width: 8px; height: 8px; border-radius: 8px; background: #8499ab; }
   .dots [aria-pressed=true]::after { width: 22px; background: var(--accent); }
@@ -138,7 +163,6 @@
   .profiles:empty { display: none; }
   .profiles a { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--dim);
     font-size: 13px; text-align: center; overflow-wrap: anywhere; }
-  .profiles a:hover { color: var(--accent); }
   .profiles img { border-radius: 50%; background: var(--panel); }
   footer { gap: 20px; flex-wrap: wrap; padding: 30px 0; color: var(--dim); font-size: 14px; }
   footer .brand { font-size: 22px; margin-right: auto; }
@@ -163,6 +187,12 @@
     .wx-qr { width: 84px; }
     #project-stats { gap: 14px; font-size: 12px; }
     #project-stats a { gap: 4px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a, button:not(.shot) { transition: opacity .14s ease, color .14s ease, background-color .14s ease; }
+    .dots button::after { transition: width .2s ease, background-color .2s ease; }
+    .demo-options::before { transition: transform .26s cubic-bezier(.22,.75,.25,1); }
+    .shot { transition: filter .16s ease; }
   }
   @media (forced-colors: active) { h1 span { color: CanvasText; } }
 </style>
@@ -202,25 +232,43 @@
     <div class="stage" id="see">
       <div class="scene"><sync-demo></sync-demo></div>
       <div class="scene">
-        <button class="shot" aria-pressed="true"><img src="shots/project.webp" data-motion="shots/agents.webp" alt="Project roles" data-zh="项目与角色"></button>
-        <button class="shot" aria-pressed="false"><img src="shots/inbox.webp" alt="Agent inbox" data-zh="Agent 收件箱"></button>
+        <button class="shot" aria-pressed="true"><img src="shots/terminal-mode.webp" data-motion="shots/modes.webp" alt="Codex terminal" data-zh="Codex 终端模式"></button>
+        <button class="shot" aria-pressed="false"><img src="shots/chat-mode.webp" alt="Codex conversation" data-zh="Codex 对话模式"></button>
+      </div>
+      <div class="scene">
+        <button class="shot" aria-pressed="true"><img src="shots/project.webp" data-motion="shots/roles.webp" alt="Project roles" data-zh="项目分工"></button>
+        <button class="shot" aria-pressed="false"><img src="shots/inbox.webp" data-motion="shots/agents.webp" alt="Inbox" data-zh="收件箱"></button>
       </div>
       <div class="scene trio">
-        <button class="shot" data-side="left" aria-pressed="false"><img src="shots/task.webp" alt="Scheduled tasks" data-zh="定时任务"></button>
-        <button class="shot" aria-pressed="true"><img src="shots/queue.webp" data-motion="shots/automation.webp" alt="Queued messages" data-zh="消息队列"></button>
-        <button class="shot" data-side="right" aria-pressed="false"><img src="shots/usage.webp" alt="Usage limits" data-zh="用量与额度"></button>
+        <button class="shot" aria-pressed="true"><img src="shots/queue.webp" data-motion="shots/queued.webp" alt="Queue" data-zh="消息队列"></button>
+        <button class="shot" data-side="left" aria-pressed="false"><img src="shots/task.webp" data-motion="shots/scheduled.webp" alt="Schedules" data-zh="定时任务"></button>
+        <button class="shot" data-side="right" aria-pressed="false"><img src="shots/usage.webp" data-motion="shots/limits.webp" alt="Usage" data-zh="用量额度"></button>
       </div>
       <div class="scene">
-        <button class="shot" aria-pressed="true"><img src="shots/doc.webp" data-motion="shots/review.webp" alt="Markdown preview" data-zh="Markdown 预览"></button>
-        <button class="shot" aria-pressed="false"><img src="shots/git.webp" alt="Git diff" data-zh="Git 差异"></button>
+        <button class="shot" aria-pressed="true"><img src="shots/doc.webp" data-motion="shots/markdown.webp" alt="Documents" data-zh="文档预览"></button>
+        <button class="shot" aria-pressed="false"><img src="shots/git.webp" data-motion="shots/git-diff.webp" alt="Git diff" data-zh="Git 差异"></button>
       </div>
-      <div class="scene">
-        <button class="shot" aria-pressed="true"><img src="shots/web.webp" data-motion="shots/preview.webp" alt="Website preview" data-zh="网页预览"></button>
-        <button class="shot" aria-pressed="false"><img src="shots/edit.webp" alt="HTML editor" data-zh="HTML 编辑"></button>
+      <div class="scene trio">
+        <button class="shot" aria-pressed="true"><img src="shots/static-page.webp" data-motion="shots/static.webp" alt="Static site" data-zh="静态网页"></button>
+        <button class="shot" data-side="left" aria-pressed="false"><img src="shots/web.webp" data-motion="shots/dynamic.webp" alt="Dev server" data-zh="动态预览"></button>
+        <button class="shot" data-side="right" aria-pressed="false"><img src="shots/edit.webp" data-motion="shots/html-edit.webp" alt="Edit HTML" data-zh="HTML 编辑"></button>
       </div>
     </div>
+    <div class="dots"></div>
+    <div class="demo-controls"></div>
     <p class="caption" aria-live="polite">One tmux session. Type on either device and see it on both.</p>
-    <div class="dots"><button></button><button></button><button></button><button></button><button></button></div>
+    <div class="agent-list" hidden>
+      <div class="agent-logos">
+        <span><img src="agent-codex.svg" alt="">Codex</span>
+        <span><img src="agent-claude.svg" alt="">Claude Code</span>
+        <span><img src="agent-codebuddy.svg" alt="">CodeBuddy</span>
+        <span><img src="agent-pi.svg" alt="">Pi</span>
+      </div>
+      <div class="agent-terminal">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
+        <span data-i18n="demo.terminal">Use any CLI agent in terminal mode</span>
+      </div>
+    </div>
   </div>
 
   <div class="wrap">
@@ -272,7 +320,7 @@
     <section id="how" class="pair">
       <div id="compare">
         <h2 data-i18n="how.h2">Your tools, on your computer</h2>
-        <p data-i18n="how.lead">Keep your computer awake and online. Access tmux and Rex (experimental) from your phone. Chat controls vary by agent.</p>
+        <p data-i18n="how.lead">Keep your computer awake and online. Access tmux and Rex from your phone. Chat controls vary by agent.</p>
       </div>
       <div>
         <h3 data-i18n="how.route">Choose your connection</h3>
@@ -343,7 +391,14 @@ handmux start</pre>
       "hero.sub": "Free and open source · Self-hosted · No mobile app needed",
       "cta.start": "Install on your computer",
       "npm.period": "/ 30d",
-      "scenes": ["One tmux session. Type on either device and see it on both.", "Give agents roles and follow their work in one inbox.", "Schedule tasks, queue messages and check usage limits.", "Review Git changes alongside rendered Markdown.", "Edit HTML and preview the result on your phone."],
+      "demo.terminal": "Use any CLI agent in terminal mode",
+      "steps": [null, null,
+        ["Give a new agent a name and a role in your project.", "Open a task in the inbox and follow up in chat."],
+        ["Queue a message while your agent is working.", "Choose when to send a task to your agent.", "Check subscription limits and API balances."],
+        ["Explore sections and diagrams in Markdown.", "Open a changed file and review its diff."],
+        ["Choose a folder on your computer to preview its site.", "Use the proxy to open a running dev server by port.", "Tap a heading to edit it directly on the page."]
+      ],
+      "scenes": ["One tmux session. Type on either device and see it on both.", "Switch between terminal and chat in the same session.", "Give agents roles and follow their work in one inbox.", "Schedule tasks, queue messages and check usage limits.", "Review Git changes alongside rendered Markdown.", "Preview a static site, connect to a dev server or edit HTML."],
       "claude.h2": "Which task needs you?",
       "claude.lead": "Open the inbox to see which agents are working, waiting or done. Check a proposed command, approve it or ask for a change while other tasks keep running.",
       "claude.guide": "Set up notifications →",
@@ -368,7 +423,7 @@ handmux start</pre>
       "sig.usage": "Check supported subscription limits and API balances, or restore a saved tmux layout after a reboot.",
       "sig.projectLink": "Set up a project →",
       "how.h2": "Your tools, on your computer",
-      "how.lead": "Keep your computer awake and online. Access tmux and Rex (experimental) from your phone. Chat controls vary by agent.",
+      "how.lead": "Keep your computer awake and online. Access tmux and Rex from your phone. Chat controls vary by agent.",
       "how.route": "Choose your connection",
       "how.network": "No handmux account or relay. Connect directly on a trusted network, use your own HTTPS address or choose a tunnel. Third-party tunnels carry traffic through their provider.",
       "how.link": "Explore connection options →",
@@ -394,7 +449,14 @@ handmux start</pre>
       "hero.sub": "开源免费　·　自托管　·　免装 App",
       "cta.start": "在电脑上安装",
       "npm.period": "/ 30 天",
-      "scenes": ["同一个 tmux 会话，电脑和手机双向实时同步", "给 Agent 分工，在一个收件箱跟进进度", "定时安排任务，排队发送消息，随时查看额度", "对照 Git 差异，预览 Markdown 文档", "在手机上编辑 HTML，预览网页效果"],
+      "demo.terminal": "终端模式支持任意命令行 Agent",
+      "steps": [null, null,
+        ["为新 Agent 命名，分配项目职责", "从收件箱打开任务，接着对话"],
+        ["Agent 工作时，把下一条消息加入队列", "设定时间，让 Agent 按时收到指令", "查看订阅额度和 API 余额"],
+        ["展开 Markdown 章节，查看图表", "打开改动文件，逐行查看 Git 差异"],
+        ["选择电脑上的静态目录，打开网页", "通过电脑代理，输入正在运行的开发服务端口", "轻点网页标题，直接修改文字"]
+      ],
+      "scenes": ["同一个 tmux 会话，电脑和手机双向实时同步", "同一个会话，在终端和对话模式间切换", "给 Agent 分工，在一个收件箱跟进进度", "定时安排任务，排队发送消息，随时查看额度", "对照 Git 差异，预览 Markdown 文档", "预览静态网页、连接开发服务或编辑 HTML"],
       "claude.h2": "哪件事在等你？",
       "claude.lead": "收件箱里，谁在执行、谁已完成、谁需要你，一目了然。点进会话，看看 Agent 提出的命令，再决定批准还是让它修改，其他任务照常运行。",
       "claude.guide": "设置任务通知 →",
@@ -419,7 +481,7 @@ handmux start</pre>
       "sig.usage": "查看支持的订阅用量和 API 余额，也能在电脑重启后恢复保存的 tmux 布局。",
       "sig.projectLink": "创建项目 →",
       "how.h2": "熟悉的工具，自己的电脑",
-      "how.lead": "保持电脑开机、联网且不休眠，就能用手机接入 tmux 和 Rex（实验性）终端。对话操作因 Agent 而异。",
+      "how.lead": "保持电脑开机、联网且不休眠，就能用手机接入 tmux 和 Rex 终端。对话操作因 Agent 而异。",
       "how.route": "连接方式由你选",
       "how.network": "无需注册 handmux 账号，终端数据不经 handmux 中转。可信局域网可以直连，外网可用自有 HTTPS 地址或隧道。使用第三方隧道时，流量会经过你选择的服务商。",
       "how.link": "查看连接方式 →",
@@ -550,16 +612,36 @@ handmux start</pre>
 
   const stage = document.querySelector('.stage');
   const scenes = [...stage.children];
-  const dots = [...document.querySelectorAll('.dots button')];
+  const pagination = document.querySelector('.dots');
+  const dots = scenes.map(() => pagination.appendChild(document.createElement('button')));
   const sync = stage.querySelector('sync-demo');
-  const anchors = ['#see', '#agents', '#automation', '#review', '#overview'];
+  const anchors = ['#see', '#agents', '#inbox', '#automation', '#review', '#overview'];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0, frame, finishSlide, drag, suppressClick, visible = false;
+
+  // A single continuous demo needs only its caption, even with two phones.
+  const controls = document.querySelector('.demo-controls');
+  const groups = scenes.map(scene => {
+    const shots = [...scene.querySelectorAll('[data-motion]')].map(image => image.parentElement);
+    if (shots.length < 2) return null;
+    const row = document.createElement('div');
+    row.className = 'demo-options';
+    row.hidden = true;
+    row.style.setProperty('--count', shots.length);
+    const buttons = shots.map(shot => {
+      const button = document.createElement('button');
+      button.onclick = () => bringForward(scene, shot, true);
+      return row.appendChild(button);
+    });
+    controls.appendChild(row);
+    return { row, shots, buttons };
+  });
 
   function updateLabels() {
     const labels = I18N[curLang].scenes;
     sync.lang = curLang;
-    document.querySelector('.caption').textContent = labels[current];
+    document.querySelector('.agent-list').hidden = anchors[current] !== '#agents';
+
     dots.forEach((dot, i) => {
       dot.setAttribute('aria-label', labels[i]);
       dot.setAttribute('aria-pressed', String(i === current));
@@ -568,6 +650,25 @@ handmux start</pre>
       img.dataset.en ??= img.alt;
       img.alt = curLang === 'zh' ? img.dataset.zh : img.dataset.en;
     });
+    groups.forEach((group, i) => {
+      if (!group) return;
+      group.row.hidden = i !== current;
+      group.buttons.forEach((button, j) => button.textContent = group.shots[j].firstElementChild.alt);
+    });
+    updateCaption();
+  }
+
+  function updateCaption() {
+    const group = groups[current];
+    const copy = I18N[curLang];
+    let caption = copy.scenes[current];
+    if (group) {
+      const selected = group.shots.findIndex(shot => shot.getAttribute('aria-pressed') === 'true');
+      group.row.style.setProperty('--selected', selected);
+      group.buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
+      caption = copy.steps[current][selected];
+    }
+    document.querySelector('.caption').textContent = caption;
   }
 
   function updatePlayback() {
@@ -575,7 +676,8 @@ handmux start</pre>
     sync.toggleAttribute('active', playing && current === 0);
     for (const image of stage.querySelectorAll('[data-motion]')) {
       image.dataset.poster ??= image.getAttribute('src');
-      const active = image.closest('.scene') === scenes[current];
+      const active = image.closest('.scene') === scenes[current]
+        && (!groups[current] || image.parentElement.getAttribute('aria-pressed') === 'true');
       const src = playing && active ? image.dataset.motion : image.dataset.poster;
       if (image.getAttribute('src') !== src) image.src = src;
     }
@@ -682,17 +784,43 @@ handmux start</pre>
     if (!scene) return;
     const delta = relative(scenes.indexOf(scene) - current);
     if (delta) return settle(0, -delta);
-    bringForward(scene, e.target.closest('.shot'));
+    bringForward(scene, e.target.closest('.shot'), true);
   };
-  function bringForward(scene, shot) {
+  function bringForward(scene, shot, animate = false) {
     if (!shot || shot.getAttribute('aria-pressed') === 'true') return;
     const front = scene.querySelector('[aria-pressed=true]');
+    const side = shot.dataset.side;
+    const cards = [shot, front];
+    const moving = animate && !reducedMotion.matches;
+    const starts = moving ? cards.map(card => getComputedStyle(card).transform) : [];
+    // A quick second tap takes over from the current positions.
+    for (const card of scene.children) {
+      card.getAnimations().filter(a => a.id === 'swap').forEach(a => a.cancel());
+    }
     if (shot.dataset.side) {
       front.dataset.side = shot.dataset.side;
       delete shot.dataset.side;
     }
     front.setAttribute('aria-pressed', 'false');
     shot.setAttribute('aria-pressed', 'true');
+    if (animate && groups[current]) {
+      updateCaption();
+      updatePlayback();
+    }
+    if (!moving) return;
+
+    // Separate the phones before exchanging depth, then settle into their CSS positions.
+    const direction = side ? (side === 'left' ? -1 : 1) : (shot === scene.firstElementChild ? -1 : 1);
+    cards.forEach((card, i) => {
+      const x = side ? [86, -18][i] : [53, -53][i];
+      const apart = `translateX(${direction * x}%) rotate(${direction * (i ? -3 : 3)}deg) scale(.93)`;
+      card.animate([
+        { transform: starts[i], zIndex: i, easing: 'ease-out' },
+        { transform: apart, zIndex: i, offset: .36 },
+        { transform: apart, zIndex: 1 - i, offset: .36, easing: 'cubic-bezier(.2,.75,.3,1)' },
+        { transform: getComputedStyle(card).transform, zIndex: 1 - i }
+      ], { id: 'swap', duration: 340 });
+    });
   }
   dots.forEach((dot, i) => dot.onclick = () => settle(0, relative(current - i)));
   function openDemo() {

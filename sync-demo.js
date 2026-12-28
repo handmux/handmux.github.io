@@ -53,12 +53,14 @@
             box-shadow:1.35em 0 #ffbd44,2.7em 0 #00ca4e; }
           .bar { position:absolute; bottom:0; width:100%; padding:0 .6em; font:12px/1.55 monospace;
             background:#80cc83; color:#102319; border-radius:0 0 7px 7px; }
-          .phone { width:clamp(138px,40%,211px); aspect-ratio:390/844; max-height:94%; right:2%; bottom:2%;
+          .phone { width:clamp(138px,40%,211px); aspect-ratio:390/892; max-height:94%; right:2%; bottom:2%;
             border-radius:13% / 6%; overflow:hidden; }
-          .phone img { position:absolute; width:100%; height:100%; }
+          .phone::before { content:""; position:absolute; inset:0 0 auto; height:5.4%;
+            background:#252527 url(phone-status.svg) center / 100% 100% no-repeat; }
+          .phone img { position:absolute; bottom:0; width:100%; height:94.6%; }
           .pane { position:absolute; top:13%; left:3%; color:#e6e6e7;
             font:400 clamp(10px,2.2cqw,16px)/1.34 'IBM Plex Mono',monospace; }
-          .phone .pane { top:15%; left:4%; font-size:clamp(8px,1.94cqw,12px); }
+          .phone .pane { top:19.6%; left:4%; font-size:clamp(8px,1.94cqw,12px); }
           .shell, .log { color:#adaeb3; }
           b { color:#86cfe1; }
           em, .reply { color:#99da92; font-style:normal; }
@@ -73,7 +75,7 @@
           .working { color:#a8abb0; }
           .status { position:absolute; color:#9de9cc; font-size:clamp(9px,1.9cqw,13px); }
           .computer .status { position:static; margin-left:1em; }
-          .phone .status { left:4%; top:10%; font-size:clamp(8px,1.7cqw,11px); }
+          .phone .status { left:4%; top:14.8%; font-size:clamp(8px,1.7cqw,11px); }
           .input { box-shadow:0 0 0 2px #79ebd3,0 0 23px #58fed333,0 18px 42px #0009; }
           .status::before { content:"● "; }
           @container (min-width:501px) {
