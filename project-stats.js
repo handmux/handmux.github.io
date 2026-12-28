@@ -12,7 +12,8 @@ async function refreshCount(id, url, field) {
     const count = data[field];
     if (!Number.isSafeInteger(count) || count < 0) return;
     element.textContent = count.toLocaleString('en-US');
-    if (field === 'downloads') element.title = data.start + ' – ' + data.end;
+    if (field === 'downloads' && data.start && data.end) element.title = data.start + ' – ' + data.end;
+    else element.removeAttribute('title');
   } catch {
     // A blocked request must not affect the other metric or homepage interactions.
   } finally {

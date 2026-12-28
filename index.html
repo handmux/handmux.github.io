@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- head-i18n: deploy-site.sh swaps this block with zh-head.html to generate /zh -->
 <title>handmux — Your terminal and agents, wherever you go</title>
-<meta name="description" content="Control live tmux terminals and coding agents from your phone. Resume conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
+<meta name="description" content="Access tmux and Rex (experimental) from your phone. Resume agent conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handmux.com/">
 <meta property="og:title" content="handmux — Your terminal and agents, wherever you go">
-<meta property="og:description" content="Control live tmux terminals and coding agents from your phone. Resume conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
-<meta property="og:image" content="https://handmux.com/og-card.png?v=4">
+<meta property="og:description" content="Access tmux and Rex (experimental) from your phone. Resume agent conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
+<meta property="og:image" content="https://handmux.com/og-card.png?v=5">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="handmux — Your terminal and agents, wherever you go">
-<meta name="twitter:description" content="Control live tmux terminals and coding agents from your phone. Resume conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
-<meta name="twitter:image" content="https://handmux.com/og-card.png?v=4">
+<meta name="twitter:description" content="Access tmux and Rex (experimental) from your phone. Resume agent conversations by project, review Git diffs and preview sites. Free, open source and self-hosted.">
+<meta name="twitter:image" content="https://handmux.com/og-card.png?v=5">
 <!-- /head-i18n -->
 <meta name="theme-color" content="#060d14">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -24,6 +24,7 @@
 <!-- Preload the brand wordmark font so it paints in Fredoka from the first frame (no fallback flash). -->
 <link rel="preload" as="font" type="font/woff2" href="fonts/Fredoka-500.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
+<script defer src="sync-demo.js"></script>
 <script defer src="project-stats.js"></script>
 <style>
   :root {
@@ -46,7 +47,7 @@
   code, pre { font: .95em/1.7 "IBM Plex Mono", monospace; }
   code { color: var(--ink); }
   header, nav, .brand, nav a, .lang-btn, .actions, .actions a, #project-stats, #project-stats a,
-  .demos, .demo-links, footer, .pm-tabs { display: flex; align-items: center; }
+  .dots, footer, .pm-tabs { display: flex; align-items: center; }
   header { width: min(1180px, 90%); margin: auto; justify-content: space-between; height: 74px; }
   .brand { font: 500 30px Fredoka, ui-rounded, system-ui; color: white; letter-spacing: -.5px; }
   .brand:hover, .actions a:hover { text-decoration: none; }
@@ -69,35 +70,40 @@
   h1 { margin: 0; font-size: clamp(42px, 5.16vw, 84px); line-height: 1.2; letter-spacing: -.032em; font-weight: 650; text-wrap: balance; }
   h1 span { background: linear-gradient(115deg,#d0fff2,#68ebcf 58%,#73d8fe); color: transparent; -webkit-background-clip: text; background-clip: text; }
   .headline p { font-size: clamp(16px, 1.36vw, 21px); margin: 17px auto 22px; letter-spacing: .02em; color: #cbdbe7; }
-  .actions, #project-stats, .demos, .demo-links { justify-content: center; }
+  .actions, #project-stats, .dots { justify-content: center; }
   .actions a { height: 50px; padding: 0 24px; border-radius: 28px; font-weight: 600; gap: 10px;
     background: #f0fffb; color: #071b21; box-shadow: 0 1px 2px #03132466, 0 3px 28px #67f6d429; }
   .actions a:hover { background: #caffe9; }
   #project-stats { gap: 23px; margin-top: 5px; font-size: 14px; color: #d4e2ef; }
-  #project-stats a { position: relative; min-height: 44px; gap: 6px; color: inherit; }
+  #project-stats a { min-height: 44px; gap: 6px; color: inherit; }
   #stars-count, #downloads-count { color: white; font-weight: 650; font-variant-numeric: tabular-nums; }
-  #project-stats small { position: absolute; top: 71%; left: 50%; transform: translateX(-50%);
-    white-space: nowrap; font-weight: 400; font-size: 10px; color: #bad0df; }
   .star { color: #ffdc82; font-size: 15px; }
-  .demos { margin: 12px auto 0; gap: 26px; font-size: 15px; }
-  .demos button { color: #d6e6f0; min-height: 44px; border-bottom: 2px solid transparent; }
-  .demos button[aria-pressed="true"] { color: white; border-color: var(--accent); }
-  .demos small { opacity: .86; margin-left: 6px; }
-  .stage { --w: clamp(330px,26vw,390px); position: relative; height: calc(var(--w) * 1.8 + 36px); margin: 24px auto 0; perspective: 1600px; }
-  .stage::after { content: ""; position: absolute; inset: 70% 0 0; pointer-events: none; background: linear-gradient(transparent, var(--bg) 96%); }
-  .phone { position: absolute; top: 0; left: 50%; overflow: hidden; width: var(--w); border-radius: 15%/7.3%; border: 2px solid #b8c6cf;
-    background: linear-gradient(110deg,#4f606b,#192022 17%,#060709 60%,#7a868c);
-    box-shadow: 0 0 0 1px #182132, 0 0 0 3px #d0f2ff33, 0 30px 76px #0008, inset 0 0 0 2px #121519; }
-  .screen { display: block; width: calc(100% - 12px); margin: 6px; border-radius: 13%/6.2%; background: #08090b; padding-top: 10%; }
-  .inbox-preview { transform: translate(-141%,9%) rotateY(14deg) rotateZ(-5deg) scale(.93); }
-  .result-preview { transform: translate(41%,9%) rotateY(-14deg) rotateZ(5deg) scale(.93); }
-  .side { filter: brightness(.85); }
-  .side:hover { filter: brightness(1); }
-  #demo { z-index: 1; transform: translateX(-50%); border-radius: 10%/5.625%; background: #101e21; }
-  #demo img { display: block; width: 100%; height: auto; aspect-ratio: 9/16; }
-  .demo-links { position: relative; gap: 18px; font-size: 14px; padding: 0 12px; flex-wrap: wrap; }
-  .demo-links a, .demo-links button { min-height: 44px; line-height: 44px; color: var(--accent); }
-  .demo-note { text-align: center; font-size: 13px; margin: 0 0 18px; }
+  .stage { width: min(92vw,780px); height: clamp(390px,75vw,490px); margin: 32px auto 0;
+    position: relative; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .stage:active { cursor: grabbing; }
+  .scene { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; }
+  .scene:not(:first-child) { opacity: 0; }
+  .scene[aria-hidden=true] { cursor: pointer; }
+  sync-demo { display: block; width: 100%; height: 100%; pointer-events: none; }
+  .shot { position: absolute; height: auto; width: min(55%, clamp(170px, 32vw, 206px)); max-height: 96%; aspect-ratio: 9/19.5; overflow: hidden;
+    background: #111; border-radius: 14% / 6.5%; border: 3px solid #101418; box-shadow: 0 0 0 1px #adc1ce, 0 15px 36px #02081399; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+  .shot:first-child { transform: translateX(-36%) rotate(-5deg) scale(.88); }
+  .shot:last-child { transform: translateX(36%) rotate(5deg) scale(.88); }
+  .shot:focus-visible { z-index: 2; }
+  .shot[aria-pressed=true] { z-index: 1; }
+  .shot:first-child[aria-pressed=true] { transform: translateX(-36%); }
+  .shot:last-child[aria-pressed=true] { transform: translateX(36%); }
+  .trio .shot { max-width: 45%; }
+  .trio .shot[aria-pressed=true] { transform: none; }
+  .trio .shot[data-side=left] { transform: translateX(-63%) rotate(-6deg) scale(.85); }
+  .trio .shot[data-side=right] { transform: translateX(63%) rotate(6deg) scale(.85); }
+  .scene[aria-hidden=true] .shot { pointer-events: none; }
+  .caption { text-align: center; margin: 22px auto 0; padding: 0 15px; max-width: 680px;
+    font-size: clamp(16px, 2vw, 21px); font-weight: 550; color: var(--ink); text-wrap: balance; }
+  .dots button { width: 44px; height: 44px; display: grid; place-items: center; }
+  .dots button::after { content: ""; width: 8px; height: 8px; border-radius: 8px; background: #8499ab; }
+  .dots [aria-pressed=true]::after { width: 22px; background: var(--accent); }
   .wrap, footer { width: min(1050px, 90%); margin: auto; }
   .wrap section { padding: clamp(42px, 6vw, 88px) 0; border-bottom: 1px solid var(--line); }
   h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance; }
@@ -127,6 +133,13 @@
   .install { min-height: 44px; color: var(--accent); }
   .wx-qr { width: 110px; border-radius: 12px; }
   .wechat { display: flex; gap: 16px; align-items: flex-start; }
+  #contributors { grid-column: 1 / -1; }
+  .profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 16px 8px; margin: 20px 0 8px; }
+  .profiles:empty { display: none; }
+  .profiles a { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--dim);
+    font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+  .profiles a:hover { color: var(--accent); }
+  .profiles img { border-radius: 50%; background: var(--panel); }
   footer { gap: 20px; flex-wrap: wrap; padding: 30px 0; color: var(--dim); font-size: 14px; }
   footer .brand { font-size: 22px; margin-right: auto; }
   @media (max-width: 840px) {
@@ -140,10 +153,6 @@
     .headline p { font-size: 15px; margin: 16px auto 20px; }
     .actions a { height: 46px; padding: 0 20px; font-size: 15px; }
     #project-stats { gap: 14px; font-size: 13px; }
-    .demos { margin-top: 8px; gap: 18px; font-size: 14px; }
-    .stage { --w: min(77vw,330px); margin-top: 20px; }
-    .inbox-preview { transform: translate(-134%,6%) rotate(-7deg) scale(.87); }
-    .result-preview { transform: translate(34%,6%) rotate(7deg) scale(.87); }
     .pair, .features { grid-template-columns: 1fr; gap: 24px; }
     .features h3 { margin-bottom: 10px; }
     .features p { margin-top: 6px; }
@@ -154,7 +163,6 @@
     .wx-qr { width: 84px; }
     #project-stats { gap: 14px; font-size: 12px; }
     #project-stats a { gap: 4px; }
-    .demos { gap: 12px; font-size: 13px; }
   }
   @media (forced-colors: active) { h1 span { color: CanvasText; } }
 </style>
@@ -187,25 +195,33 @@
         <a href="#start"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg><span data-i18n="cta.start">Install on your computer</span></a>
       </div>
       <div id="project-stats">
-        <a href="https://github.com/handmux/handmux/stargazers">GitHub <span class="star">★</span> <span id="stars-count">172<small> (2026-12-24)</small></span></a>
-        <a href="https://www.npmjs.com/package/handmux">npm <span id="downloads-count">3,645<small> (2026-12-23)</small></span> <span data-i18n="npm.period">downloads in 30 days</span></a>
+        <a href="https://github.com/handmux/handmux/stargazers">GitHub <span class="star">★</span> <span id="stars-count" title="2026-12-24">172</span></a>
+        <a href="https://www.npmjs.com/package/handmux">npm ↓ <span id="downloads-count" title="2026-12-23">3,645</span> <span data-i18n="npm.period">/ 30d</span></a>
       </div>
     </div>
-    <div class="demos" id="see">
-      <button id="seeWorkflow" data-name="workflow" data-video="handmux-mobile.mp4" aria-pressed="true" aria-controls="demo" data-i18n="demo.first">Mobile coding<small>36s</small></button>
-      <button data-name="overview" data-video="handmux-at-a-glance.mp4" id="overview" aria-pressed="false" aria-controls="demo" data-i18n="demo.second">Inbox &amp; usage<small>31s</small></button>
+    <div class="stage" id="see">
+      <div class="scene"><sync-demo></sync-demo></div>
+      <div class="scene">
+        <button class="shot" aria-pressed="true"><img src="shots/project.webp" data-motion="shots/agents.webp" alt="Project roles" data-zh="项目与角色"></button>
+        <button class="shot" aria-pressed="false"><img src="shots/inbox.webp" alt="Agent inbox" data-zh="Agent 收件箱"></button>
+      </div>
+      <div class="scene trio">
+        <button class="shot" data-side="left" aria-pressed="false"><img src="shots/task.webp" alt="Scheduled tasks" data-zh="定时任务"></button>
+        <button class="shot" aria-pressed="true"><img src="shots/queue.webp" data-motion="shots/automation.webp" alt="Queued messages" data-zh="消息队列"></button>
+        <button class="shot" data-side="right" aria-pressed="false"><img src="shots/usage.webp" alt="Usage limits" data-zh="用量与额度"></button>
+      </div>
+      <div class="scene">
+        <button class="shot" aria-pressed="true"><img src="shots/doc.webp" data-motion="shots/review.webp" alt="Markdown preview" data-zh="Markdown 预览"></button>
+        <button class="shot" aria-pressed="false"><img src="shots/git.webp" alt="Git diff" data-zh="Git 差异"></button>
+      </div>
+      <div class="scene">
+        <button class="shot" aria-pressed="true"><img src="shots/web.webp" data-motion="shots/preview.webp" alt="Website preview" data-zh="网页预览"></button>
+        <button class="shot" aria-pressed="false"><img src="shots/edit.webp" alt="HTML editor" data-zh="HTML 编辑"></button>
+      </div>
     </div>
-    <div class="stage">
-      <button class="phone" id="demo" aria-labelledby="toggleDemo"><img src="workflow.webp" width="450" height="800" alt=""></button>
-      <button class="phone side inbox-preview" aria-labelledby="overview"><img class="screen" src="inbox.webp" alt=""></button>
-      <button class="phone side result-preview" aria-labelledby="seeWorkflow"><img class="screen" src="result.webp" alt=""></button>
-    </div>
+    <p class="caption" aria-live="polite">One tmux session. Type on either device and see it on both.</p>
+    <div class="dots"><button></button><button></button><button></button><button></button><button></button></div>
   </div>
-  <div class="demo-links">
-    <button id="toggleDemo" data-i18n="demo.play">Play animation</button>
-    <a id="full-video" href="handmux-mobile.mp4" data-i18n="demo.video">Watch full video ↗</a>
-  </div>
-  <p class="demo-note" data-i18n="demo.note">Chinese interface · Sample project and data</p>
 
   <div class="wrap">
     <section id="claude" class="pair">
@@ -241,14 +257,14 @@
         </div>
         <div>
           <h3 data-i18n="sig.review">Check the result</h3>
-          <p data-i18n="sig.git">Run tests in the same tmux terminal as your computer and review the Git diff line by line.</p>
+          <p data-i18n="sig.git">Run tests in a tmux or Rex terminal on your computer and review the Git diff line by line.</p>
           <p data-i18n="sig.preview">Open the site running on your computer, try a form on your phone or edit the HTML directly.</p>
           <a href="docs.html#browser" data-i18n="sig.previewLink">Preview a site →</a>
         </div>
         <div>
           <h3 data-i18n="sig.project">Manage your workspace</h3>
           <p data-i18n="sig.roles">Organize terminals and agents by project, assign roles and schedule follow-ups.</p>
-          <p data-i18n="sig.usage">Check supported subscription limits and API balances, or restore a saved terminal layout after a reboot.</p>
+          <p data-i18n="sig.usage">Check supported subscription limits and API balances, or restore a saved tmux layout after a reboot.</p>
           <a href="docs.html#projects" data-i18n="sig.projectLink">Set up a project →</a>
         </div>
       </div>
@@ -256,7 +272,7 @@
     <section id="how" class="pair">
       <div id="compare">
         <h2 data-i18n="how.h2">Your tools, on your computer</h2>
-        <p data-i18n="how.lead">Keep your computer awake and online. Use the same shell, editor and command-line tools from your phone. Chat controls vary by agent.</p>
+        <p data-i18n="how.lead">Keep your computer awake and online. Access tmux and Rex (experimental) from your phone. Chat controls vary by agent.</p>
       </div>
       <div>
         <h3 data-i18n="how.route">Choose your connection</h3>
@@ -295,6 +311,19 @@ handmux start</pre>
         </div>
         <img class="wx-qr" src="wechat-qr.png" alt="WeChat QR" loading="lazy">
       </div>
+      <div id="contributors">
+        <h3 data-i18n="comm.thanks">Thanks to our contributors</h3>
+        <div class="profiles"><a href="https://github.com/Aisht669"><img src="https://github.com/Aisht669.png?size=96" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">Aisht669</a>
+<a href="https://github.com/alexzeitgeist"><img src="https://github.com/alexzeitgeist.png?size=96" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">alexzeitgeist</a>
+<a href="https://github.com/duny31030"><img src="https://github.com/duny31030.png?size=96" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">duny31030</a>
+<a href="https://github.com/envestcc"><img src="https://github.com/envestcc.png?size=96" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">envestcc</a>
+<a href="https://github.com/feiiiiii5"><img src="https://github.com/feiiiiii5.png?size=96" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">feiiiiii5</a>
+<a href="https://github.com/JamKing7"><img src="https://github.com/JamKing7.png?size=96" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">JamKing7</a>
+<a href="https://github.com/rhuang-astro"><img src="https://github.com/rhuang-astro.png?size=96" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">rhuang-astro</a>
+<a href="https://github.com/SkuynW"><img src="https://github.com/SkuynW.png?size=96" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">SkuynW</a>
+<a href="https://github.com/ywkim"><img src="https://github.com/ywkim.png?size=96" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">ywkim</a></div>
+        <a class="guide" href="https://github.com/handmux/handmux/blob/master/CONTRIBUTORS.md" data-i18n="comm.credits">See everyone’s contributions →</a>
+      </div>
     </section>
   </div>
 </main>
@@ -313,12 +342,8 @@ handmux start</pre>
       "hero.h1": "Your terminal and agents, <span>wherever you go</span>",
       "hero.sub": "Free and open source · Self-hosted · No mobile app needed",
       "cta.start": "Install on your computer",
-      "npm.period": "downloads in 30 days",
-      "demo.first": "Mobile coding<small>36s</small>",
-      "demo.second": "Inbox &amp; usage<small>31s</small>",
-      "demo.play": "Play animation",
-      "demo.video": "Watch full video ↗",
-      "demo.note": "Chinese interface · Sample project and data",
+      "npm.period": "/ 30d",
+      "scenes": ["One tmux session. Type on either device and see it on both.", "Give agents roles and follow their work in one inbox.", "Schedule tasks, queue messages and check usage limits.", "Review Git changes alongside rendered Markdown.", "Edit HTML and preview the result on your phone."],
       "claude.h2": "Which task needs you?",
       "claude.lead": "Open the inbox to see which agents are working, waiting or done. Check a proposed command, approve it or ask for a change while other tasks keep running.",
       "claude.guide": "Set up notifications →",
@@ -335,15 +360,15 @@ handmux start</pre>
       "sig.share": "Read code, tables and diagrams in chat, then share a full reply as a long screenshot.",
       "sig.historyLink": "Find past conversations →",
       "sig.review": "Check the result",
-      "sig.git": "Run tests in the same tmux terminal as your computer and review the Git diff line by line.",
+      "sig.git": "Run tests in a tmux or Rex terminal on your computer and review the Git diff line by line.",
       "sig.preview": "Open the site running on your computer, try a form on your phone or edit the HTML directly.",
       "sig.previewLink": "Preview a site →",
       "sig.project": "Manage your workspace",
       "sig.roles": "Organize terminals and agents by project, assign roles and schedule follow-ups.",
-      "sig.usage": "Check supported subscription limits and API balances, or restore a saved terminal layout after a reboot.",
+      "sig.usage": "Check supported subscription limits and API balances, or restore a saved tmux layout after a reboot.",
       "sig.projectLink": "Set up a project →",
       "how.h2": "Your tools, on your computer",
-      "how.lead": "Keep your computer awake and online. Use the same shell, editor and command-line tools from your phone. Chat controls vary by agent.",
+      "how.lead": "Keep your computer awake and online. Access tmux and Rex (experimental) from your phone. Chat controls vary by agent.",
       "how.route": "Choose your connection",
       "how.network": "No handmux account or relay. Connect directly on a trusted network, use your own HTTPS address or choose a tunnel. Third-party tunnels carry traffic through their provider.",
       "how.link": "Explore connection options →",
@@ -353,27 +378,23 @@ handmux start</pre>
       "start.npm": "Requires Node ≥ 22.16 and tmux ≥ 3.0.",
       "copy.idle": "Copy commands",
       "comm.h2": "Feedback and community",
+      "comm.thanks": "Thanks to our contributors",
+      "comm.credits": "See everyone’s contributions →",
       "comm.gh.p": "Report bugs or propose features in Chinese or English.",
       "comm.gh.link": "Open a GitHub issue →",
       "comm.wx.t": "WeChat user group",
       "comm.wx.p": "Scan to add the author on WeChat and mention handmux to join the group.",
       "start.brew": "On macOS, Homebrew can install Node and tmux for you.",
       "copy.done": "Copied ✓",
-      "copy.fail": "Select the commands and copy them manually",
-      "demo.stop": "Stop animation"
+      "copy.fail": "Select the commands and copy them manually"
     },
     "zh": {
       "nav.docs": "文档",
       "hero.h1": "随时随地，<span>掌控你的终端和Agent</span>",
       "hero.sub": "开源免费　·　自托管　·　免装 App",
       "cta.start": "在电脑上安装",
-      "npm.period": "近 30 天下载",
-      "demo.first": "手机开发<small>36 秒</small>",
-      "demo.second": "收件箱与用量<small>31 秒</small>",
-      "demo.play": "播放动图",
-      "demo.video": "完整视频 ↗",
-      "demo.note": "示例项目与数据",
-      "demo.stop": "停止动图",
+      "npm.period": "/ 30 天",
+      "scenes": ["同一个 tmux 会话，电脑和手机双向实时同步", "给 Agent 分工，在一个收件箱跟进进度", "定时安排任务，排队发送消息，随时查看额度", "对照 Git 差异，预览 Markdown 文档", "在手机上编辑 HTML，预览网页效果"],
       "claude.h2": "哪件事在等你？",
       "claude.lead": "收件箱里，谁在执行、谁已完成、谁需要你，一目了然。点进会话，看看 Agent 提出的命令，再决定批准还是让它修改，其他任务照常运行。",
       "claude.guide": "设置任务通知 →",
@@ -390,15 +411,15 @@ handmux start</pre>
       "sig.share": "对话里直接看代码、表格和图表，还能把整条回答生成长截图分享。",
       "sig.historyLink": "查找历史对话 →",
       "sig.review": "检查改动，验收结果",
-      "sig.git": "在和电脑同步的 tmux 终端里跑测试，打开 Git 逐行检查改动。",
+      "sig.git": "用手机在电脑的 tmux 或 Rex 终端里跑测试，逐行查看 Git 改动。",
       "sig.preview": "在手机上预览电脑运行的网站，试填表单，或直接修改 HTML 文件。",
       "sig.previewLink": "预览网站 →",
       "sig.project": "管理工作区",
       "sig.roles": "按项目整理终端和 Agent，分配职责，安排定时任务。",
-      "sig.usage": "查看支持的订阅用量和 API 余额，也能在电脑重启后恢复保存的终端布局。",
+      "sig.usage": "查看支持的订阅用量和 API 余额，也能在电脑重启后恢复保存的 tmux 布局。",
       "sig.projectLink": "创建项目 →",
       "how.h2": "熟悉的工具，自己的电脑",
-      "how.lead": "保持电脑开机、联网且不休眠，就能在手机上使用同一个 Shell、编辑器和其他命令行工具。对话操作因 Agent 而异。",
+      "how.lead": "保持电脑开机、联网且不休眠，就能用手机接入 tmux 和 Rex（实验性）终端。对话操作因 Agent 而异。",
       "how.route": "连接方式由你选",
       "how.network": "无需注册 handmux 账号，终端数据不经 handmux 中转。可信局域网可以直连，外网可用自有 HTTPS 地址或隧道。使用第三方隧道时，流量会经过你选择的服务商。",
       "how.link": "查看连接方式 →",
@@ -411,6 +432,8 @@ handmux start</pre>
       "copy.done": "已复制 ✓",
       "copy.fail": "请手动选中并复制命令",
       "comm.h2": "反馈与交流",
+      "comm.thanks": "感谢社区贡献者",
+      "comm.credits": "查看完整贡献记录 →",
       "comm.gh.p": "欢迎用中文或英文报告问题、提出功能建议。",
       "comm.gh.link": "在 GitHub 提交 Issue →",
       "comm.wx.t": "用户微信群",
@@ -459,11 +482,9 @@ handmux start</pre>
       // the generated page only lives on handmux.com. Switch in place instead of navigating.
       if (location.hostname === 'handmux.com') {
         let hash = location.hash;
-        if (!hash || hash === '#see' || hash === '#overview') {
-          hash = selected === demos[1] ? '#overview' : (hash ? '#see' : '');
-        }
+        if (!hash || anchors.includes(hash)) hash = current || hash ? anchors[current] : '';
         location.href = (b.dataset.lang === 'zh' ? 'zh' : './') + location.search + hash;
-      } else applyLang(b.dataset.lang);
+      } else { applyLang(b.dataset.lang); updateLabels(); }
     }));
 
   // URL is the language: / is English, /zh (generated from this file, carries window.__LANG__) is Chinese.
@@ -527,36 +548,162 @@ handmux start</pre>
     resetHint = setTimeout(() => translate(copy, 'copy.idle'), 2400);
   };
 
-  // Only the selected GIF is loaded. Stopping it restores a static image.
-  const demos = document.querySelectorAll('.demos button');
-  const toggle = document.getElementById('toggleDemo');
-  const picture = document.querySelector('#demo img');
+  const stage = document.querySelector('.stage');
+  const scenes = [...stage.children];
+  const dots = [...document.querySelectorAll('.dots button')];
+  const sync = stage.querySelector('sync-demo');
+  const anchors = ['#see', '#agents', '#automation', '#review', '#overview'];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let selected;
-  function showDemo(tab, animate) {
-    selected = tab;
-    demos.forEach(button => button.setAttribute('aria-pressed', String(button === tab)));
-    document.getElementById('full-video').href = tab.dataset.video;
-    picture.setAttribute('src', tab.dataset.name + (animate ? '-zh.gif' : '.webp'));
-    translate(toggle, animate ? 'demo.stop' : 'demo.play');
+  let current = 0, frame, finishSlide, drag, suppressClick, visible = false;
+
+  function updateLabels() {
+    const labels = I18N[curLang].scenes;
+    sync.lang = curLang;
+    document.querySelector('.caption').textContent = labels[current];
+    dots.forEach((dot, i) => {
+      dot.setAttribute('aria-label', labels[i]);
+      dot.setAttribute('aria-pressed', String(i === current));
+    });
+    stage.querySelectorAll('img').forEach(img => {
+      img.dataset.en ??= img.alt;
+      img.alt = curLang === 'zh' ? img.dataset.zh : img.dataset.en;
+    });
   }
-  picture.onerror = () => {
-    if (picture.src.endsWith('.gif')) showDemo(selected, false);
+
+  function updatePlayback() {
+    const playing = visible && !document.hidden && !reducedMotion.matches;
+    sync.toggleAttribute('active', playing && current === 0);
+    for (const image of stage.querySelectorAll('[data-motion]')) {
+      image.dataset.poster ??= image.getAttribute('src');
+      const active = image.closest('.scene') === scenes[current];
+      const src = playing && active ? image.dataset.motion : image.dataset.poster;
+      if (image.getAttribute('src') !== src) image.src = src;
+    }
+  }
+  stage.querySelectorAll('[data-motion]').forEach(image => {
+    image.onerror = () => {
+      if (image.dataset.poster && image.getAttribute('src') === image.dataset.motion) {
+        image.src = image.dataset.poster;
+      }
+    };
+  });
+  reducedMotion.addEventListener('change', updatePlayback);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePlayback();
+  }).observe(stage);
+  document.addEventListener('visibilitychange', updatePlayback);
+
+  // Wrap each group beyond the visible neighbours.
+  function relative(index) {
+    const count = scenes.length;
+    return index - count * Math.round(index / count);
+  }
+  function positionScenes(offset) {
+    scenes.forEach((scene, i) => {
+      const x = relative(i - current + offset);
+      const distance = Math.abs(x);
+      scene.style.transform = `translateX(${x * 100}%) scale(${1 - .22 * distance})`;
+      scene.style.opacity = Math.max(0, 1 - .62 * distance);
+      scene.style.pointerEvents = distance > 1 ? 'none' : '';
+    });
+  }
+  function showDemo(index) {
+    cancelAnimationFrame(frame);
+    finishSlide = drag = null;
+    const previous = scenes[current];
+    current = (index + scenes.length) % scenes.length;
+    if (previous !== scenes[current]) {
+      const demo = scenes[current].querySelector('[data-motion]');
+      if (demo) bringForward(scenes[current], demo.parentElement);
+    }
+    if (previous !== scenes[current] && previous.contains(document.activeElement)) {
+      dots[current].focus({ preventScroll: true });
+    }
+    scenes.forEach((scene, i) => {
+      scene.setAttribute('aria-hidden', String(i !== current));
+      scene.querySelectorAll('button').forEach(button => button.tabIndex = i === current ? 0 : -1);
+    });
+    positionScenes(0);
+    updateLabels();
+    updatePlayback();
+  }
+
+  function settle(from, to) {
+    cancelAnimationFrame(frame);
+    const start = performance.now();
+    finishSlide = () => {
+      cancelAnimationFrame(frame);
+      finishSlide = null;
+      if (to) showDemo(current - to);
+      else positionScenes(0);
+    };
+    function tick(now) {
+      const progress = Math.max(0, now - start) / 220;
+      if (progress >= 1 || reducedMotion.matches) return finishSlide();
+      positionScenes(to + (from - to) * (1 - progress) ** 3);
+      frame = requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+
+  stage.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    finishSlide?.();
+    suppressClick = false;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, time: e.timeStamp, width: stage.offsetWidth };
+    e.target.setPointerCapture(e.pointerId);
   };
-  demos.forEach(tab => tab.onclick = () => showDemo(tab, true));
-  document.querySelector('.inbox-preview').onclick = () => showDemo(demos[1], true);
-  document.querySelector('.result-preview').onclick = () => showDemo(demos[0], true);
-  document.getElementById('demo').onclick = toggle.onclick = () => showDemo(selected, !picture.src.endsWith('.gif'));
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) showDemo(selected, false);
-  });
-  function openDemo() {
-    showDemo(demos[location.hash === '#overview' ? 1 : 0], !reducedMotion.matches && !navigator.connection?.saveData);
+  stage.onpointermove = e => {
+    if (drag?.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x;
+    if (!suppressClick) {
+      const dy = e.clientY - drag.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
+      suppressClick = true;
+      if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+    }
+    drag.offset = Math.max(-1, Math.min(1, dx / drag.width));
+    positionScenes(drag.offset);
+  };
+  stage.onpointerup = stage.onpointercancel = stage.onlostpointercapture = e => {
+    if (drag?.id !== e.pointerId) return;
+    const { offset, width, time } = drag;
+    drag = null;
+    if (offset == null) return;
+    const distance = Math.abs(offset) * width;
+    const flick = distance > 20 && distance > .5 * (e.timeStamp - time);
+    const switchDemo = e.type === 'pointerup' && (Math.abs(offset) >= .25 || flick);
+    settle(offset, switchDemo ? Math.sign(offset) : 0);
+  };
+  stage.onclick = e => {
+    if (suppressClick && e.detail) return;
+    const scene = e.target.closest('.scene');
+    if (!scene) return;
+    const delta = relative(scenes.indexOf(scene) - current);
+    if (delta) return settle(0, -delta);
+    bringForward(scene, e.target.closest('.shot'));
+  };
+  function bringForward(scene, shot) {
+    if (!shot || shot.getAttribute('aria-pressed') === 'true') return;
+    const front = scene.querySelector('[aria-pressed=true]');
+    if (shot.dataset.side) {
+      front.dataset.side = shot.dataset.side;
+      delete shot.dataset.side;
+    }
+    front.setAttribute('aria-pressed', 'false');
+    shot.setAttribute('aria-pressed', 'true');
   }
-  openDemo();
-  window.addEventListener('hashchange', () => {
-    if (['#see', '#overview'].includes(location.hash)) openDemo();
-  });
+  dots.forEach((dot, i) => dot.onclick = () => settle(0, relative(current - i)));
+  function openDemo() {
+    const index = anchors.indexOf(location.hash);
+    if (index < 0) return;
+    showDemo(index);
+    stage.scrollIntoView({ block: 'center' });
+  }
+  showDemo(Math.max(0, anchors.indexOf(location.hash)));
+  window.addEventListener('load', openDemo);
+  window.addEventListener('hashchange', openDemo);
 
 // Paint a layered mountain skyline around the hiking demo.
 function landscape(){

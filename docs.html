@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>handmux — User guide and CLI reference</title>
-<meta name="description" content="Connect your phone, open terminals, resume Agent conversations and manage access. · handmux 使用手册：手机连接、项目与终端、继续 Agent 对话、访问管理及命令参考。">
+<meta name="description" content="Connect your phone, use tmux and Rex (experimental), resume agent conversations and manage access. · handmux 使用手册：手机连接、tmux 和 Rex（实验性）终端、继续 Agent 对话、访问管理及命令参考。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handmux.com/docs">
 <meta property="og:title" content="handmux — User guide and CLI reference">
-<meta property="og:description" content="Connect your phone, open terminals, resume Agent conversations and manage access. · handmux 使用手册：手机连接、项目与终端、继续 Agent 对话、访问管理及命令参考。">
-<meta property="og:image" content="https://handmux.com/og-card.png?v=4">
+<meta property="og:description" content="Connect your phone, use tmux and Rex (experimental), resume agent conversations and manage access. · handmux 使用手册：手机连接、tmux 和 Rex（实验性）终端、继续 Agent 对话、访问管理及命令参考。">
+<meta property="og:image" content="https://handmux.com/og-card.png?v=5">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://handmux.com/og-card.png?v=4">
+<meta name="twitter:image" content="https://handmux.com/og-card.png?v=5">
 <meta name="theme-color" content="#060d14">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -338,7 +338,7 @@ em { font-style: italic; color: var(--ink); }
 
     <section id="projects">
       <h2 data-i18n="guide.projects">Projects and terminals</h2>
-      <p data-i18n="guide.terminal">Open the sidebar and choose <strong>Terminals</strong> to connect to a running tmux session or create a terminal. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the same terminal named <code>myproj</code>.</p>
+      <p data-i18n="guide.terminal">Open the sidebar and choose <strong>Terminals</strong> to open or create a tmux session. Enable Rex to access local Rex sessions too. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the tmux session named <code>myproj</code>.</p>
       <p data-i18n="guide.project">Choose <strong>Projects</strong> to organize work by directory. Add an existing project or choose a directory and give it a name. From the project home, create a terminal for commands or an Agent with a name and responsibilities. Open the same project on another device to find its Agents and terminals.</p>
       <p data-i18n="guide.move">Before moving a running pane into a project, check the source pane and destination. Moving the last pane closes its original window. Removing a project from this device leaves it running. Deleting the project affects all devices and closes its Agents and terminals, but keeps the files.</p>
       <h3 data-i18n="guide.panes">Managing panes</h3>
@@ -818,7 +818,7 @@ const I18N = {
   en: {
     'guide.label':'Using handmux',
     'guide.projects':'Projects and terminals',
-    'guide.terminal':'Open the sidebar and choose <strong>Terminals</strong> to connect to a running tmux session or create a terminal. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the same terminal named <code>myproj</code>.',
+    'guide.terminal':'Open the sidebar and choose <strong>Terminals</strong> to open or create a tmux session. Enable Rex to access local Rex sessions too. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the tmux session named <code>myproj</code>.',
     'guide.project':'Choose <strong>Projects</strong> to organize work by directory. Add an existing project or choose a directory and give it a name. From the project home, create a terminal for commands or an Agent with a name and responsibilities. Open the same project on another device to find its Agents and terminals.',
     'guide.move':'Before moving a running pane into a project, check the source pane and destination. Moving the last pane closes its original window. Removing a project from this device leaves it running. Deleting the project affects all devices and closes its Agents and terminals, but keeps the files.',
     'guide.panes':'Managing panes',
@@ -1024,7 +1024,7 @@ const I18N = {
   zh: {
     'guide.label':'使用指南',
     'guide.projects':'项目与终端',
-    'guide.terminal':'打开侧栏，切到<strong>终端</strong>，可接入正在运行的 tmux 会话，或新建终端。新终端默认使用当前 Shell，也可填写启动命令。例如在手机上创建了名为 <code>myproj</code> 的终端，在电脑的 tmux 外执行 <code>handmux open myproj</code> 就能打开同一终端。',
+    'guide.terminal':'打开侧栏，切到<strong>终端</strong>，可新建终端或接入已有的 tmux 会话，启用 Rex 后也能接入本机 Rex 会话。新终端默认使用当前 Shell，也可填写启动命令。例如在手机上创建了名为 <code>myproj</code> 的 tmux 终端，在电脑的 tmux 外执行 <code>handmux open myproj</code> 就能打开同一终端。',
     'guide.project':'切到<strong>项目</strong>，可添加已有项目，或选择电脑上的目录并命名。进入项目首页，新建终端运行命令，或新建 Agent 并填写名称和职责。在其他设备添加同一项目，即可找到其中的 Agent 和终端。',
     'guide.move':'将运行中的分屏移入项目前，请核对来源分屏和目标项目。移走最后一个分屏会关闭原窗口。从本机移除项目会保留运行中的会话。删除项目会影响所有设备，并关闭项目管理的 Agent 和终端，项目文件仍会保留。',
     'guide.panes':'管理分屏',
