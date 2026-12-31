@@ -292,7 +292,7 @@ em { font-style: italic; color: var(--ink); }
       <p data-i18n="qs.scan">Scan the QR code on your computer to open the address. Enter the token displayed separately. Keep it private.</p>
       <p data-i18n="qs.authorize">If prompted to authorize your device, keep the page open. Run <code>handmux auth device add</code> on your computer and enter the six-digit code from your phone. Verify the details and approve only your own device. <a href="#cmd-auth">Manage access</a></p>
       <h3 data-i18n="qs.check">3. Check your connection</h3>
-      <p data-i18n="qs.try">In <a href="#projects">Terminals</a>, open a running tmux session. If the output matches your computer, you are connected. No session yet? Create a terminal and run <code>pwd</code> to see the working directory on your computer.</p>
+      <p data-i18n="qs.try">Open a window under <a href="#projects">Terminal sessions</a> and check that the output matches your computer. If the list is empty, choose <strong>Add terminal session</strong> (+ on desktop), create a terminal and run <code>pwd</code>.</p>
       <p data-i18n="qs.next"><a href="#history">Continue a chat</a> · <a href="#claude-code">Check the inbox</a> · <a href="#browser">Preview a site</a> · <a href="#usage">Check usage</a> · <a href="#cmd-restore">Restore a workspace</a></p>
     </section>
 
@@ -309,6 +309,7 @@ em { font-style: italic; color: var(--ink); }
       <div class="note"><p><b data-i18n="a2h.ios-note-b">Note:</b> <span data-i18n="a2h.ios-note">If the browser does not offer this action, reopen the link in Safari. Open the installed app to enable notifications.</span></p></div>
       <h3 data-i18n="a2h.and-h">Android — Chrome</h3>
       <p data-i18n="a2h.and-p">Tap the browser menu (⋮) and choose “Install app” / “Add to Home screen” — or accept the install banner if it appears.</p>
+      <p data-i18n="a2h.workspace">On supported platforms, the installed app shows a badge for pending work and unread results. Use the system share menu to send text, links or files to handmux. Choose a destination for each item. Files are uploaded to your host before their paths are inserted into a draft or idea. Review the draft before you send it.</p>
     </section>
 
     <!-- REQUIREMENTS -->
@@ -338,12 +339,15 @@ em { font-style: italic; color: var(--ink); }
 
     <section id="projects">
       <h2 data-i18n="guide.projects">Projects and terminals</h2>
-      <p data-i18n="guide.terminal">Open the sidebar and choose <strong>Terminals</strong> to open or create a tmux session. Enable Rex to access local Rex sessions too. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the tmux session named <code>myproj</code>.</p>
-      <p data-i18n="guide.project">Choose <strong>Projects</strong> to organize work by directory. Add an existing project or choose a directory and give it a name. From the project home, create a terminal for commands or an Agent with a name and responsibilities. Open the same project on another device to find its Agents and terminals.</p>
+      <p data-i18n="guide.terminal">Open the sidebar to find <strong>Projects</strong> and <strong>Terminal sessions</strong>. On a phone or tablet, use the add buttons at the bottom. On desktop, hover over a group heading or focus it with the keyboard to reveal <strong>+</strong>.</p>
+      <p data-i18n="guide.session">Add an existing tmux session or create one. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the session named <code>myproj</code>.</p>
+      <p data-i18n="guide.project">Add an existing project or choose a directory and give it a name. From the project home, create a terminal for commands or an Agent with a name and responsibilities. Add the same project on another device to find its Agents and terminals.</p>
       <p data-i18n="guide.move">Before moving a running pane into a project, check the source pane and destination. Moving the last pane closes its original window. Removing a project from this device leaves it running. Deleting the project affects all devices and closes its Agents and terminals, but keeps the files.</p>
+      <p data-i18n="guide.windowMove">To move a whole window, choose <strong>Move to</strong> in its menu or drag it on desktop. Both sessions must be on the same tmux or Rex server. Moving the last window ends the source tmux session or leaves the source Rex session empty. Processes in the window keep running.</p>
       <h3 data-i18n="guide.panes">Managing panes</h3>
-      <p data-i18n="guide.layout">Long-press a window to change its size. To resize one pane without changing the whole window, open the pane map and long-press that pane. Scroll up in a terminal to read earlier output, then return to the bottom to follow it live.</p>
-      <p data-i18n="guide.keys">On desktop, type directly into the terminal. Press <code>Shift+Enter</code> to focus the draft box or insert a line break there, <code>Enter</code> to send and <code>Esc</code> to return to direct input. In direct mode, <code>Ctrl+C</code> interrupts the running command.</p>
+      <p data-i18n="guide.layout">Phones and tablets show one pane at a time. Use the pane map to switch. On desktop, click a pane to work in it. Drag a divider to resize panes on the host or double-click to split evenly. Maximizing a pane affects only this device.</p>
+      <p data-i18n="guide.keys">On desktop, type directly in the terminal. Press <code>Shift+Enter</code> to open a draft for that pane or add a line to it, <code>Enter</code> to send and <code>Esc</code> to collapse it. In direct mode, <code>Ctrl+C</code> interrupts the running command. On iPad, use <code>⌘Enter</code> to send a draft or chat message.</p>
+      <p data-i18n="guide.device">In <strong>Settings → General</strong>, use <strong>Device mode</strong> to override automatic detection and <strong>Appearance</strong> to choose a theme. On wide screens, pin the sidebar and open Git, files or a web page alongside your work. Drag the edges to resize. Select the active tool again to close it.</p>
       <p data-i18n="guide.rex">To try local Rex terminals, enable Rex under Terminal backend in <code>handmux setup</code>, then restart handmux. This experimental option shows Rex sessions under the current computer account. Workspace snapshots cover tmux only.</p>
     </section>
 
@@ -818,12 +822,15 @@ const I18N = {
   en: {
     'guide.label':'Using handmux',
     'guide.projects':'Projects and terminals',
-    'guide.terminal':'Open the sidebar and choose <strong>Terminals</strong> to open or create a tmux session. Enable Rex to access local Rex sessions too. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the tmux session named <code>myproj</code>.',
-    'guide.project':'Choose <strong>Projects</strong> to organize work by directory. Add an existing project or choose a directory and give it a name. From the project home, create a terminal for commands or an Agent with a name and responsibilities. Open the same project on another device to find its Agents and terminals.',
+    'guide.terminal':'Open the sidebar to find <strong>Projects</strong> and <strong>Terminal sessions</strong>. On a phone or tablet, use the add buttons at the bottom. On desktop, hover over a group heading or focus it with the keyboard to reveal <strong>+</strong>.',
+    'guide.session':'Add an existing tmux session or create one. A new terminal opens the default shell unless you specify a startup command. Run <code>handmux open myproj</code> outside tmux on your computer to open the session named <code>myproj</code>.',
+    'guide.project':'Add an existing project or choose a directory and give it a name. From the project home, create a terminal for commands or an Agent with a name and responsibilities. Add the same project on another device to find its Agents and terminals.',
     'guide.move':'Before moving a running pane into a project, check the source pane and destination. Moving the last pane closes its original window. Removing a project from this device leaves it running. Deleting the project affects all devices and closes its Agents and terminals, but keeps the files.',
+    'guide.windowMove':'To move a whole window, choose <strong>Move to</strong> in its menu or drag it on desktop. Both sessions must be on the same tmux or Rex server. Moving the last window ends the source tmux session or leaves the source Rex session empty. Processes in the window keep running.',
     'guide.panes':'Managing panes',
-    'guide.layout':'Long-press a window to change its size. To resize one pane without changing the whole window, open the pane map and long-press that pane. Scroll up in a terminal to read earlier output, then return to the bottom to follow it live.',
-    'guide.keys':'On desktop, type directly into the terminal. Press <code>Shift+Enter</code> to focus the draft box or insert a line break there, <code>Enter</code> to send and <code>Esc</code> to return to direct input. In direct mode, <code>Ctrl+C</code> interrupts the running command.',
+    'guide.layout':'Phones and tablets show one pane at a time. Use the pane map to switch. On desktop, click a pane to work in it. Drag a divider to resize panes on the host or double-click to split evenly. Maximizing a pane affects only this device.',
+    'guide.keys':'On desktop, type directly in the terminal. Press <code>Shift+Enter</code> to open a draft for that pane or add a line to it, <code>Enter</code> to send and <code>Esc</code> to collapse it. In direct mode, <code>Ctrl+C</code> interrupts the running command. On iPad, use <code>⌘Enter</code> to send a draft or chat message.',
+    'guide.device':'In <strong>Settings → General</strong>, use <strong>Device mode</strong> to override automatic detection and <strong>Appearance</strong> to choose a theme. On wide screens, pin the sidebar and open Git, files or a web page alongside your work. Drag the edges to resize. Select the active tool again to close it.',
     'guide.rex':'To try local Rex terminals, enable Rex under Terminal backend in <code>handmux setup</code>, then restart handmux. This experimental option shows Rex sessions under the current computer account. Workspace snapshots cover tmux only.',
     'guide.history':'Continue a conversation',
     'guide.resume':'In a project or terminal, choose <strong>New Agent</strong>, select Codex, Claude Code, CodeBuddy or Pi, and choose <strong>History</strong>. You can also choose an Agent when creating a window. Check the working directory first. Each Agent keeps its own conversation history.',
@@ -867,7 +874,7 @@ const I18N = {
     'qs.scan':'Scan the QR code on your computer to open the address. Enter the token displayed separately. Keep it private.',
     'qs.authorize':'If prompted to authorize your device, keep the page open. Run <code>handmux auth device add</code> on your computer and enter the six-digit code from your phone. Verify the details and approve only your own device. <a href="#cmd-auth">Manage access</a>',
     'qs.check':'3. Check your connection',
-    'qs.try':'In <a href="#projects">Terminals</a>, open a running tmux session. If the output matches your computer, you are connected. No session yet? Create a terminal and run <code>pwd</code> to see the working directory on your computer.',
+    'qs.try':'Open a window under <a href="#projects">Terminal sessions</a> and check that the output matches your computer. If the list is empty, choose <strong>Add terminal session</strong> (+ on desktop), create a terminal and run <code>pwd</code>.',
     'qs.next':'<a href="#history">Continue a chat</a> · <a href="#claude-code">Check the inbox</a> · <a href="#browser">Preview a site</a> · <a href="#usage">Check usage</a> · <a href="#cmd-restore">Restore a workspace</a>',
     'guide.usage':'Usage and API balances',
     'guide.subscription':'Open <strong>Usage → Subscriptions</strong> to check Claude Code and Codex limits and reset times. To collect Claude Code usage, run <a href="#cmd-setup">handmux setup</a> on the computer and follow the prompts to set up the usage capturer. Start a new Claude Code session to load it. handmux reads Codex limits automatically.',
@@ -884,6 +891,7 @@ const I18N = {
     'a2h.ios-note':'If the browser does not offer this action, reopen the link in Safari. Open the installed app to enable notifications.',
     'a2h.and-h':'Android — Chrome',
     'a2h.and-p':'Tap the browser menu (⋮) and choose “Install app” / “Add to Home screen” — or accept the install banner if it appears.',
+    'a2h.workspace':'On supported platforms, the installed app shows a badge for pending work and unread results. Use the system share menu to send text, links or files to handmux. Choose a destination for each item. Files are uploaded to your host before their paths are inserted into a draft or idea. Review the draft before you send it.',
     'req.h2':'Requirements','th.what':'What','th.ver':'Version','th.note':'Note',
     'req.node':'≥ 22.16','req.tmux':'≥ 3.0','req.tmux-how':'brew install tmux · apt install tmux',
     'req.phone':'Phone browser','req.phone-v':'any modern','req.phone-n':'no app to install',
@@ -1024,12 +1032,15 @@ const I18N = {
   zh: {
     'guide.label':'使用指南',
     'guide.projects':'项目与终端',
-    'guide.terminal':'打开侧栏，切到<strong>终端</strong>，可新建终端或接入已有的 tmux 会话，启用 Rex 后也能接入本机 Rex 会话。新终端默认使用当前 Shell，也可填写启动命令。例如在手机上创建了名为 <code>myproj</code> 的 tmux 终端，在电脑的 tmux 外执行 <code>handmux open myproj</code> 就能打开同一终端。',
-    'guide.project':'切到<strong>项目</strong>，可添加已有项目，或选择电脑上的目录并命名。进入项目首页，新建终端运行命令，或新建 Agent 并填写名称和职责。在其他设备添加同一项目，即可找到其中的 Agent 和终端。',
+    'guide.terminal':'打开侧栏即可查看「项目」和「终端会话」，两组可以分别收起。手机和平板从底部添加，电脑上把鼠标移到分组标题，或用键盘聚焦标题行，点右侧的「＋」。',
+    'guide.session':'可接入已有的 tmux 会话或新建终端。新终端默认使用当前 Shell，也可填写启动命令。要在电脑上打开名为 <code>myproj</code> 的会话，在 tmux 外执行 <code>handmux open myproj</code>。',
+    'guide.project':'添加已有项目，或选择电脑上的目录并命名。进入项目首页，新建终端运行命令，或新建 Agent 并填写名称和职责。在其他设备添加同一项目，即可找到其中的 Agent 和终端。',
     'guide.move':'将运行中的分屏移入项目前，请核对来源分屏和目标项目。移走最后一个分屏会关闭原窗口。从本机移除项目会保留运行中的会话。删除项目会影响所有设备，并关闭项目管理的 Agent 和终端，项目文件仍会保留。',
+    'guide.windowMove':'要移动整个窗口，打开窗口菜单点「移动到」，电脑上也可直接拖动。两个终端会话须在同一 tmux 或同一 Rex 实例中。移走最后一个窗口后，原 tmux 会话会结束，原 Rex 会话会留空。窗口内的进程继续运行。',
     'guide.panes':'管理分屏',
-    'guide.layout':'长按窗口可调整整个窗口的尺寸。只想调整分屏时，打开分屏地图，长按目标分屏。向上滚动终端可阅读较早的输出，回到底部继续跟随实时画面。',
-    'guide.keys':'电脑浏览器可直接向终端输入。按 <code>Shift+Enter</code> 聚焦草稿框，再按可换行。按 <code>Enter</code> 发送，按 <code>Esc</code> 回到直接输入。直接输入时 <code>Ctrl+C</code> 会中断正在执行的命令。',
+    'guide.layout':'手机和平板一次显示一个窗格，用分屏地图切换。电脑上直接点击要操作的窗格。拖动分隔线可调整主机上的分屏，双击均分。最大化单个窗格只影响当前设备。',
+    'guide.keys':'电脑上可以直接向终端输入，按 <code>Ctrl+C</code> 中断正在运行的命令。按 <code>Shift+Enter</code> 打开当前窗格的草稿或在草稿内换行，<code>Enter</code> 发送，<code>Esc</code> 收起。iPad 外接键盘可用 <code>⌘Enter</code> 发送草稿或对话。',
+    'guide.device':'在「设置 → 通用」里，可以用「设备模式」手动切换布局，用「外观主题」更换配色。宽屏可固定左栏，在右侧并排查看 Git、文件或网页。拖动边缘调宽，再点一次当前工具按钮即可收起。',
     'guide.rex':'若要使用本机 Rex 终端，在 <code>handmux setup</code> 的「终端后端」中启用 Rex，再重启 handmux。这项实验性功能会显示当前电脑账号的 Rex 会话。工作区快照只覆盖 tmux。',
     'guide.history':'继续历史对话',
     'guide.resume':'在项目或终端中点「新建 Agent」，选择 Codex、Claude Code、CodeBuddy 或 Pi，再点「选历史」。新建窗口时也可选择 Agent。请先核对工作目录，每种 Agent 都有自己的历史记录。',
@@ -1073,7 +1084,7 @@ const I18N = {
     'qs.scan':'扫描电脑上的二维码打开地址，输入电脑单独显示的 Token。请妥善保管 Token。',
     'qs.authorize':'如果提示授权设备，保持页面打开。在电脑上运行 <code>handmux auth device add</code>，输入手机显示的六位校验码，核对后只授权自己的设备。<a href="#cmd-auth">管理访问权限</a>',
     'qs.check':'3. 确认连接成功',
-    'qs.try':'在<a href="#projects">终端</a>中接入正在运行的 tmux 会话，看到与电脑相同的输出就说明已连接。还没有会话？新建终端，运行 <code>pwd</code> 查看电脑上的工作目录。',
+    'qs.try':'在<a href="#projects">终端会话</a>中打开一个窗口，看到与电脑相同的输出就说明已连接。还没有会话？点「添加终端会话」（电脑上点「＋」），新建终端并运行 <code>pwd</code>。',
     'qs.next':'<a href="#history">继续历史对话</a> · <a href="#claude-code">查看收件箱</a> · <a href="#browser">预览网页</a> · <a href="#usage">查看用量</a> · <a href="#cmd-restore">恢复工作区</a>',
     'guide.usage':'订阅用量与 API 余额',
     'guide.subscription':'打开「用量 → 订阅」查看 Claude Code 和 Codex 的额度与重置时间。要查看 Claude Code 用量，先在电脑上运行 <a href="#cmd-setup">handmux setup</a>，按提示配置用量采集器，再新开一个 Claude Code 会话。Codex 额度由 handmux 自动读取。',
@@ -1090,6 +1101,7 @@ const I18N = {
     'a2h.ios-note':'若当前浏览器没有此选项，请用 Safari 重新打开链接。要接收通知，请从主屏图标打开后开启推送。',
     'a2h.and-h':'Android —— Chrome',
     'a2h.and-p':'点浏览器菜单（⋮），选「安装应用」/「添加到主屏幕」——或在弹出的安装提示里确认。',
+    'a2h.workspace':'在支持的平台上，安装版的图标角标显示待处理事项和未读结果数。从系统分享菜单把文字、链接或文件交给 handmux 后，可以逐项选择去向。文件会先上传到主机，再将路径填入草稿或存为想法。草稿由你检查后发送。',
     'req.h2':'环境要求','th.what':'依赖','th.ver':'版本','th.note':'说明',
     'req.node':'≥ 22.16','req.tmux':'≥ 3.0','req.tmux-how':'brew install tmux · apt install tmux',
     'req.phone':'手机浏览器','req.phone-v':'现代浏览器即可','req.phone-n':'不用装 App',
